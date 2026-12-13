@@ -1,0 +1,48 @@
+<!-- SLIDE 53: Double Tagging Mekanizması -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-red"></i> Double Tagging (Çift Etiketleme) Mekanizması</h2>
+  <p class="slide-subtitle">
+    Native VLAN işleyişindeki kural boşluğunu suistimal ederek trunk hat üzerinden hedef VLAN'e sıçrama.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border-red); box-shadow: 0 0 20px rgba(255, 46, 99, 0.25);">
+        <img src="media/vlan-hopping-double_tagging_example.png" alt="Double Tagging Attack Example" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-diagram-project highlight-red"></i> Çift 802.1Q Etiketli Frame'in Switch ve Trunk Hattındaki İlerlemesi
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Saldırı Akışı ve Koşulları -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">SALDIRI AKIŞI</span> Adım Adım Double Tagging
+      </div>
+      <ul class="threat-list" style="font-size: 0.88em; margin-bottom: 0.6rem;">
+        <li>
+          <strong>Çift Etiketli Frame:</strong> Saldırgan iki adet 802.1Q etiketi üretir:
+          <ul style="margin-top: 0.25rem; margin-bottom: 0.25rem; font-size: 0.95em;">
+            <li><span class="highlight-yellow">Dış Etiket (Outer Tag):</span> Trunk'ın <strong>Native VLAN</strong> değeri (ör. VLAN 1).</li>
+            <li><span class="highlight-cyan">İç Etiket (Inner Tag):</span> Hedef alınan kurbanın VLAN'i (ör. VLAN 20).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>İlk Switch (Etiket Soyma):</strong> Switch, paketi Native VLAN'e ait gördüğü için trunk porta iletirken kural gereği dış etiketi soyar (<span class="highlight-red">strip</span> eder).
+        </li>
+        <li>
+          <strong>İkinci Switch (Kurbana Teslim):</strong> İkinci switch paketi aldığında yalnızca iç etiketi (VLAN 20) görür; etiketi kaldırıp doğrudan kurbana iletir.
+        </li>
+        <li>
+          <strong>One-Way Attack (Tek Yönlü):</strong> Kurban yanıt döndüğünde paket kendi VLAN'inde işlenir; saldırgan yanıtı alamaz.
+        </li>
+      </ul>
+
+      <div style="background: rgba(255, 46, 99, 0.12); border-left: 3px solid var(--accent-red); padding: 0.45rem 0.7rem; border-radius: 4px; font-size: 0.82em; color: var(--text-main);">
+        <i class="fa-solid fa-circle-exclamation highlight-red"></i> <strong>Kritik Koşul:</strong> Saldırganın bağlı olduğu Access Port, switch trunk linkinin kullandığı <strong>Native VLAN</strong> ile birebir aynı VLAN'de olmalıdır!
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<!-- SLIDE 49: How VLAN Solves -->
+<section>
+  <h2><i class="fa-solid fa-circle-check highlight-htb"></i> VLAN Nasıl Çözer? Mantıksal Segmentasyon</h2>
+  <p class="slide-subtitle">
+    Fiziksel kablolamayı değiştirmeden bağımsız sanal Broadcast Domain'ler inşa etmek.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
+        <img src="media/switches-with-vlans.png" alt="Switches with VLANs" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-diagram-project highlight-htb"></i> 4 Switch Üzerinde 3 İzole VLAN: Research, Engineering, Sales
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Çözümler -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">ÇÖZÜM</span> "Switch Inside a Switch"
+      </div>
+      <ul class="secure-list" style="font-size: 0.93em; margin-bottom: 0;">
+        <li>
+          <strong>Sanal Broadcast Domain'ler:</strong> Tek bir fiziksel altyapı üzerinde departmanlara özel (Research, Engineering, Sales) izole sanal Broadcast Domain'ler kurulur.
+        </li>
+        <li>
+          <strong>Broadcast İzolasyonu:</strong> Research VLAN'inden çıkan bir ARP broadcast trafiği yalnızca o VLAN'deki cihazlara ulaşır; Engineering ve Sales departmanlarını etkilemez.
+        </li>
+        <li>
+          <strong>Katman 2 Güvenlik Duvarı:</strong> Farklı VLAN'ler L2 düzeyinde birbirini doğrudan göremez; aralarındaki trafik ancak bir Router veya L3 Switch üzerinden güvenlik denetimiyle geçebilir.
+        </li>
+        <li>
+          <strong>Yüksek Performans & Dayanıklılık:</strong> Gereksiz broadcast trafiği elenir, bant genişliği korunur ve olası bir switch arızasının etkisi izole edilir.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

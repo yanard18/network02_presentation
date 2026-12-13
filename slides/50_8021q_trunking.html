@@ -1,0 +1,41 @@
+<!-- SLIDE 50: 802.1Q Trunking Protocol -->
+<section>
+  <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> 802.1Q Trunking Protokolü</h2>
+  <p class="slide-subtitle">
+    Çoklu VLAN trafiğini switch'ler arasında tek bir fiziksel bağlantı üzerinden taşıma standardı.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
+        <img src="media/8021q-trunk-example.png" alt="802.1Q Trunk Example" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-network-wired highlight-htb"></i> Tek Bir Trunk Hattı Üzerinden Çoklu VLAN İletimi
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Teknik Detaylar -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">STANDART</span> 802.1Q Tagging Mekanizması
+      </div>
+      <ul style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Neden Trunk & Tagging?</strong> Her VLAN için ayrı kablo çekmek yerine tek bir <em>Trunk Link</em> kullanılır. Standart Ethernet frame'lerinde ise VLAN bilgisi taşıyan hiçbir alan (field) yer almaz.
+        </li>
+        <li>
+          <strong>4-Byte 802.1Q Tag:</strong> Switch, Ethernet frame'ine 4 baytlık özel bir etiket (tag) ekler:
+          <ul style="margin-top: 0.35rem; margin-bottom: 0.35rem; font-size: 0.96em;">
+            <li><span class="highlight-htb">VLAN ID (VID):</span> Paketin ait olduğu VLAN numarasını belirler (12-bit / 4094 VLAN).</li>
+            <li><span class="highlight-cyan">Priority Field:</span> VoIP gibi gecikmeye duyarlı trafikler için <strong>Quality of Service (QoS)</strong> önceliklendirmesi sunar.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Evrensel Standart:</strong> IEEE 802.1Q tüm ağ üreticilerince desteklenir. Cisco'nun tescilli eski protokolü <strong>ISL</strong>'in yerini almıştır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

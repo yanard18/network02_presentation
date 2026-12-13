@@ -1,0 +1,74 @@
+<!-- SLIDE 59: DTP Attack (Switch Spoofing) -->
+<section>
+  <h2><i class="fa-solid fa-user-ninja highlight-red"></i> DTP Saldırısı: Switch Spoofing</h2>
+  <p class="slide-subtitle">
+    Saldırganın switch taklidi yaparak portu trunk moduna geçirmesi ve tüm VLAN'lere sızması.
+  </p>
+
+  <div class="grid-3">
+    <!-- Adım 1: Saldırı Mekanizması -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">1. SALDIRI</span> Switch Spoofing
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Sahte switch kimliğiyle trunk müzakeresi:
+      </p>
+      <ul class="threat-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Araçlar:</strong> Saldırgan <span class="highlight-red">Yersinia</span> veya <strong>Scapy</strong> ile sahte DTP paketleri üretir.
+        </li>
+        <li>
+          <strong>DTP Enjeksiyonu:</strong> Porta sahte bir <em>Dynamic Desirable</em> frame'i gönderir.
+        </li>
+        <li>
+          <strong>Trunk Dönüşümü:</strong> Switch portu <em>Dynamic Auto</em> modundaysa, el sıkışmayı kabul ederek hattı anında <strong>Trunk</strong> yapar!
+        </li>
+      </ul>
+    </div>
+
+    <!-- Adım 2: Saldırının Etkisi -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">2. ETKİ</span> Çift Yönlü Erişim
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Katman 2 segmentasyonunun çöküşü:
+      </p>
+      <ul class="threat-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Tüm VLAN'ler Açıkta:</strong> Saldırgan artık trunk hattındadır; switch'teki tüm VLAN'lerin trafiği saldırgana akmaya başlar.
+        </li>
+        <li>
+          <strong>Çift Yönlü Trafik:</strong> Double Tagging'deki tek yönlülük (one-way) sınırı aşılır; saldırgan kurbanlarla doğrudan iki yönlü konuşabilir.
+        </li>
+        <li>
+          <strong>Trafik Dinleme (Sniffing):</strong> Ağdaki hassas verileri dinleyebilir ve MITM saldırıları yürütebilir.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Adım 3: Savunma ve Hardening -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">3. SAVUNMA</span> Hardening
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Cisco CLI ile DTP zaafiyetini kapatma:
+      </p>
+      <ul class="secure-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Portu Sabitlemek:</strong> Uç kullanıcı portlarını manuel olarak access moduna alın:
+          <br><code style="font-size: 0.9em; color: var(--htb-green);">switchport mode access</code>
+        </li>
+        <li>
+          <strong>DTP'yi Kapatmak:</strong> Portun DTP frame'i göndermesini engelleyin:
+          <br><code style="font-size: 0.9em; color: var(--accent-cyan);">switchport nonegotiate</code>
+        </li>
+        <li>
+          <strong>Kullanılmayan Portlar:</strong> Tüm boş portları <code>shutdown</code> edin ve kullanılmayan bir VLAN'e atayın.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

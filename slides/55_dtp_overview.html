@@ -1,0 +1,45 @@
+<!-- SLIDE 55: Dynamic Trunking Protocol (DTP) Overview -->
+<section>
+  <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> Dynamic Trunking Protocol (DTP)</h2>
+  <p class="slide-subtitle">
+    Cisco switch'ler arasında trunk bağlantısını ve enkapsülasyonu otomatik müzakere eden Katman 2 protokolü.
+  </p>
+
+  <div class="grid-2" style="align-items: stretch;">
+    <!-- Sol Kart: Protokol Tanımı -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">TANIM</span> DTP Protokolü Nedir?
+      </div>
+      <ul style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Cisco Proprietary:</strong> Yalnızca Cisco cihazlarına özgü, switch portları arasında noktadan noktaya (point-to-point) çalışan tescilli bir protokoldür.
+        </li>
+        <li>
+          <strong>Otomatik Trunk Müzakeresi:</strong> İki switch birbirine bağlandığında portların <em>Access</em> mi yoksa <em>Trunk</em> mı olacağını otomatik olarak kararlaştırır.
+        </li>
+        <li>
+          <strong>Enkapsülasyon Seçimi:</strong> Bağlantıda <strong>802.1Q</strong> mu yoksa eski Cisco <strong>ISL</strong> protokolünün mü kullanılacağını dinamik olarak belirler.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sağ Kart: Güvenlik Boyutu -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">TEHDİT</span> Güvenlik Açığı & Varsayılan Durum
+      </div>
+      <ul class="threat-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Varsayılan Olarak Aktif:</strong> Birçok Cisco switch modelinde fabrika çıkışında portlar DTP paketleri gönderecek veya dinleyecek şekilde gelir.
+        </li>
+        <li>
+          <strong>Kimlik Doğrulama Yok:</strong> Karşıdaki cihazın gerçek bir switch mi yoksa switch taklidi yapan bir saldırgan mı olduğunu doğrulamaz.
+        </li>
+        <li>
+          <strong>VLAN Hopping Zeminidir:</strong> Saldırganın sahte DTP paketleriyle switch'i kandırarak trunk kurmasını sağlayan <strong>Switch Spoofing</strong> saldırısına yol açar.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

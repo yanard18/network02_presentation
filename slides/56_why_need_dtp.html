@@ -1,0 +1,45 @@
+<!-- SLIDE 56: Why We Need DTP -->
+<section>
+  <h2><i class="fa-solid fa-lightbulb highlight-cyan"></i> Neden DTP'ye İhtiyaç Duyulur?</h2>
+  <p class="slide-subtitle">
+    Ağ yönetiminde operasyonel kolaylık, tak-çalıştır altyapı ve konfigürasyon hatalarını önleme amacı.
+  </p>
+
+  <div class="grid-2" style="align-items: stretch;">
+    <!-- Sol: Operasyonel Kolaylıklar -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">KOLAYLIK</span> Sağladığı Avantajlar
+      </div>
+      <ul class="secure-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Tak-Çalıştır Trunking (Plug & Play):</strong> Yeni bir switch eklendiğinde portları tek tek manuel olarak yapılandırma zorunluluğunu ortadan kaldırır.
+        </li>
+        <li>
+          <strong>Uyuşmazlıkları Önleme (Mismatched Ports):</strong> Bir ucun Trunk, karşı ucun ise yanlışlıkla Access unutulması gibi insan kaynaklı hataları ve paket kayıplarını engeller.
+        </li>
+        <li>
+          <strong>Otomatik Enkapsülasyon:</strong> Karşılıklı cihazların desteklediği etiketleme standartlarını (802.1Q vs ISL) dinamik olarak eşleştirir.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sağ: Güvenlik Bedeli -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">BEDEL</span> Güvenlik Riskleri
+      </div>
+      <ul class="threat-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>"Kolaylık Güvenliğin Düşmanıdır":</strong> Ağ yöneticisine birkaç dakikalık konfigürasyon kolaylığı sağlarken, saldırganlara devasa bir açık kapı bırakır.
+        </li>
+        <li>
+          <strong>Sorgusuz Güven:</strong> Switch portu karşıdan gelen her DTP talebine sorgusuz güvendiği için saldırganın tek bir paketle trunk kurmasına izin verir.
+        </li>
+        <li>
+          <strong>Tavsiye Edilen Yaklaşım:</strong> Kurumsal ve güvenli ağlarda DTP tamamen kapatılmalı ve tüm portlar manuel (hardcoded) ayarlanmalıdır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+<!-- SLIDE 51: Native VLAN & Ingress Filtering -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-htb"></i> 802.1Q Native VLAN & Port Davranışları</h2>
+  <p class="slide-subtitle">
+    Etiketsiz (untagged) trafiği yöneten geriye dönük uyumluluk ve port güvenlik mekanizmaları.
+  </p>
+
+  <div class="grid-3">
+    <!-- Kart 1: Native VLAN Tanımı -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">TANIM</span> Native VLAN Temelleri
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        802.1Q standardının geriye dönük uyumluluk çözümü:
+      </p>
+      <ul style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Fallback Mekanizması:</strong> 802.1Q etiketini anlayamayan eski ağ cihazları (ör. hub'lar) için tasarlanmıştır.
+        </li>
+        <li>
+          <strong>Untagged Trafik:</strong> Trunk hat üzerinden geçerken etiket taşımayan (untagged) yegane VLAN'dir.
+        </li>
+        <li>
+          <strong>Varsayılan VLAN 1:</strong> Fabrika çıkışlı (out-of-the-box) bir switch'te tüm portlar ve Native VLAN varsayılan olarak <strong>VLAN 1</strong>'dir.
+        </li>
+        <li>
+          <strong>Port Tipleri:</strong> Access portlar <em>Access VLAN</em>, trunk portlar ise <em>Native VLAN</em> taşır.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Kart 2: Egress Mekaniği -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-cyan">EGRESS</span> Gönderme Mekaniği
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        Switch'in trunk porttan paket gönderme kararı:
+      </p>
+      <ul class="secure-list" style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Etiketsiz İletim:</strong> Switch, Native VLAN'e ait bir trafiği trunk porta yönlendirirken kasti olarak 802.1Q etiketi eklemez; frame'i çıplak (<span class="highlight-htb">bare / untagged</span>) iletir.
+        </li>
+        <li>
+          <strong>Kural İstisnası:</strong> Normalde trunk üzerindeki her pakete etiket eklenirken, Native VLAN bu kuralın tek istisnasıdır.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Kart 3: Ingress Mekaniği -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-purple">INGRESS</span> Alma Mekaniği
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        Switch'in trunk porttan paket alma kararı:
+      </p>
+      <ul style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Etiketsiz Paket Karşılaması:</strong> Switch, trunk porttan etiketsiz bir frame aldığında "Bunu nereye aktarmalıyım?" der.
+        </li>
+        <li>
+          <strong>Varsayılan Teslimat:</strong> Etiketsiz gelen tüm çerçeveler doğrudan o trunk linkin <span class="highlight-cyan">Native VLAN</span>'i içine teslim edilir.
+        </li>
+        <li>
+          Trunk üzerindeki diğer tüm VLAN'ler zorunlu olarak 802.1Q etiketi taşır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

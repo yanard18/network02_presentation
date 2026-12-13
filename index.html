@@ -3312,6 +3312,746 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
+      <!-- Loaded from slides/45_vlan_intro.html -->
+<!-- SLIDE 45: VLAN Giriş -->
+<section>
+  <div class="slide-center" style="text-align: center; max-width: 960px; margin: 0 auto;">
+    <span class="cyber-badge badge-htb" style="font-size: 0.95rem; margin-bottom: 1.6rem;">
+      <i class="fa-solid fa-network-wired"></i> KATMAN 2 İZOLASYONU
+    </span>
+    
+    <h1 style="font-size: 3.2em; margin-bottom: 0.4em;">
+      <span class="htb-highlight">VLAN</span> (Virtual Local Area Network)
+    </h1>
+    
+    <p style="font-size: 1.35em; line-height: 1.6; color: var(--text-main); margin-bottom: 2rem; font-weight: 400;">
+      Tek bir fiziksel switch üzerinde mantıksal olarak izole edilmiş bağımsız <span class="highlight-htb">Broadcast Domain</span>'ler oluşturan Katman 2 teknolojisidir.
+    </p>
+
+    <div style="font-family: var(--font-mono); font-size: 1.15em; color: var(--accent-cyan); margin-bottom: 1.8rem; letter-spacing: 0.03em;">
+      <i class="fa-solid fa-cube highlight-cyan"></i> "Switch inside a switch" — Tek bir switch içinde bağımsız sanal switch'ler
+    </div>
+
+    <p style="font-size: 1.05em; color: var(--text-muted); max-width: 840px; margin: 0 auto; line-height: 1.65;">
+      Kabloların nasıl bağlandığını gösteren <strong>fiziksel topoloji</strong> ile ağın sanal olarak nasıl ayrıldığını belirleyen <strong>mantıksal topoloji</strong> arasındaki ayrımı yönetir.
+    </p>
+  </div>
+</section>
+
+      <!-- Loaded from slides/46_broadcast_domain.html -->
+<!-- SLIDE 46: Broadcast Domain -->
+<section>
+  <h2><i class="fa-solid fa-tower-broadcast highlight-htb"></i> Broadcast Domain</h2>
+  <p class="slide-subtitle" style="text-align: center; margin-bottom: 1.2rem;">
+    Ağdaki tüm cihazların birbirinin broadcast trafiğini alabildiği ortak etki alanıdır.
+  </p>
+
+  <div style="text-align: center; margin-top: 0.5rem;">
+    <div style="background: #ffffff; padding: 12px 18px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
+      <img src="media/switches-forward-broadcast-traffic.png" alt="Switches Forward Broadcast Traffic" style="max-height: 350px; width: auto; max-width: 100%; display: block; object-fit: contain;">
+    </div>
+    <p style="margin-top: 1.2rem; color: var(--text-main); font-size: 1.05em;">
+      Switch'ler gelen broadcast trafiğini (ör. ARP istekleri) paketin ulaştığı port hariç <span class="highlight-htb">tüm portlara iletir (forward eder)</span>.
+    </p>
+  </div>
+</section>
+
+      <!-- Loaded from slides/47_router_breaks_broadcast_domain.html -->
+<!-- SLIDE 47: Router Breaks Broadcast Domain -->
+<section>
+  <h2><i class="fa-solid fa-route highlight-cyan"></i> Router Breaks Broadcast Domain</h2>
+  <p class="slide-subtitle" style="text-align: center; margin-bottom: 1.2rem;">
+    Router'lar, switch'lerin aksine broadcast trafiğini diğer ağlara iletmez (forward etmez).
+  </p>
+
+  <div style="text-align: center; margin-top: 0.5rem;">
+    <div style="background: #ffffff; padding: 12px 18px; border-radius: 8px; display: inline-block; border: 1px solid var(--accent-cyan); box-shadow: 0 0 20px rgba(45, 226, 230, 0.25);">
+      <img src="media/router-breaks-broadcast-domain.png" alt="Router Breaks Broadcast Domain" style="max-height: 350px; width: auto; max-width: 100%; display: block; object-fit: contain;">
+    </div>
+    <p style="margin-top: 1.2rem; color: var(--text-main); font-size: 1.05em;">
+      Router her bir arayüzünde (interface) broadcast trafiğini sonlandırarak <span class="highlight-cyan">ayrı Broadcast Domain sınırları</span> çizer.
+    </p>
+  </div>
+</section>
+
+      <!-- Loaded from slides/48_why_we_need_vlan.html -->
+<!-- SLIDE 48: Why We Need VLAN -->
+<section>
+  <h2><i class="fa-solid fa-circle-question highlight-yellow"></i> Neden VLAN'e İhtiyaç Duyarız?</h2>
+  <p class="slide-subtitle" style="text-align: center; margin-bottom: 0.6rem;">
+    Geniş bir switch ağında (Large Switched Network) karşılaşılan temel tıkanıklıklar ve kritik sorular.
+  </p>
+
+  <div style="text-align: center;">
+    <!-- Centered Diagram Image -->
+    <div style="background: #ffffff; padding: 10px 16px; border-radius: 8px; display: inline-block; border: 1px solid rgba(255, 183, 3, 0.4); box-shadow: 0 0 20px rgba(255, 183, 3, 0.15);">
+      <img src="media/large-switched-network.png" alt="A Large Switched Network" style="max-height: 240px; width: auto; max-width: 100%; display: block; object-fit: contain;">
+    </div>
+    
+    <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem; margin-bottom: 0.8rem;">
+      <i class="fa-solid fa-diagram-project highlight-yellow"></i> Büyük Bir Switch Ağı (A Large Switched Network)
+    </div>
+
+    <!-- 4 Critical Questions Grid -->
+    <div class="grid-2" style="max-width: 960px; margin: 0 auto; gap: 0.7rem; text-align: left;">
+      <div style="background: var(--htb-bg-card); padding: 0.6rem 0.95rem; border-left: 3px solid var(--accent-yellow); border-radius: 6px;">
+        <div style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent-yellow); font-weight: 600;">
+          <i class="fa-solid fa-paper-plane"></i> SORU 1: BROADCAST YAYILIMI
+        </div>
+        <p style="margin: 0.2rem 0 0 0; color: var(--text-main); font-size: 0.92em; line-height: 1.45;">
+          <strong>Research switch</strong>'ine bağlı bir bilgisayar <strong>ARP request</strong> gibi bir broadcast gönderdiğinde ne olur?
+        </p>
+      </div>
+
+      <div style="background: var(--htb-bg-card); padding: 0.6rem 0.95rem; border-left: 3px solid var(--accent-red); border-radius: 6px;">
+        <div style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent-red); font-weight: 600;">
+          <i class="fa-solid fa-triangle-exclamation"></i> SORU 2: ARIZA & KESİNTİ
+        </div>
+        <p style="margin: 0.2rem 0 0 0; color: var(--text-main); font-size: 0.92em; line-height: 1.45;">
+          <strong>Helpdesk switch</strong>'i çöker veya devre dışı kalırsa (fail) tüm ağ nasıl etkilenir?
+        </p>
+      </div>
+
+      <div style="background: var(--htb-bg-card); padding: 0.6rem 0.95rem; border-left: 3px solid var(--accent-cyan); border-radius: 6px;">
+        <div style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 600;">
+          <i class="fa-solid fa-gauge-high"></i> SORU 3: BANT GENİŞLİĞİ & PERFORMANS
+        </div>
+        <p style="margin: 0.2rem 0 0 0; color: var(--text-main); font-size: 0.92em; line-height: 1.45;">
+          <strong>Human Resource switch</strong>'indeki kullanıcılarımız hızlı ve kesintisiz bir ağ bağlantısına sahip olabilir mi?
+        </p>
+      </div>
+
+      <div style="background: var(--htb-bg-card); padding: 0.6rem 0.95rem; border-left: 3px solid var(--htb-green); border-radius: 6px;">
+        <div style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--htb-green); font-weight: 600;">
+          <i class="fa-solid fa-shield-halved"></i> SORU 4: GÜVENLİK & İZOLASYON
+        </div>
+        <p style="margin: 0.2rem 0 0 0; color: var(--text-main); font-size: 0.92em; line-height: 1.45;">
+          Farklı departmanların bir arada bulunduğu bu yapıda <strong>güvenliği ve erişim denetimini</strong> nasıl sağlayabiliriz?
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/49_how_vlan_solves.html -->
+<!-- SLIDE 49: How VLAN Solves -->
+<section>
+  <h2><i class="fa-solid fa-circle-check highlight-htb"></i> VLAN Nasıl Çözer? Mantıksal Segmentasyon</h2>
+  <p class="slide-subtitle">
+    Fiziksel kablolamayı değiştirmeden bağımsız sanal Broadcast Domain'ler inşa etmek.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
+        <img src="media/switches-with-vlans.png" alt="Switches with VLANs" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-diagram-project highlight-htb"></i> 4 Switch Üzerinde 3 İzole VLAN: Research, Engineering, Sales
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Çözümler -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">ÇÖZÜM</span> "Switch Inside a Switch"
+      </div>
+      <ul class="secure-list" style="font-size: 0.93em; margin-bottom: 0;">
+        <li>
+          <strong>Sanal Broadcast Domain'ler:</strong> Tek bir fiziksel altyapı üzerinde departmanlara özel (Research, Engineering, Sales) izole sanal Broadcast Domain'ler kurulur.
+        </li>
+        <li>
+          <strong>Broadcast İzolasyonu:</strong> Research VLAN'inden çıkan bir ARP broadcast trafiği yalnızca o VLAN'deki cihazlara ulaşır; Engineering ve Sales departmanlarını etkilemez.
+        </li>
+        <li>
+          <strong>Katman 2 Güvenlik Duvarı:</strong> Farklı VLAN'ler L2 düzeyinde birbirini doğrudan göremez; aralarındaki trafik ancak bir Router veya L3 Switch üzerinden güvenlik denetimiyle geçebilir.
+        </li>
+        <li>
+          <strong>Yüksek Performans & Dayanıklılık:</strong> Gereksiz broadcast trafiği elenir, bant genişliği korunur ve olası bir switch arızasının etkisi izole edilir.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/50_8021q_trunking.html -->
+<!-- SLIDE 50: 802.1Q Trunking Protocol -->
+<section>
+  <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> 802.1Q Trunking Protokolü</h2>
+  <p class="slide-subtitle">
+    Çoklu VLAN trafiğini switch'ler arasında tek bir fiziksel bağlantı üzerinden taşıma standardı.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
+        <img src="media/8021q-trunk-example.png" alt="802.1Q Trunk Example" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-network-wired highlight-htb"></i> Tek Bir Trunk Hattı Üzerinden Çoklu VLAN İletimi
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Teknik Detaylar -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">STANDART</span> 802.1Q Tagging Mekanizması
+      </div>
+      <ul style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Neden Trunk & Tagging?</strong> Her VLAN için ayrı kablo çekmek yerine tek bir <em>Trunk Link</em> kullanılır. Standart Ethernet frame'lerinde ise VLAN bilgisi taşıyan hiçbir alan (field) yer almaz.
+        </li>
+        <li>
+          <strong>4-Byte 802.1Q Tag:</strong> Switch, Ethernet frame'ine 4 baytlık özel bir etiket (tag) ekler:
+          <ul style="margin-top: 0.35rem; margin-bottom: 0.35rem; font-size: 0.96em;">
+            <li><span class="highlight-htb">VLAN ID (VID):</span> Paketin ait olduğu VLAN numarasını belirler (12-bit / 4094 VLAN).</li>
+            <li><span class="highlight-cyan">Priority Field:</span> VoIP gibi gecikmeye duyarlı trafikler için <strong>Quality of Service (QoS)</strong> önceliklendirmesi sunar.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Evrensel Standart:</strong> IEEE 802.1Q tüm ağ üreticilerince desteklenir. Cisco'nun tescilli eski protokolü <strong>ISL</strong>'in yerini almıştır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/51_native_vlan.html -->
+<!-- SLIDE 51: Native VLAN & Ingress Filtering -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-htb"></i> 802.1Q Native VLAN & Port Davranışları</h2>
+  <p class="slide-subtitle">
+    Etiketsiz (untagged) trafiği yöneten geriye dönük uyumluluk ve port güvenlik mekanizmaları.
+  </p>
+
+  <div class="grid-3">
+    <!-- Kart 1: Native VLAN Tanımı -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">TANIM</span> Native VLAN Temelleri
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        802.1Q standardının geriye dönük uyumluluk çözümü:
+      </p>
+      <ul style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Fallback Mekanizması:</strong> 802.1Q etiketini anlayamayan eski ağ cihazları (ör. hub'lar) için tasarlanmıştır.
+        </li>
+        <li>
+          <strong>Untagged Trafik:</strong> Trunk hat üzerinden geçerken etiket taşımayan (untagged) yegane VLAN'dir.
+        </li>
+        <li>
+          <strong>Varsayılan VLAN 1:</strong> Fabrika çıkışlı (out-of-the-box) bir switch'te tüm portlar ve Native VLAN varsayılan olarak <strong>VLAN 1</strong>'dir.
+        </li>
+        <li>
+          <strong>Port Tipleri:</strong> Access portlar <em>Access VLAN</em>, trunk portlar ise <em>Native VLAN</em> taşır.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Kart 2: Egress Mekaniği -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-cyan">EGRESS</span> Gönderme Mekaniği
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        Switch'in trunk porttan paket gönderme kararı:
+      </p>
+      <ul class="secure-list" style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Etiketsiz İletim:</strong> Switch, Native VLAN'e ait bir trafiği trunk porta yönlendirirken kasti olarak 802.1Q etiketi eklemez; frame'i çıplak (<span class="highlight-htb">bare / untagged</span>) iletir.
+        </li>
+        <li>
+          <strong>Kural İstisnası:</strong> Normalde trunk üzerindeki her pakete etiket eklenirken, Native VLAN bu kuralın tek istisnasıdır.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Kart 3: Ingress Mekaniği -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-purple">INGRESS</span> Alma Mekaniği
+      </div>
+      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.88em;">
+        Switch'in trunk porttan paket alma kararı:
+      </p>
+      <ul style="font-size: 0.88em; margin-bottom: 0;">
+        <li>
+          <strong>Etiketsiz Paket Karşılaması:</strong> Switch, trunk porttan etiketsiz bir frame aldığında "Bunu nereye aktarmalıyım?" der.
+        </li>
+        <li>
+          <strong>Varsayılan Teslimat:</strong> Etiketsiz gelen tüm çerçeveler doğrudan o trunk linkin <span class="highlight-cyan">Native VLAN</span>'i içine teslim edilir.
+        </li>
+        <li>
+          Trunk üzerindeki diğer tüm VLAN'ler zorunlu olarak 802.1Q etiketi taşır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/51a_ingress_filtering.html -->
+<!-- SLIDE 51a: Ingress Filtering -->
+<section>
+  <h2><i class="fa-solid fa-filter-circle-xmark highlight-red"></i> Ingress Filtering</h2>
+  <p class="slide-subtitle">
+    Access portlarda gelen trafiğin donanımsal etiket denetimi ve güvenlik kuralı.
+  </p>
+
+  <div style="max-width: 980px; margin-top: 2rem; font-size: 1.22em; line-height: 1.75;">
+    <p style="margin-bottom: 1.5rem; color: var(--text-main);">
+      <strong>Access portlar</strong>, uç cihazlara (PC, yazıcı) bağlanmak üzere tasarlanmıştır ve daima <span class="highlight-cyan">etiketsiz (untagged) trafik</span> bekler.
+    </p>
+
+    <p style="margin-bottom: 1.5rem; color: var(--text-main);">
+      Ancak gelen pakette bir etiket bulunuyorsa, switch donanımı katı bir güvenlik kuralı uygular: <span class="highlight-yellow">Gelen tag, portun yapılandırılmış VLAN'i ile birebir eşleşmelidir.</span>
+    </p>
+
+    <div style="font-family: var(--font-mono); font-size: 1.15em; color: var(--accent-red); margin-top: 2rem; letter-spacing: 0.02em;">
+      <i class="fa-solid fa-ban highlight-red"></i> Eğer etiket eşleşmezse, switch paketi derhal <span class="highlight-red">Reject & Drop</span> eder.
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/52_vlan_hopping_intro.html -->
+<!-- SLIDE 52: VLAN Hopping Giriş -->
+<section>
+  <div class="slide-center" style="text-align: center; max-width: 960px; margin: 0 auto;">
+    <span class="cyber-badge badge-red" style="font-size: 0.95rem; margin-bottom: 1.6rem;">
+      <i class="fa-solid fa-triangle-exclamation"></i> KATMAN 2 ZAFİYETİ & SALDIRISI
+    </span>
+    
+    <h1 style="font-size: 3.2em; margin-bottom: 0.4em;">
+      <span class="highlight-red">VLAN Hopping</span> Saldırısı
+    </h1>
+    
+    <p style="font-size: 1.35em; line-height: 1.6; color: var(--text-main); margin-bottom: 2rem; font-weight: 400;">
+      Bir saldırganın, fiziksel olarak dahil olduğu VLAN sınırlarını aşarak yetkisiz olduğu diğer VLAN'lerin trafiğine sızması veya paket enjekte etmesi yöntemidir.
+    </p>
+
+    <div style="font-family: var(--font-mono); font-size: 1.15em; color: var(--accent-yellow); margin-bottom: 1.8rem; letter-spacing: 0.03em;">
+      <i class="fa-solid fa-arrows-split-up-and-left highlight-yellow"></i> "VLAN Atlatma" — Sanal izolasyon duvarlarını bypass etme tekniği
+    </div>
+
+    <p style="font-size: 1.05em; color: var(--text-muted); max-width: 840px; margin: 0 auto; line-height: 1.65;">
+      Switch'lerin varsayılan konfigürasyon açıklarını ve <strong>Native VLAN</strong> işleyiş kurallarını suistimal ederek Katman 2 düzeyindeki mantıksal segmentasyonu geçersiz kılar.
+    </p>
+  </div>
+</section>
+
+      <!-- Loaded from slides/53_vlan_double_tagging.html -->
+<!-- SLIDE 53: Double Tagging Mekanizması -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-red"></i> Double Tagging (Çift Etiketleme) Mekanizması</h2>
+  <p class="slide-subtitle">
+    Native VLAN işleyişindeki kural boşluğunu suistimal ederek trunk hat üzerinden hedef VLAN'e sıçrama.
+  </p>
+
+  <div class="grid-2" style="align-items: center;">
+    <!-- Sol Sütun: Şema -->
+    <div style="text-align: center;">
+      <div style="background: #ffffff; padding: 12px; border-radius: 8px; display: inline-block; border: 1px solid var(--htb-border-red); box-shadow: 0 0 20px rgba(255, 46, 99, 0.25);">
+        <img src="media/vlan-hopping-double_tagging_example.png" alt="Double Tagging Attack Example" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-diagram-project highlight-red"></i> Çift 802.1Q Etiketli Frame'in Switch ve Trunk Hattındaki İlerlemesi
+      </div>
+    </div>
+
+    <!-- Sağ Sütun: Saldırı Akışı ve Koşulları -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">SALDIRI AKIŞI</span> Adım Adım Double Tagging
+      </div>
+      <ul class="threat-list" style="font-size: 0.88em; margin-bottom: 0.6rem;">
+        <li>
+          <strong>Çift Etiketli Frame:</strong> Saldırgan iki adet 802.1Q etiketi üretir:
+          <ul style="margin-top: 0.25rem; margin-bottom: 0.25rem; font-size: 0.95em;">
+            <li><span class="highlight-yellow">Dış Etiket (Outer Tag):</span> Trunk'ın <strong>Native VLAN</strong> değeri (ör. VLAN 1).</li>
+            <li><span class="highlight-cyan">İç Etiket (Inner Tag):</span> Hedef alınan kurbanın VLAN'i (ör. VLAN 20).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>İlk Switch (Etiket Soyma):</strong> Switch, paketi Native VLAN'e ait gördüğü için trunk porta iletirken kural gereği dış etiketi soyar (<span class="highlight-red">strip</span> eder).
+        </li>
+        <li>
+          <strong>İkinci Switch (Kurbana Teslim):</strong> İkinci switch paketi aldığında yalnızca iç etiketi (VLAN 20) görür; etiketi kaldırıp doğrudan kurbana iletir.
+        </li>
+        <li>
+          <strong>One-Way Attack (Tek Yönlü):</strong> Kurban yanıt döndüğünde paket kendi VLAN'inde işlenir; saldırgan yanıtı alamaz.
+        </li>
+      </ul>
+
+      <div style="background: rgba(255, 46, 99, 0.12); border-left: 3px solid var(--accent-red); padding: 0.45rem 0.7rem; border-radius: 4px; font-size: 0.82em; color: var(--text-main);">
+        <i class="fa-solid fa-circle-exclamation highlight-red"></i> <strong>Kritik Koşul:</strong> Saldırganın bağlı olduğu Access Port, switch trunk linkinin kullandığı <strong>Native VLAN</strong> ile birebir aynı VLAN'de olmalıdır!
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/53a_native_vlan_role.html -->
+<!-- SLIDE 53a: Native VLAN'in Rolü -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-yellow"></i> Native VLAN'in Rolü</h2>
+  <p class="slide-subtitle">
+    802.1Q standardının ve switch donanımının zaafiyeti tetikleyen temel davranışı.
+  </p>
+
+  <div style="max-width: 980px; margin-top: 2rem; font-size: 1.2em; line-height: 1.75;">
+    <p style="margin-bottom: 1.5rem; color: var(--text-main);">
+      <span class="highlight-htb">802.1Q</span> standartları, <strong>Native VLAN</strong> trafiğinin trunk hat üzerinden <span class="highlight-cyan">etiketsiz (untagged)</span> olarak geçmesini şart koşar.
+    </p>
+
+    <p style="margin-bottom: 1.5rem; color: var(--text-main);">
+      Bu nedenle <strong>Switch 1</strong>, frame'i trunk hat üzerinden göndermeden önce <span class="highlight-yellow">dış etiketi (outer tag) soyar (strip eder)</span>.
+    </p>
+
+    <div style="font-family: var(--font-mono); font-size: 1.15em; color: var(--accent-red); margin-top: 2rem; letter-spacing: 0.02em;">
+      <i class="fa-solid fa-eye-slash"></i> Switch, frame'in içindeki <span class="highlight-red">ikinci tag'e</span> bakmaz.
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/54_vlan_double_tagging_scapy.html -->
+<!-- SLIDE 54: Double Tagging Scapy & Wireshark -->
+<section>
+  <h2><i class="fa-solid fa-terminal highlight-htb"></i> Double Tagging: Scapy & Paket Analizi</h2>
+  <p class="slide-subtitle" style="margin-bottom: 0.8rem;">
+    Python Scapy ile çift 802.1Q etiketli paket enjeksiyonu ve Wireshark doğrulaması.
+  </p>
+
+  <!-- Üst Kısım: Scapy Kod Bloğu + Açıklama Kartı -->
+  <div class="grid-2" style="margin-bottom: 0.8rem; align-items: stretch;">
+    <!-- Sol: Scapy Terminal Penceresi -->
+    <div>
+      <div class="terminal-header">
+        <span class="terminal-dot dot-red"></span>
+        <span class="terminal-dot dot-yellow"></span>
+        <span class="terminal-dot dot-green"></span>
+        <span class="terminal-title">attacker@kali:~# scapy (python3)</span>
+      </div>
+      <pre style="margin: 0; max-height: 220px; font-size: 0.82em;"><code class="language-python">sendp(
+  Ether(dst='ff:ff:ff:ff:ff:ff', src='00:17:5a:ed:7a:f0') /
+  Dot1Q(vlan=1) /   # Dış Etiket (Outer / Native VLAN)
+  Dot1Q(vlan=20) /  # İç Etiket (Inner / Hedef Kurban VLAN)
+  IP(dst='255.255.255.255', src='192.168.1.1') /
+  ICMP(),
+  iface='eth2'
+)</code></pre>
+    </div>
+
+    <!-- Sağ: Katman ve Saldırı Analizi Kartı -->
+    <div class="cyber-card" style="padding: 0.8rem 1rem;">
+      <div class="card-title" style="font-size: 1.05em; margin-bottom: 0.4rem;">
+        <span class="cyber-badge badge-htb">PAKET ANATOMİSİ</span> Katman Analizi
+      </div>
+      <ul style="font-size: 0.84em; margin-bottom: 0;">
+        <li>
+          <code>Dot1Q(vlan=1)</code>: İlk switch tarafından trunk'a gönderilirken soyulan dış katman (Native VLAN).
+        </li>
+        <li>
+          <code>Dot1Q(vlan=20)</code>: İkinci switch'in kurban portuna yönlendirmesini sağlayan iç katman.
+        </li>
+        <li>
+          <strong>Tek Yönlü (One-Way) Etki:</strong> Kurban yanıtı saldırgana dönemediği için bu yöntem <span class="highlight-red">DoS, UDP flood</span> veya körleme (blind) zafiyet tetikleme için elverişlidir.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Alt Kısım: Wireshark Yakalama Çıktısı -->
+  <div style="text-align: center;">
+    <div style="display: inline-block; border-radius: 6px; overflow: hidden; border: 1px solid rgba(45, 226, 230, 0.4); box-shadow: 0 0 16px rgba(45, 226, 230, 0.2); max-width: 100%;">
+      <img src="media/scapy-vlan-hopping-attack_wireshark_result.png" alt="Wireshark Double Tagging Capture" style="max-height: 210px; width: auto; max-width: 100%; display: block; object-fit: contain;">
+    </div>
+    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem;">
+      <i class="fa-solid fa-magnifying-glass highlight-cyan"></i> Wireshark Çıktısı: Aynı Ethernet Frame'i İçinde İki Ardışık 802.1Q (ID: 1 ve ID: 20) Başlığı
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/55_dtp_overview.html -->
+<!-- SLIDE 55: Dynamic Trunking Protocol (DTP) Overview -->
+<section>
+  <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> Dynamic Trunking Protocol (DTP)</h2>
+  <p class="slide-subtitle">
+    Cisco switch'ler arasında trunk bağlantısını ve enkapsülasyonu otomatik müzakere eden Katman 2 protokolü.
+  </p>
+
+  <div class="grid-2" style="align-items: stretch;">
+    <!-- Sol Kart: Protokol Tanımı -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">TANIM</span> DTP Protokolü Nedir?
+      </div>
+      <ul style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Cisco Proprietary:</strong> Yalnızca Cisco cihazlarına özgü, switch portları arasında noktadan noktaya (point-to-point) çalışan tescilli bir protokoldür.
+        </li>
+        <li>
+          <strong>Otomatik Trunk Müzakeresi:</strong> İki switch birbirine bağlandığında portların <em>Access</em> mi yoksa <em>Trunk</em> mı olacağını otomatik olarak kararlaştırır.
+        </li>
+        <li>
+          <strong>Enkapsülasyon Seçimi:</strong> Bağlantıda <strong>802.1Q</strong> mu yoksa eski Cisco <strong>ISL</strong> protokolünün mü kullanılacağını dinamik olarak belirler.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sağ Kart: Güvenlik Boyutu -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">TEHDİT</span> Güvenlik Açığı & Varsayılan Durum
+      </div>
+      <ul class="threat-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Varsayılan Olarak Aktif:</strong> Birçok Cisco switch modelinde fabrika çıkışında portlar DTP paketleri gönderecek veya dinleyecek şekilde gelir.
+        </li>
+        <li>
+          <strong>Kimlik Doğrulama Yok:</strong> Karşıdaki cihazın gerçek bir switch mi yoksa switch taklidi yapan bir saldırgan mı olduğunu doğrulamaz.
+        </li>
+        <li>
+          <strong>VLAN Hopping Zeminidir:</strong> Saldırganın sahte DTP paketleriyle switch'i kandırarak trunk kurmasını sağlayan <strong>Switch Spoofing</strong> saldırısına yol açar.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/56_why_need_dtp.html -->
+<!-- SLIDE 56: Why We Need DTP -->
+<section>
+  <h2><i class="fa-solid fa-lightbulb highlight-cyan"></i> Neden DTP'ye İhtiyaç Duyulur?</h2>
+  <p class="slide-subtitle">
+    Ağ yönetiminde operasyonel kolaylık, tak-çalıştır altyapı ve konfigürasyon hatalarını önleme amacı.
+  </p>
+
+  <div class="grid-2" style="align-items: stretch;">
+    <!-- Sol: Operasyonel Kolaylıklar -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">KOLAYLIK</span> Sağladığı Avantajlar
+      </div>
+      <ul class="secure-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>Tak-Çalıştır Trunking (Plug & Play):</strong> Yeni bir switch eklendiğinde portları tek tek manuel olarak yapılandırma zorunluluğunu ortadan kaldırır.
+        </li>
+        <li>
+          <strong>Uyuşmazlıkları Önleme (Mismatched Ports):</strong> Bir ucun Trunk, karşı ucun ise yanlışlıkla Access unutulması gibi insan kaynaklı hataları ve paket kayıplarını engeller.
+        </li>
+        <li>
+          <strong>Otomatik Enkapsülasyon:</strong> Karşılıklı cihazların desteklediği etiketleme standartlarını (802.1Q vs ISL) dinamik olarak eşleştirir.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sağ: Güvenlik Bedeli -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">BEDEL</span> Güvenlik Riskleri
+      </div>
+      <ul class="threat-list" style="font-size: 0.9em; margin-bottom: 0;">
+        <li>
+          <strong>"Kolaylık Güvenliğin Düşmanıdır":</strong> Ağ yöneticisine birkaç dakikalık konfigürasyon kolaylığı sağlarken, saldırganlara devasa bir açık kapı bırakır.
+        </li>
+        <li>
+          <strong>Sorgusuz Güven:</strong> Switch portu karşıdan gelen her DTP talebine sorgusuz güvendiği için saldırganın tek bir paketle trunk kurmasına izin verir.
+        </li>
+        <li>
+          <strong>Tavsiye Edilen Yaklaşım:</strong> Kurumsal ve güvenli ağlarda DTP tamamen kapatılmalı ve tüm portlar manuel (hardcoded) ayarlanmalıdır.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/57_switch_modes_dtp.html -->
+<!-- SLIDE 57: The Core DTP Switch Modes -->
+<section>
+  <h2><i class="fa-solid fa-sliders highlight-htb"></i> Switch Port Modları (The Core DTP Modes)</h2>
+  <p class="slide-subtitle" style="margin-bottom: 0.8rem;">
+    Cisco switch portlarının DTP müzakeresindeki 4 temel çalışma modu ve davranış kuralları.
+  </p>
+
+  <div class="grid-2" style="gap: 0.85rem;">
+    <!-- Mod 1: Dynamic Auto -->
+    <div class="cyber-card" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-htb">PASİF</span> Dynamic Auto
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port aktif olarak trunk kurmaya çalışmaz, sadece gelen DTP paketlerini dinler.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 0.82em; color: var(--accent-cyan); margin-bottom: 0.4rem;">
+        <i class="fa-solid fa-comment-dots"></i> <em>"Benden istersen trunk olurum."</em>
+      </div>
+      <div style="font-size: 0.78em; color: var(--text-muted);">
+        Yeni nesil Cisco switch'lerdeki <strong>varsayılan ayardır</strong>.
+      </div>
+    </div>
+
+    <!-- Mod 2: Dynamic Desirable -->
+    <div class="cyber-card threat" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-red">AKTİF</span> Dynamic Desirable
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port karşı tarafa aktif olarak DTP frame'leri gönderir ve hattı trunk yapmaya zorlar.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 0.82em; color: var(--accent-yellow); margin-bottom: 0.4rem;">
+        <i class="fa-solid fa-bullhorn"></i> <em>"Trunk olmak istiyorum, haydi kuralım!"</em>
+      </div>
+      <div style="font-size: 0.78em; color: var(--text-muted);">
+        Eski Cisco switch'lerdeki <strong>varsayılan ayardı</strong>.
+      </div>
+    </div>
+
+    <!-- Mod 3: Trunk (Hardcoded) -->
+    <div class="cyber-card secure" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-cyan">SABİT</span> Trunk (Hardcoded)
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port kalıcı olarak trunk moduna sabitlenmiştir (<code>mode trunk</code>).
+      </p>
+      <div style="font-size: 0.82em; color: var(--text-muted); line-height: 1.45;">
+        Buna rağmen enkapsülasyon türünü (ISL veya 802.1Q) müzakere etmek ve durumunu bildirmek için DTP göndermeye devam eder.
+      </div>
+    </div>
+
+    <!-- Mod 4: Access (Hardcoded) -->
+    <div class="cyber-card" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-purple">SABİT</span> Access (Hardcoded)
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port kalıcı olarak access modundadır ve tek bir VLAN'e aittir.
+      </p>
+      <div style="font-size: 0.82em; color: var(--text-muted); line-height: 1.45;">
+        Asla trunk oluşturmaz; ancak <code>nonegotiate</code> yapılmadığı sürece konfigürasyona bağlı olarak DTP frame'leri yayabilir.
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/58_dtp_network_setup.html -->
+<!-- SLIDE 58: DTP Attack Network Setup -->
+<section>
+  <h2><i class="fa-solid fa-network-wired highlight-htb"></i> DTP Saldırı Topolojisi (Network Setup)</h2>
+  <p class="slide-subtitle" style="text-align: center; margin-bottom: 0.8rem;">
+    Saldırgan ve hedef switch arasındaki DTP müzakere ve bağlantı senaryosu.
+  </p>
+
+  <div style="text-align: center; margin-top: 0.5rem;">
+    <img src="media/dtp_attack_network_example.webp" alt="DTP Attack Network Example" style="max-height: 480px; width: auto; max-width: 95%; display: block; margin: 0 auto; border-radius: 8px; object-fit: contain;">
+  </div>
+</section>
+
+      <!-- Loaded from slides/59_dtp_attack_switch_spoofing.html -->
+<!-- SLIDE 59: DTP Attack (Switch Spoofing) -->
+<section>
+  <h2><i class="fa-solid fa-user-ninja highlight-red"></i> DTP Saldırısı: Switch Spoofing</h2>
+  <p class="slide-subtitle">
+    Saldırganın switch taklidi yaparak portu trunk moduna geçirmesi ve tüm VLAN'lere sızması.
+  </p>
+
+  <div class="grid-3">
+    <!-- Adım 1: Saldırı Mekanizması -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">1. SALDIRI</span> Switch Spoofing
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Sahte switch kimliğiyle trunk müzakeresi:
+      </p>
+      <ul class="threat-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Araçlar:</strong> Saldırgan <span class="highlight-red">Yersinia</span> veya <strong>Scapy</strong> ile sahte DTP paketleri üretir.
+        </li>
+        <li>
+          <strong>DTP Enjeksiyonu:</strong> Porta sahte bir <em>Dynamic Desirable</em> frame'i gönderir.
+        </li>
+        <li>
+          <strong>Trunk Dönüşümü:</strong> Switch portu <em>Dynamic Auto</em> modundaysa, el sıkışmayı kabul ederek hattı anında <strong>Trunk</strong> yapar!
+        </li>
+      </ul>
+    </div>
+
+    <!-- Adım 2: Saldırının Etkisi -->
+    <div class="cyber-card threat">
+      <div class="card-title">
+        <span class="cyber-badge badge-red">2. ETKİ</span> Çift Yönlü Erişim
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Katman 2 segmentasyonunun çöküşü:
+      </p>
+      <ul class="threat-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Tüm VLAN'ler Açıkta:</strong> Saldırgan artık trunk hattındadır; switch'teki tüm VLAN'lerin trafiği saldırgana akmaya başlar.
+        </li>
+        <li>
+          <strong>Çift Yönlü Trafik:</strong> Double Tagging'deki tek yönlülük (one-way) sınırı aşılır; saldırgan kurbanlarla doğrudan iki yönlü konuşabilir.
+        </li>
+        <li>
+          <strong>Trafik Dinleme (Sniffing):</strong> Ağdaki hassas verileri dinleyebilir ve MITM saldırıları yürütebilir.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Adım 3: Savunma ve Hardening -->
+    <div class="cyber-card secure">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">3. SAVUNMA</span> Hardening
+      </div>
+      <p style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.85em;">
+        Cisco CLI ile DTP zaafiyetini kapatma:
+      </p>
+      <ul class="secure-list" style="font-size: 0.86em; margin-bottom: 0;">
+        <li>
+          <strong>Portu Sabitlemek:</strong> Uç kullanıcı portlarını manuel olarak access moduna alın:
+          <br><code style="font-size: 0.9em; color: var(--htb-green);">switchport mode access</code>
+        </li>
+        <li>
+          <strong>DTP'yi Kapatmak:</strong> Portun DTP frame'i göndermesini engelleyin:
+          <br><code style="font-size: 0.9em; color: var(--accent-cyan);">switchport nonegotiate</code>
+        </li>
+        <li>
+          <strong>Kullanılmayan Portlar:</strong> Tüm boş portları <code>shutdown</code> edin ve kullanılmayan bir VLAN'e atayın.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <!-- Loaded from slides/60_vlan_enumeration_techniques.html -->
+<!-- SLIDE 60: VLAN Enumeration Techniques -->
+<section>
+  <h2><i class="fa-solid fa-magnifying-glass-nodes highlight-htb"></i> VLAN Keşif Yöntemleri (Enumeration)</h2>
+  
+  <p class="slide-subtitle" style="font-size: 1.1em; line-height: 1.6; color: var(--text-main); margin-bottom: 2.2rem; text-align: left; max-width: 1050px;">
+    VLAN Hopping saldırılarını nasıl gerçekleştirebileceğimizi konuştuk; ancak her saldırının belirli <span class="highlight-yellow">ön koşulları (dependencies)</span> vardır. Hedef sistemde bu ön koşulların mevcut olup olmadığını nasıl tespit ederiz?
+  </p>
+
+  <div style="text-align: left; max-width: 950px; font-size: 1.18em; line-height: 1.85;">
+    <p style="color: var(--htb-green); font-weight: 700; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 1em;">
+      <i class="fa-solid fa-satellite-dish"></i> Pasif Keşif (Passive Enumeration)
+    </p>
+    <ul style="margin-bottom: 2rem; padding-left: 1.2rem;">
+      <li><strong>Sniffing CDP</strong> (Cisco Discovery Protocol)</li>
+      <li><strong>Sniffing LLDP</strong> (Link Layer Discovery Protocol)</li>
+      <li><strong>VLAN ID by Subnet</strong> (IP Subnet Eşlemesi)</li>
+    </ul>
+
+    <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 1em;">
+      <i class="fa-solid fa-bolt"></i> Aktif Keşif (Active Enumeration)
+    </p>
+    <ul style="padding-left: 1.2rem;">
+      <li><strong>The "Untagged vs Tagged" Ping Test</strong></li>
+    </ul>
+  </div>
+</section>
+
       <!-- Loaded from slides/summary.html -->
 <!-- SLIDE: Module Summary -->
 <section data-background-gradient="radial-gradient(circle, rgba(159,239,0,0.15) 0%, rgba(11,18,31,1) 100%)">

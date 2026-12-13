@@ -1,0 +1,26 @@
+<!-- SLIDE 60: VLAN Enumeration Techniques -->
+<section>
+  <h2><i class="fa-solid fa-magnifying-glass-nodes highlight-htb"></i> VLAN Keşif Yöntemleri (Enumeration)</h2>
+  
+  <p class="slide-subtitle" style="font-size: 1.1em; line-height: 1.6; color: var(--text-main); margin-bottom: 2.2rem; text-align: left; max-width: 1050px;">
+    VLAN Hopping saldırılarını nasıl gerçekleştirebileceğimizi konuştuk; ancak her saldırının belirli <span class="highlight-yellow">ön koşulları (dependencies)</span> vardır. Hedef sistemde bu ön koşulların mevcut olup olmadığını nasıl tespit ederiz?
+  </p>
+
+  <div style="text-align: left; max-width: 950px; font-size: 1.18em; line-height: 1.85;">
+    <p style="color: var(--htb-green); font-weight: 700; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 1em;">
+      <i class="fa-solid fa-satellite-dish"></i> Pasif Keşif (Passive Enumeration)
+    </p>
+    <ul style="margin-bottom: 2rem; padding-left: 1.2rem;">
+      <li><strong>Sniffing CDP</strong> (Cisco Discovery Protocol)</li>
+      <li><strong>Sniffing LLDP</strong> (Link Layer Discovery Protocol)</li>
+      <li><strong>VLAN ID by Subnet</strong> (IP Subnet Eşlemesi)</li>
+    </ul>
+
+    <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.6rem; font-family: var(--font-mono); font-size: 1em;">
+      <i class="fa-solid fa-bolt"></i> Aktif Keşif (Active Enumeration)
+    </p>
+    <ul style="padding-left: 1.2rem;">
+      <li><strong>The "Untagged vs Tagged" Ping Test</strong></li>
+    </ul>
+  </div>
+</section>

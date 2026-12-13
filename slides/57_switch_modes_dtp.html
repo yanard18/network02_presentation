@@ -1,0 +1,67 @@
+<!-- SLIDE 57: The Core DTP Switch Modes -->
+<section>
+  <h2><i class="fa-solid fa-sliders highlight-htb"></i> Switch Port Modları (The Core DTP Modes)</h2>
+  <p class="slide-subtitle" style="margin-bottom: 0.8rem;">
+    Cisco switch portlarının DTP müzakeresindeki 4 temel çalışma modu ve davranış kuralları.
+  </p>
+
+  <div class="grid-2" style="gap: 0.85rem;">
+    <!-- Mod 1: Dynamic Auto -->
+    <div class="cyber-card" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-htb">PASİF</span> Dynamic Auto
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port aktif olarak trunk kurmaya çalışmaz, sadece gelen DTP paketlerini dinler.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 0.82em; color: var(--accent-cyan); margin-bottom: 0.4rem;">
+        <i class="fa-solid fa-comment-dots"></i> <em>"Benden istersen trunk olurum."</em>
+      </div>
+      <div style="font-size: 0.78em; color: var(--text-muted);">
+        Yeni nesil Cisco switch'lerdeki <strong>varsayılan ayardır</strong>.
+      </div>
+    </div>
+
+    <!-- Mod 2: Dynamic Desirable -->
+    <div class="cyber-card threat" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-red">AKTİF</span> Dynamic Desirable
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port karşı tarafa aktif olarak DTP frame'leri gönderir ve hattı trunk yapmaya zorlar.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 0.82em; color: var(--accent-yellow); margin-bottom: 0.4rem;">
+        <i class="fa-solid fa-bullhorn"></i> <em>"Trunk olmak istiyorum, haydi kuralım!"</em>
+      </div>
+      <div style="font-size: 0.78em; color: var(--text-muted);">
+        Eski Cisco switch'lerdeki <strong>varsayılan ayardı</strong>.
+      </div>
+    </div>
+
+    <!-- Mod 3: Trunk (Hardcoded) -->
+    <div class="cyber-card secure" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-cyan">SABİT</span> Trunk (Hardcoded)
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port kalıcı olarak trunk moduna sabitlenmiştir (<code>mode trunk</code>).
+      </p>
+      <div style="font-size: 0.82em; color: var(--text-muted); line-height: 1.45;">
+        Buna rağmen enkapsülasyon türünü (ISL veya 802.1Q) müzakere etmek ve durumunu bildirmek için DTP göndermeye devam eder.
+      </div>
+    </div>
+
+    <!-- Mod 4: Access (Hardcoded) -->
+    <div class="cyber-card" style="padding: 0.9rem 1.1rem;">
+      <div class="card-title" style="font-size: 1.08em; margin-bottom: 0.35rem;">
+        <span class="cyber-badge badge-purple">SABİT</span> Access (Hardcoded)
+      </div>
+      <p style="font-size: 0.88em !important; margin-bottom: 0.4rem; color: var(--text-main); line-height: 1.5 !important;">
+        Port kalıcı olarak access modundadır ve tek bir VLAN'e aittir.
+      </p>
+      <div style="font-size: 0.82em; color: var(--text-muted); line-height: 1.45;">
+        Asla trunk oluşturmaz; ancak <code>nonegotiate</code> yapılmadığı sürece konfigürasyona bağlı olarak DTP frame'leri yayabilir.
+      </div>
+    </div>
+  </div>
+</section>
