@@ -32,9 +32,9 @@
     </h3>
     
     <div style="display: flex; justify-content: center; gap: 1.8rem; font-family: var(--font-mono); font-size: 0.95rem;">
-      <span class="cyber-badge badge-htb"><i class="fa-solid fa-network-wired"></i> Ağ Temelleri & Protokoller</span>
-      <span class="cyber-badge badge-red"><i class="fa-solid fa-bug"></i> Zafiyetler & Saldırılar</span>
-      <span class="cyber-badge badge-purple"><i class="fa-solid fa-lock"></i> Savunma & Sertleştirme</span>
+      <span class="cyber-badge badge-htb"><i class="fa-solid fa-network-wired"></i> Network Discovery</span>
+      <span class="cyber-badge badge-red"><i class="fa-solid fa-bug"></i> Network Attacks</span>
+      <span class="cyber-badge badge-purple"><i class="fa-solid fa-lock"></i> Hardening</span>
     </div>
   </div>
 </section>
@@ -42,7 +42,7 @@
       <!-- Loaded from slides/agenda.html -->
 <!-- SLIDE 2: Presentation Roadmap / Agenda -->
 <section>
-  <h2><i class="fa-solid fa-list-check highlight-htb"></i> Presentation Roadmap & Agenda</h2>
+  <h2><i class="fa-solid fa-list-check highlight-htb"></i> Sunum Yol Haritasi</h2>
   <p class="slide-subtitle">
     This presentation is structured into 3 core logical blocks:
   </p>
@@ -55,16 +55,19 @@
         <li><strong>Topic 1.1:</strong> What is Nmap?</li>
         <li><strong>Topic 1.2:</strong> Why We Need Nmap</li>
         <li><strong>Topic 1.3:</strong> Scan Types & Techniques</li>
+        <li><strong>Topic 1.4:</strong> Masscan</li>
       </ul>
     </div>
 
     <!-- BLOCK 2 -->
     <div class="cyber-card">
-      <div class="card-title"><span class="cyber-badge badge-cyan">BLOCK 2</span> Vulnerabilities & Attacks</div>
+      <div class="card-title"><span class="cyber-badge badge-cyan">BLOCK 2</span> Network Attacks</div>
       <ul style="margin-bottom: 0;">
-        <li><strong>Topic 2.1:</strong> Port Exploitation</li>
-        <li><strong>Topic 2.2:</strong> Service Misconfigurations</li>
-        <li><strong>Topic 2.3:</strong> Protocol Weaknesses</li>
+        <li><strong>Topic 2.1:</strong> ARP Poison</li>
+        <li><strong>Topic 2.2:</strong> DHCP Attacks</li>
+        <li><strong>Topic 2.3:</strong> DNS Cache Poison</li>
+        <li><strong>Topic 2.4:</strong> VLAN Hopping</li>
+        <li><strong>Topic 2.5:</strong> Vulnerable Services</li>
       </ul>
     </div>
 
@@ -72,15 +75,16 @@
     <div class="cyber-card">
       <div class="card-title"><span class="cyber-badge badge-purple">BLOCK 3</span> Defense & Hardening</div>
       <ul style="margin-bottom: 0;">
-        <li><strong>Topic 3.1:</strong> Firewall Rules & IDS/IPS</li>
-        <li><strong>Topic 3.2:</strong> Port Hardening</li>
-        <li><strong>Topic 3.3:</strong> Best Practices & Mitigation</li>
+        <li><strong>Topic 3.1:</strong> Microsegmentation</li>
       </ul>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/01_what_is_nmap.html -->
+      <!-- Vertical Topic Group #3 (4 slides) -->
+      <section>
+
+        <!-- Loaded from slides/01_what_is_nmap.html -->
 <!-- SLIDE: What is Nmap? -->
 <section>
   <h2><i class="fa-solid fa-crosshairs highlight-htb"></i> Nmap Nedir?</h2>
@@ -124,63 +128,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/02_why_nmap.html -->
-<!-- SLIDE: Why We Need Nmap -->
-<section>
-  <h2><i class="fa-solid fa-shield-virus highlight-htb"></i> Nmap'e Neden İhtiyaç Duyarız?</h2>
-  <p class="slide-subtitle">
-    Ağ yönetimi, güvenlik denetimi ve tehdit savunmasında temel kullanım senaryoları.
-  </p>
-
-  <div class="grid-3">
-    <!-- Card 1: Network Inventory & Visibility -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-htb">VISIBILITY</span> Ağ Envanteri
-      </div>
-      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.9em;">
-        Eksiksiz ağ farkındalığı ve kontrolü sağlar.
-      </p>
-      <ul>
-        <li>Bağlı tüm sistemleri ve aktif IP aralıklarını haritalandırır.</li>
-        <li>Yetkisiz veya kural dışı (rogue) cihazları anında tespit eder.</li>
-        <li>Servis çalışma süresini (uptime) ve ağ erişilebilirliğini izler.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Security Auditing & Vulnerability Discovery -->
-    <div class="cyber-card threat">
-      <div class="card-title">
-        <span class="cyber-badge badge-red">AUDITING</span> Zafiyet Analizi
-      </div>
-      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.9em;">
-        Saldırganlardan önce potansiyel saldırı yüzeylerini belirler.
-      </p>
-      <ul class="threat-list">
-        <li>Açıkta kalan veya gereksiz açık portları ortaya çıkarır.</li>
-        <li>Yamalanmamış ve güncel olmayan servis sürümlerini işaretler.</li>
-        <li>Nmap Scripting Engine (NSE) ile zafiyet kontrollerini otomatikleştirir.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Firewall & Defense Verification -->
-    <div class="cyber-card secure">
-      <div class="card-title">
-        <span class="cyber-badge badge-cyan">DEFENSE</span> Politika Doğrulama
-      </div>
-      <p style="margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.9em;">
-        Güvenlik kontrollerini ve erişim kurallarını doğrular.
-      </p>
-      <ul class="secure-list">
-        <li>Firewall filtrelemesini ve ACL verimliliğini test eder.</li>
-        <li>Ağ segmentasyonu kontrollerini doğrular.</li>
-        <li>Güvenlik standartlarına uyumluluğu sağlar.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-      <!-- Loaded from slides/03_nmap_live_target.html -->
+        <!-- Loaded from slides/03_nmap_live_target.html -->
 <!-- SLIDE: Nmap Basic Scan -->
 <section>
   <h2><i class="fa-solid fa-terminal highlight-htb"></i> Nmap Temel Tarama</h2>
@@ -193,7 +141,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04_nmap_responses.html -->
+        <!-- Loaded from slides/04_nmap_responses.html -->
 <!-- SLIDE: Nmap Port States & Responses -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> Nmap Port Durumları ve Yanıtlar</h2>
@@ -246,7 +194,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04a_nmap_raw_packets.html -->
+        <!-- Loaded from slides/04a_nmap_raw_packets.html -->
 <!-- SLIDE: Nmap Raw Packets -->
 <section>
   <h2><i class="fa-solid fa-microchip highlight-htb"></i> Nmap ve Raw Paketler</h2>
@@ -300,8 +248,12 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/04b_tcp_syn_scan_overview.html -->
+      <!-- Vertical Topic Group #4 (3 slides) -->
+      <section>
+
+        <!-- Loaded from slides/04b_tcp_syn_scan_overview.html -->
 <!-- SLIDE: TCP-SYN (Stealth) Scan Overview -->
 <section>
   <h2><i class="fa-solid fa-user-ninja highlight-htb"></i> TCP-SYN (Stealth) Scan (<code style="color: var(--htb-green);">-sS</code>)</h2>
@@ -360,7 +312,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04c_tcp_syn_scan_filtered.html -->
+        <!-- Loaded from slides/04c_tcp_syn_scan_filtered.html -->
 <!-- SLIDE: TCP-SYN Scan Filtered Ports & Retransmission -->
 <section>
   <h2><i class="fa-solid fa-filter-circle-xmark highlight-htb"></i> TCP-SYN Scan: Filtrelenmiş Portlar ve Retransmission</h2>
@@ -387,8 +339,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
           <span class="cyber-badge badge-cyan">RETRANSMISSION</span> Ağ Üzerinde Yeniden Deneme
         </div>
         <ul>
-          <li><strong>Yavaş Ağlar ve Yeniden Denemeler:</strong> Hedef veya ağ yavaş/filtrelenmiş olduğunda, TCP vazgeçmeden önce birden fazla <code style="color: var(--htb-green);">SYN</code> paketi gönderir.</li>
-          <li><strong>Prob Yeniden Denemesi:</strong> Filtrelenmiş NetBIOS portu <code style="color: var(--htb-green);">139</code> üzerindeki SYN tarama örneğinde problar tekrar gönderilir.</li>
+          <li><strong>Retransmission:</strong> Hedef veya ağ yavaş/filtrelenmiş olduğunda, TCP vazgeçmeden önce birden fazla <code style="color: var(--htb-green);">SYN</code> paketi gönderir.</li>
         </ul>
       </div>
     </div>
@@ -421,12 +372,12 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04d_tcp_connect_scan.html -->
+        <!-- Loaded from slides/04d_tcp_connect_scan.html -->
 <!-- SLIDE: TCP Connect Scan (-sT) -->
 <section>
   <h2><i class="fa-solid fa-link highlight-htb"></i> TCP Connect Scan (<code style="color: var(--htb-green);">-sT</code>)</h2>
   <p class="slide-subtitle">
-    The standard full-connection scan used when raw socket privileges are unavailable.
+    Raw socket yetkilerinin bulunmadığı durumlarda kullanılan standart full connection taraması.
   </p>
 
   <div class="grid-2" style="align-items: center; gap: 1.5rem;">
@@ -435,22 +386,21 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">FULL HANDSHAKE</span> Key Characteristics
+          <span class="cyber-badge badge-htb">FULL HANDSHAKE</span> Temel Özellikler
         </div>
         <ul style="margin-bottom: 0.6rem;">
-          <li><strong>Full Handshake:</strong> Completes the complete TCP 3-way handshake (<code style="color: var(--htb-green);">SYN</code> &rarr; <code style="color: var(--htb-green);">SYN-ACK</code> &rarr; <code style="color: var(--htb-green);">ACK</code>).</li>
-          <li><strong>Unprivileged Execution:</strong> Used automatically when raw packets are unavailable (running Nmap without <code style="color: var(--htb-green);">sudo</code>) or scanning IPv6 networks.</li>
-          <li><strong>Berkeley Sockets API:</strong> Issues standard OS system calls (<code style="color: var(--accent-cyan);">connect()</code>), identical to web browsers.</li>
+          <li><strong>Full Handshake:</strong> TCP 3-way handshake (<code style="color: var(--htb-green);">SYN</code> &rarr; <code style="color: var(--htb-green);">SYN-ACK</code> &rarr; <code style="color: var(--htb-green);">ACK</code>) sürecini eksiksiz tamamlar.</li>
+          <li><strong>Unprivileged Execution:</strong> Raw packet erişim yetkisi olmadığında (Nmap <code style="color: var(--htb-green);">sudo</code> kullanılmadan çalıştırıldığında) otomatik olarak tercih edilir.</li>
+          <li><strong>Berkeley Sockets API:</strong> Web tarayıcılarıyla aynı şekilde işletim sisteminin standart <code style="color: var(--accent-cyan);">connect()</code> system call mekanizmasını çağırır.</li>
         </ul>
       </div>
 
       <div class="cyber-card threat">
         <div class="card-title">
-          <span class="cyber-badge badge-red">LOGGING & IDS</span> Stealth Trade-off
+          <span class="cyber-badge badge-red">LOGGING & IDS</span> Stealth Ödünleşimi
         </div>
         <ul class="threat-list" style="margin-bottom: 0;">
-          <li><strong>Application Logging:</strong> Because a full TCP session is established, target applications are highly likely to log the connection event.</li>
-          <li><strong>IDS / IPS Detection:</strong> Intrusion Detection Systems easily detect both SYN and Connect scans due to high-rate connection attempts.</li>
+          <li><strong>Application Logging:</strong> Tam bir TCP session kurulduğu için hedef uygulamaların bağlantı olayını loglama olasılığı son derece yüksektir.</li>
         </ul>
       </div>
     </div>
@@ -462,7 +412,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
       <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow);">
         <img src="media/nmap_tcp_connect_scan.png" alt="TCP Connect Scan Diagram" style="max-height: 220px; width: 100%; display: block; object-fit: contain;">
         <div style="font-family: var(--font-mono); font-size: 0.73rem; color: #333333; font-weight: 600; margin-top: 6px;">
-          <i class="fa-solid fa-network-wired" style="color: #2e7d32;"></i> Full Handshake Exchange & Session Teardown
+          <i class="fa-solid fa-network-wired" style="color: #2e7d32;"></i> Full Handshake Akışı ve Session Teardown
         </div>
       </div>
 
@@ -472,7 +422,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
           <span class="terminal-dot dot-red"></span>
           <span class="terminal-dot dot-yellow"></span>
           <span class="terminal-dot dot-green"></span>
-          <span class="terminal-title">nmap -sT target.htb (Unprivileged user)</span>
+          <span class="terminal-title">nmap -sT target.htb (Unprivileged kullanıcı)</span>
         </div>
         <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.8em;">PORT   STATE SERVICE
 22/tcp open  ssh</code></pre>
@@ -482,13 +432,17 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/04e_udp_scan_overview.html -->
+      <!-- Vertical Topic Group #5 (2 slides) -->
+      <section>
+
+        <!-- Loaded from slides/04e_udp_scan_overview.html -->
 <!-- SLIDE: UDP Scan Overview (-sU) -->
 <section>
   <h2><i class="fa-solid fa-bolt highlight-htb"></i> UDP Scan (<code style="color: var(--htb-green);">-sU</code>)</h2>
   <p class="slide-subtitle">
-    Stateless UDP scanning mechanics, probe response mapping, and state determination.
+    Stateless UDP tarama mekaniği, probe yanıt haritalaması ve durum tespiti.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -497,23 +451,23 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
     <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div class="card-title">
-          <span class="cyber-badge badge-htb">STATE MAPPING</span> Probe Response Rules
+          <span class="cyber-badge badge-htb">STATE MAPPING</span> Probe Yanıt Kuralları
         </div>
         
         <table style="width: 100%; border-collapse: collapse; font-size: 0.82em; margin-top: 0.6rem; color: var(--text-main);">
           <thead>
             <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
-              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Response</th>
-              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Assigned State</th>
+              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Yanıtı</th>
+              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Atanan Durum</th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 8px;">Any UDP response from target port</td>
+              <td style="padding: 8px;">Hedef porttan gelen herhangi bir UDP yanıtı</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-htb" style="font-size: 0.72rem;">open</span></td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 8px;">No response received (after retries)</td>
+              <td style="padding: 8px;">Yanıt alınamadı (yeniden denemeler sonrasında)</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-yellow" style="font-size: 0.72rem;">open | filtered</span></td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
@@ -521,7 +475,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-red" style="font-size: 0.72rem;">closed</span></td>
             </tr>
             <tr>
-              <td style="padding: 8px;">Other ICMP Unreachable (Code 1, 2, 9, 10, 13)</td>
+              <td style="padding: 8px;">Diğer ICMP Unreachable kodları (Code 1, 2, 9, 10, 13)</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-purple" style="font-size: 0.72rem;">filtered</span></td>
             </tr>
           </tbody>
@@ -529,7 +483,7 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
       </div>
 
       <div style="margin-top: 0.8rem; font-size: 0.82em; color: var(--text-muted); padding: 0.5rem 0.8rem; background: rgba(7, 14, 27, 0.6); border-radius: 4px;">
-        <i class="fa-solid fa-circle-info highlight-cyan"></i> Because UDP is connectionless, open ports rarely send back confirmations to empty probes.
+        <i class="fa-solid fa-circle-info highlight-cyan"></i> UDP connectionless bir protokol olduğu için, açık portlar boş probe paketlerine nadiren yanıt doğrulaması döner.
       </div>
     </div>
 
@@ -537,11 +491,11 @@ Nmap done: 1 IP address (1 host up) scanned</code></pre>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-cyan">UDP MECHANICS</span> Empty Probes & Ambiguity
+          <span class="cyber-badge badge-cyan">UDP MECHANICS</span> Boş Probe'lar ve Belirsizlik
         </div>
         <ul style="margin-bottom: 0;">
-          <li><strong>Stateless Protocol:</strong> UDP has no TCP-like handshakes or SYN/ACK packet confirmations.</li>
-          <li><strong>Default Probes:</strong> Nmap sends empty UDP packets to most ports. If no error comes back, Nmap cannot distinguish an open port from a firewall drop $\rightarrow$ <span class="cyber-badge badge-yellow" style="font-size: 0.72rem;">open | filtered</span>.</li>
+          <li><strong>Stateless Protokol:</strong> UDP, TCP benzeri handshake mekanizmalarına veya SYN/ACK paket doğrulamalarına sahip değildir.</li>
+          <li><strong>Default Probe'lar:</strong> Nmap, portların çoğuna boş UDP paketleri gönderir. Herhangi bir hata yanıtı dönmezse, Nmap açık bir port ile firewall drop durumunu ayırt edemez &rarr; <span class="cyber-badge badge-yellow" style="font-size: 0.72rem;">open | filtered</span>.</li>
         </ul>
       </div>
 
@@ -565,12 +519,12 @@ MAC Address: 00:02:E3:14:11:02 (Lite-on)</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04f_udp_scan_challenges.html -->
+        <!-- Loaded from slides/04f_udp_scan_challenges.html -->
 <!-- SLIDE: UDP Scan Challenges & Verification -->
 <section>
-  <h2><i class="fa-solid fa-triangle-exclamation highlight-htb"></i> UDP Challenges & Verification Tricks</h2>
+  <h2><i class="fa-solid fa-triangle-exclamation highlight-htb"></i> UDP Zorlukları ve Doğrulama Yöntemleri</h2>
   <p class="slide-subtitle">
-    Overcoming ICMP rate limiting, resolving open|filtered ambiguity, and manual hop-count analysis.
+    ICMP rate limiting engelini aşma, open|filtered belirsizliğini çözme ve manuel hop-count analizi.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -581,22 +535,22 @@ MAC Address: 00:02:E3:14:11:02 (Lite-on)</code></pre>
       <!-- ICMP Rate Limiting Threat Card -->
       <div class="cyber-card threat">
         <div class="card-title">
-          <span class="cyber-badge badge-red">ICMP RATE LIMITING</span> The Speed Pitfall
+          <span class="cyber-badge badge-red">ICMP RATE LIMITING</span> Hız Tuzağı
         </div>
         <ul class="threat-list" style="margin-bottom: 0.5rem;">
-          <li><strong>Kernel Caps:</strong> Operating systems limit ICMP error generation rate (e.g., Linux caps ICMP unreachable at ~1/sec).</li>
-          <li><strong>High Scan Rates Backfire:</strong> Forcing fast scans with <code style="color: var(--accent-red);">--min-rate 1000</code> causes targets to drop ICMP error packets, turning <span class="cyber-badge badge-red" style="font-size: 0.7rem;">closed</span> ports into false <span class="cyber-badge badge-yellow" style="font-size: 0.7rem;">open|filtered</span> results.</li>
+          <li><strong>Kernel Sınırlamaları:</strong> İşletim sistemleri ICMP hata paketlerinin üretilme hızını sınırlar (örneğin Linux, ICMP unreachable paketlerini saniyede ~1 ile sınırlar).</li>
+          <li><strong>Yüksek Tarama Hızlarının Olumsuz Etkisi:</strong> <code style="color: var(--accent-red);">--min-rate 1000</code> ile hızlı taramaya zorlamak hedefin ICMP hata paketlerini drop etmesine neden olur; bu da <span class="cyber-badge badge-red" style="font-size: 0.7rem;">closed</span> portların yanlışlıkla <span class="cyber-badge badge-yellow" style="font-size: 0.7rem;">open|filtered</span> olarak görünmesine yol açar.</li>
         </ul>
       </div>
 
       <!-- Service Probes Solution Card -->
       <div class="cyber-card secure">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">SOLUTIONS</span> Service Probes (<code style="color: var(--htb-green);">-sV</code>)
+          <span class="cyber-badge badge-htb">ÇÖZÜMLER</span> Service Probe'ları (<code style="color: var(--htb-green);">-sV</code>)
         </div>
         <ul class="secure-list" style="margin-bottom: 0;">
-          <li><strong>Payload-Based Probing:</strong> Enabling <code style="color: var(--htb-green);">-sV</code> (or <code style="color: var(--htb-green);">-A</code>) loads <code style="color: var(--accent-cyan);">nmap-service-probes</code>.</li>
-          <li><strong>Payload Trigger:</strong> Sends real protocol payloads (e.g. DNS queries, SNMP requests) instead of empty packets, triggering real UDP replies to confirm <span class="cyber-badge badge-htb" style="font-size: 0.7rem;">open</span> ports.</li>
+          <li><strong>Payload Tabanlı Probing:</strong> <code style="color: var(--htb-green);">-sV</code> (veya <code style="color: var(--htb-green);">-A</code>) parametresini etkinleştirmek <code style="color: var(--accent-cyan);">nmap-service-probes</code> dosyasını yükler.</li>
+          <li><strong>Payload Tetikleme:</strong> Boş paketler yerine gerçek protokol payload'ları (örneğin DNS sorguları, SNMP istekleri) göndererek gerçek UDP yanıtlarını tetikler ve <span class="cyber-badge badge-htb" style="font-size: 0.7rem;">open</span> portları doğrular.</li>
         </ul>
       </div>
 
@@ -606,10 +560,10 @@ MAC Address: 00:02:E3:14:11:02 (Lite-on)</code></pre>
     <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div class="card-title">
-          <span class="cyber-badge badge-purple">MANUAL TRICK</span> Nping Hop-Count Analysis
+          <span class="cyber-badge badge-purple">MANUEL YÖNTEM</span> Nping Hop-Count Analizi
         </div>
         <p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 0.6rem;">
-          Use <code style="color: var(--accent-cyan);">nping</code> to disambiguate <span class="cyber-badge badge-yellow" style="font-size: 0.7rem;">open|filtered</span> ports by comparing traceroute hop counts against a known closed port:
+          <span class="cyber-badge badge-yellow" style="font-size: 0.7rem;">open|filtered</span> portlardaki belirsizliği gidermek için <code style="color: var(--accent-cyan);">nping</code> ile traceroute hop count değerlerini bilinen closed bir port ile karşılaştırın:
         </p>
 
         <!-- Code Snippet -->
@@ -617,98 +571,33 @@ MAC Address: 00:02:E3:14:11:02 (Lite-on)</code></pre>
           <span class="terminal-dot dot-red"></span>
           <span class="terminal-dot dot-yellow"></span>
           <span class="terminal-dot dot-green"></span>
-          <span class="terminal-title">Compare Hop Counts on Target</span>
+          <span class="terminal-title">Hedef Üzerinde Hop Count Karşılaştırması</span>
         </div>
-        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.7rem; font-size: 0.75em;"># Test suspected open|filtered port
+        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.7rem; font-size: 0.75em;"># Şüpheli open|filtered portu test et
 nping --udp --traceroute -c 13 -p 53 target.htb
 
-# Test known closed port
+# Bilinen closed portu test et
 nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
 
         <ul style="margin-top: 0.8rem; margin-bottom: 0; font-size: 0.88em;">
-          <li><strong>Analysis:</strong> If the hop count on port 53 matches the closed port (54), the target received the probe and dropped the ICMP reply $\rightarrow$ port 53 is actually <strong>closed</strong>.</li>
+          <li><strong>Analiz:</strong> Port 53 üzerindeki hop count değeri closed port (54) ile eşleşiyorsa, hedef probe paketini almış ancak ICMP yanıtını drop etmiştir $\rightarrow$ port 53 aslında <strong>closed</strong> durumundadır.</li>
         </ul>
       </div>
     </div>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/04g_udp_scan_optimization.html -->
-<!-- SLIDE: UDP Scan Speed & Optimization Tactics -->
-<section>
-  <h2><i class="fa-solid fa-gauge-high highlight-htb"></i> UDP Scan Optimization Tactics</h2>
-  <p class="slide-subtitle">
-    Overcoming UDP timeouts and ICMP rate limiting bottlenecks with targeted optimization flags.
-  </p>
+      <!-- Vertical Topic Group #6 (6 slides) -->
+      <section>
 
-  <div class="grid-2" style="gap: 1.2rem;">
-    
-    <!-- Flag 1: Parallel Host Scans -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-htb">PARALLELISM</span> <code style="color: var(--htb-green); font-size: 0.95em;">--min-hostgroup 100</code>
-      </div>
-      <p style="color: var(--text-muted); font-size: 0.88em; margin-bottom: 0.5rem;">
-        Increases parallel host group scanning sizes.
-      </p>
-      <ul style="margin-bottom: 0; font-size: 0.88em;">
-        <li>Scans 100 targets simultaneously rather than waiting sequentially.</li>
-        <li>Bypasses single-host ICMP rate limiting bottlenecks by distributing probes.</li>
-      </ul>
-    </div>
-
-    <!-- Flag 2: Probe Intensity -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-cyan">FAST PROBES</span> <code style="color: var(--accent-cyan); font-size: 0.95em;">--version-intensity 0</code>
-      </div>
-      <p style="color: var(--text-muted); font-size: 0.88em; margin-bottom: 0.5rem;">
-        Restricts service probes during version scans (<code style="color: var(--htb-green);">-sV</code>).
-      </p>
-      <ul style="margin-bottom: 0; font-size: 0.88em;">
-        <li>Only fires the most likely, high-probability service probes (intensity scale 0 to 9).</li>
-        <li>Dramatically reduces scan duration while maintaining key service identification.</li>
-      </ul>
-    </div>
-
-    <!-- Flag 3: Host Timeout -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-purple">TIMEOUT CONTROL</span> <code style="color: var(--accent-purple); font-size: 0.95em;">--host-timeout &lt;time&gt;</code>
-      </div>
-      <p style="color: var(--text-muted); font-size: 0.88em; margin-bottom: 0.5rem;">
-        Prevents single slow hosts from stalling entire scans.
-      </p>
-      <ul style="margin-bottom: 0; font-size: 0.88em;">
-        <li>Gives up on unresponsive targets after a set threshold (e.g., <code style="color: var(--accent-purple);">--host-timeout 30m</code>).</li>
-        <li>Frees up scanner bandwidth for remaining network targets.</li>
-      </ul>
-    </div>
-
-    <!-- Flag 4: Scan Verbosity & Progress -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-yellow">REAL-TIME ETA</span> <code style="color: var(--accent-yellow); font-size: 0.95em;">-v</code> / <code style="color: var(--accent-yellow); font-size: 0.95em;">-v2</code>
-      </div>
-      <p style="color: var(--text-muted); font-size: 0.88em; margin-bottom: 0.5rem;">
-        Enables verbosity and scan progress tracking.
-      </p>
-      <ul style="margin-bottom: 0; font-size: 0.88em;">
-        <li>Prints real-time host status updates and completion ETAs.</li>
-        <li>Allows pressing <code style="color: var(--accent-yellow);">&lt;Space&gt;</code> during scans to inspect live completion percentage.</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-      <!-- Loaded from slides/04h_stealth_tcp_scans.html -->
+        <!-- Loaded from slides/04h_stealth_tcp_scans.html -->
 <!-- SLIDE: TCP FIN, NULL, & Xmas Scans Overview -->
 <section>
   <h2><i class="fa-solid fa-ghost highlight-htb"></i> Stealth TCP Scans: NULL, FIN & Xmas</h2>
   <p class="slide-subtitle">
-    Advanced TCP firewall evasion techniques utilizing malformed packets based on RFC 793 compliance.
+    RFC 793 uyumluluğuna dayalı malformed paketler kullanan gelişmiş TCP firewall evasion teknikleri.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -717,24 +606,24 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">EVASION RATIONALE</span> Why Use Malformed Packets?
+          <span class="cyber-badge badge-htb">EVASION RATIONALE</span> Neden Malformed Paketler Kullanılır?
         </div>
         <ul style="margin-bottom: 0.6rem;">
-          <li><strong>Firewall Bypass:</strong> Non-stateful firewalls block incoming connections by dropping packets with <code style="color: var(--htb-green);">SYN</code> set and <code style="color: var(--accent-cyan);">ACK</code> cleared.</li>
-          <li><strong>Bypassing Rules:</u></strong> Sending packets without <code style="color: var(--htb-green);">SYN</code>, <code style="color: var(--accent-red);">RST</code>, or <code style="color: var(--accent-cyan);">ACK</code> flags bypasses simple SYN-filtering rules.</li>
+          <li><strong>Firewall Bypass:</strong> Non-stateful firewall yapıları, <code style="color: var(--htb-green);">SYN</code> seti aktif ve <code style="color: var(--accent-cyan);">ACK</code> temizlenmiş gelen bağlantı paketlerini drop ederek engeller.</li>
+          <li><strong>Kuralları Atlatma:</strong> <code style="color: var(--htb-green);">SYN</code>, <code style="color: var(--accent-red);">RST</code> veya <code style="color: var(--accent-cyan);">ACK</code> flag'leri içermeyen paketler göndermek, basit SYN-filtering kurallarını atlatır.</li>
         </ul>
       </div>
 
       <div class="cyber-card secure">
         <div class="card-title">
-          <span class="cyber-badge badge-cyan">RFC 793 RULE</span> OS TCP Stack Response Logic
+          <span class="cyber-badge badge-cyan">RFC 793 KURALLARI</span> İşletim Sistemi TCP Stack Yanıt Mantığı
         </div>
         <p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 0.5rem;">
-          RFC 793 dictates how compliant operating systems must handle unexpected TCP packets without SYN/RST/ACK:
+          RFC 793, standartlara uygun işletim sistemlerinin SYN/RST/ACK içermeyen beklenmeyen TCP paketlerini nasıl ele alması gerektiğini belirtir:
         </p>
         <ul class="secure-list" style="margin-bottom: 0;">
-          <li><span class="cyber-badge badge-red" style="font-size: 0.72rem;">closed</span> <strong>Closed Port:</strong> Target system MUST reply with an <code style="color: var(--accent-red);">RST</code> packet.</li>
-          <li><span class="cyber-badge badge-htb" style="font-size: 0.72rem;">open</span> <strong>Open Port:</strong> Target sees an invalid packet and <strong>silently drops it</strong> without replying.</li>
+          <li><span class="cyber-badge badge-red" style="font-size: 0.72rem;">closed</span> <strong>Closed Port:</strong> Hedef sistem bir <code style="color: var(--accent-red);">RST</code> paketi ile yanıt vermek zorundadır.</li>
+          <li><span class="cyber-badge badge-htb" style="font-size: 0.72rem;">open</span> <strong>Open Port:</strong> Hedef sistem geçersiz bir paket görür ve yanıt vermeden <strong>sessizce drop eder</strong>.</li>
         </ul>
       </div>
     </div>
@@ -748,7 +637,7 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
           <span class="cyber-badge badge-htb">FLAG: -sN</span> NULL Scan
         </div>
         <p style="margin: 0; font-size: 0.88em; color: var(--text-main);">
-          Does not set any bits at all. The TCP header flag field is completely <code style="color: var(--htb-green);">0</code>.
+          Hiçbir bit set etmez. TCP header flag alanı tamamen <code style="color: var(--htb-green);">0</code> değerindedir.
         </p>
       </div>
 
@@ -758,7 +647,7 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
           <span class="cyber-badge badge-cyan">FLAG: -sF</span> FIN Scan
         </div>
         <p style="margin: 0; font-size: 0.88em; color: var(--text-main);">
-          Sets only the TCP <code style="color: var(--accent-cyan);">FIN</code> (Finish) bit used to close connections.
+          Bağlantıları kapatmak için kullanılan yalnızca TCP <code style="color: var(--accent-cyan);">FIN</code> (Finish) bitini set eder.
         </p>
       </div>
 
@@ -768,7 +657,7 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
           <span class="cyber-badge badge-purple">FLAG: -sX</span> Xmas Scan
         </div>
         <p style="margin: 0; font-size: 0.88em; color: var(--text-main);">
-          Sets <code style="color: var(--accent-purple);">FIN</code>, <code style="color: var(--accent-purple);">PSH</code>, and <code style="color: var(--accent-purple);">URG</code> flags simultaneously ("lighting the packet up like a Christmas tree").
+          <code style="color: var(--accent-purple);">FIN</code>, <code style="color: var(--accent-purple);">PSH</code> ve <code style="color: var(--accent-purple);">URG</code> flag'lerini aynı anda set eder ("paketi bir yılbaşı ağacı gibi ışıklandırır").
         </p>
       </div>
 
@@ -777,12 +666,12 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04i_stealth_tcp_responses.html -->
+        <!-- Loaded from slides/04i_stealth_tcp_responses.html -->
 <!-- SLIDE: Stealth TCP Responses & OS Limitations -->
 <section>
-  <h2><i class="fa-solid fa-table-list highlight-htb"></i> Stealth TCP Responses & Limitations</h2>
+  <h2><i class="fa-solid fa-table-list highlight-htb"></i> Stealth TCP Yanıtları ve Kısıtlamaları</h2>
   <p class="slide-subtitle">
-    Interpreting probe responses and understanding non-RFC compliant operating system behavior.
+    Probe yanıtlarını yorumlama ve RFC standartlarına uymayan işletim sistemi davranışlarını anlama.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -791,23 +680,23 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
     <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div class="card-title">
-          <span class="cyber-badge badge-htb">STATE MAPPING</span> Stealth Response Table
+          <span class="cyber-badge badge-htb">STATE MAPPING</span> Stealth Yanıt Tablosu
         </div>
         
         <table style="width: 100%; border-collapse: collapse; font-size: 0.85em; margin-top: 0.8rem; color: var(--text-main);">
           <thead>
             <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
-              <th style="padding: 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Response</th>
-              <th style="padding: 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Assigned State</th>
+              <th style="padding: 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Yanıtı</th>
+              <th style="padding: 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Atanan Durum</th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 10px 8px;">No response received (even after retries)</td>
+              <td style="padding: 10px 8px;">Yanıt alınamadı (yeniden denemeler sonrasında bile)</td>
               <td style="padding: 10px 8px; text-align: right;"><span class="cyber-badge badge-yellow" style="font-size: 0.72rem;">open | filtered</span></td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 10px 8px;">TCP <code style="color: var(--accent-red);">RST</code> packet returned</td>
+              <td style="padding: 10px 8px;">TCP <code style="color: var(--accent-red);">RST</code> paketi döndü</td>
               <td style="padding: 10px 8px; text-align: right;"><span class="cyber-badge badge-red" style="font-size: 0.72rem;">closed</span></td>
             </tr>
             <tr>
@@ -819,7 +708,7 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
       </div>
 
       <div style="margin-top: 1rem; font-size: 0.82em; color: var(--text-muted); padding: 0.5rem 0.8rem; background: rgba(7, 14, 27, 0.6); border-radius: 4px;">
-        <i class="fa-solid fa-circle-info highlight-cyan"></i> Open ports drop probes without replying, making them indistinguishable from firewall drops.
+        <i class="fa-solid fa-circle-info highlight-cyan"></i> Open portlar probe paketlerini yanıt vermeden drop eder; bu da onları firewall drop durumundan ayırt etmeyi imkansız kılar.
       </div>
     </div>
 
@@ -829,11 +718,11 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
       <!-- Threat Card for Windows OS Non-compliance -->
       <div class="cyber-card threat">
         <div class="card-title">
-          <span class="cyber-badge badge-red">LIMITATION</span> OS Non-Compliance (Windows/Cisco)
+          <span class="cyber-badge badge-red">KISITLAMA</span> İşletim Sistemi Uyumsuzlukları (Windows/Cisco)
         </div>
         <ul class="threat-list" style="margin-bottom: 0;">
-          <li><strong>RFC 793 Requirement:</strong> Works primarily on Linux, BSD, and Unix systems adhering strictly to RFC 793.</li>
-          <li><strong>Windows / Cisco Behavior:</strong> MS Windows and Cisco devices respond with <code style="color: var(--accent-red);">RST</code> packets to malformed probes regardless of whether the port is open or closed, showing all ports as <span class="cyber-badge badge-red" style="font-size: 0.7rem;">closed</span>.</li>
+          <li><strong>RFC 793 Gereksinimi:</strong> Öncelikli olarak RFC 793 standartlarına katı şekilde uyan Linux, BSD ve Unix sistemlerde çalışır.</li>
+          <li><strong>Windows / Cisco Davranışı:</strong> MS Windows ve Cisco cihazları, port açık veya kapalı olsun, malformed probe'lara <code style="color: var(--accent-red);">RST</code> paketleriyle yanıt verir; bu da tüm portların <span class="cyber-badge badge-red" style="font-size: 0.7rem;">closed</span> görünmesine yol açar.</li>
         </ul>
       </div>
 
@@ -856,12 +745,12 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04j_tcp_ack_scan.html -->
+        <!-- Loaded from slides/04j_tcp_ack_scan.html -->
 <!-- SLIDE: TCP ACK Scan (-sA) -->
 <section>
   <h2><i class="fa-solid fa-shield-halved highlight-htb"></i> TCP ACK Scan (<code style="color: var(--htb-green);">-sA</code>)</h2>
   <p class="slide-subtitle">
-    Mapping firewall rulesets, detecting stateful filtering, and identifying reachable ports.
+    Firewall kural setlerini haritalama ve stateful/stateless yapısını tespit etme.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -870,22 +759,22 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">FLAG: -sA</span> Firewall Ruleset Mapping
+          <span class="cyber-badge badge-htb">FLAG: -sA</span> Firewall Kural Seti Haritalama
         </div>
         <ul style="margin-bottom: 0.6rem;">
-          <li><strong>Unique Objective:</strong> Unlike other scans, TCP ACK scan <strong>never determines open ports</strong> (or even <code style="color: var(--accent-yellow);">open|filtered</code>).</li>
-          <li><strong>Primary Purpose:</strong> Used exclusively to map out firewall rulesets and determine whether firewalls are <strong>stateful</strong> or <strong>stateless</strong>.</li>
-          <li><strong>Probe Flag:</strong> Sends probe packets with only the <code style="color: var(--accent-cyan);">ACK</code> flag set.</li>
+          <li><strong>Port Durumu Tespit Etmez:</strong> Açık portları veya <code style="color: var(--accent-yellow);">open|filtered</code> durumunu belirlemez.</li>
+          <li><strong>Temel Amaç:</strong> Firewall yapısının <strong>stateful</strong> veya <strong>stateless</strong> olduğunu tespit eder.</li>
+          <li><strong>Probe Flag:</strong> Yalnızca <code style="color: var(--accent-cyan);">ACK</code> flag'li probe paketleri gönderir.</li>
         </ul>
       </div>
 
       <div class="cyber-card secure">
         <div class="card-title">
-          <span class="cyber-badge badge-cyan">FIREWALL STATE</span> Stateful vs. Stateless
+          <span class="cyber-badge badge-cyan">FIREWALL YAPISI</span> Stateful vs Stateless
         </div>
         <ul class="secure-list" style="margin-bottom: 0;">
-          <li><strong>Stateless Firewalls:</strong> Pass unexpected ACK probes through $\rightarrow$ ports respond with <code style="color: var(--accent-red);">RST</code> and are labeled <span class="cyber-badge badge-cyan" style="font-size: 0.72rem;">unfiltered</span>.</li>
-          <li><strong>Stateful Firewalls:</strong> Track active connection tables; drop unexpected ACK probes without an active session $\rightarrow$ labeled <span class="cyber-badge badge-purple" style="font-size: 0.72rem;">filtered</span>.</li>
+          <li><strong>Stateless Firewall:</strong> ACK paketlerini geçirir $\rightarrow$ portlar <code style="color: var(--accent-red);">RST</code> döner $\rightarrow$ <span class="cyber-badge badge-cyan" style="font-size: 0.72rem;">unfiltered</span>.</li>
+          <li><strong>Stateful Firewall:</strong> Session tablosu tutar; oturumsuz ACK paketlerini drop eder $\rightarrow$ <span class="cyber-badge badge-purple" style="font-size: 0.72rem;">filtered</span>.</li>
         </ul>
       </div>
     </div>
@@ -896,27 +785,27 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
       <!-- Probe Response Table Card -->
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-purple">STATE MAPPING</span> ACK Probe Response Table
+          <span class="cyber-badge badge-purple">DURUM HARİTALAMASI</span> ACK Yanıt Tablosu
         </div>
         
         <table style="width: 100%; border-collapse: collapse; font-size: 0.84em; margin-top: 0.6rem; color: var(--text-main);">
           <thead>
             <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
-              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Response</th>
-              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Assigned State</th>
+              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading);">Probe Yanıtı</th>
+              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading); text-align: right;">Atanan Durum</th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 8px;">TCP <code style="color: var(--accent-red);">RST</code> packet returned</td>
+              <td style="padding: 8px;">TCP <code style="color: var(--accent-red);">RST</code> yanıtı</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-cyan" style="font-size: 0.72rem;">unfiltered</span></td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 8px;">No response received (after retries)</td>
+              <td style="padding: 8px;">Yanıt yok (timeout)</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-purple" style="font-size: 0.72rem;">filtered</span></td>
             </tr>
             <tr>
-              <td style="padding: 8px;">ICMP Unreachable (Type 3, Code 1, 2, 3, 9, 10, 13)</td>
+              <td style="padding: 8px;">ICMP Unreachable (Type 3)</td>
               <td style="padding: 8px; text-align: right;"><span class="cyber-badge badge-purple" style="font-size: 0.72rem;">filtered</span></td>
             </tr>
           </tbody>
@@ -941,12 +830,12 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/04k_tcp_idle_scan_overview.html -->
+        <!-- Loaded from slides/04k_tcp_idle_scan_overview.html -->
 <!-- SLIDE: TCP Idle Scan Overview (-sI) -->
 <section>
   <h2><i class="fa-solid fa-user-secret highlight-htb"></i> TCP Idle Scan (<code style="color: var(--htb-green);">-sI</code>)</h2>
   <p class="slide-subtitle">
-    "Blind" port scanning technique that bounces forged packets off an innocent zombie host.
+    Forged paketleri masum bir zombie host üzerinden sektiren "blind" port tarama tekniği.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -957,22 +846,22 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
       <!-- Blind Scanning Concept -->
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">BLIND SCANNING</span> Evasion & Spoofing
+          <span class="cyber-badge badge-htb">BLIND SCANNING</span> Evasion ve Spoofing
         </div>
         <ul style="margin-bottom: 0.6rem;">
-          <li><strong>Zero Direct Packets:</strong> Attacker scans target without sending a single packet from their own IP address directly to the target.</li>
-          <li><strong>Zombie Host Bouncing:</strong> Traffic is bounced off an idle "zombie" host. Target IDS logs will list the innocent zombie as the attacker.</li>
+          <li><strong>Sıfır Doğrudan Paket:</strong> Saldırgan, kendi IP adresinden hedefe doğrudan tek bir paket bile göndermeden hedefi tarar.</li>
+          <li><strong>Zombie Host Üzerinden Sektirme:</strong> Trafik, boşta (idle) duran bir "zombie" host üzerinden sektirilir. Hedef IDS logları masum zombie host'u saldırgan olarak kaydeder.</li>
         </ul>
       </div>
 
       <!-- Packet Forging Logic -->
       <div class="cyber-card secure">
         <div class="card-title">
-          <span class="cyber-badge badge-cyan">RAW PACKETS</span> Forging the SYN Probe
+          <span class="cyber-badge badge-cyan">RAW PACKETS</span> SYN Probe Paketini Forged Oluşturma
         </div>
         <ul class="secure-list" style="margin-bottom: 0;">
-          <li><strong>Craft TCP Payload:</strong> Sets <code style="color: var(--htb-green);">SYN = 1</code> requesting target port connection.</li>
-          <li><strong>IP Header Spoofing:</strong> Sets <strong>Destination IP</strong> = Target IP, and <strong>Source IP</strong> = Zombie IP!</li>
+          <li><strong>TCP Payload Oluşturma:</strong> Hedef port bağlantısı talep etmek için <code style="color: var(--htb-green);">SYN = 1</code> olarak ayarlar.</li>
+          <li><strong>IP Header Spoofing:</strong> <strong>Destination IP</strong> = Target IP ve <strong>Source IP</strong> = Zombie IP olarak ayarlar!</li>
         </ul>
       </div>
 
@@ -985,7 +874,7 @@ nping --udp --traceroute -c 13 -p 54 target.htb</code></pre>
       <div style="background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow); text-align: center;">
         <img src="media/idle_scan_ip_id_field.png" alt="IP Header ID Field" style="max-height: 170px; width: 100%; display: block; object-fit: contain;">
         <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #333333; font-weight: 600; margin-top: 6px;">
-          <i class="fa-solid fa-barcode" style="color: #2e7d32;"></i> 16-Bit IP Packet Identification Field (Increments Sequentially)
+          <i class="fa-solid fa-barcode" style="color: #2e7d32;"></i> 16-Bit IP Packet Identification (IP ID) Alanı (Sırayla Artar)
         </div>
       </div>
 
@@ -1007,12 +896,12 @@ PORT   STATE SERVICE
   </div>
 </section>
 
-      <!-- Loaded from slides/04l_tcp_idle_scan_open.html -->
+        <!-- Loaded from slides/04l_tcp_idle_scan_open.html -->
 <!-- SLIDE: TCP Idle Scan Open Port Mechanics -->
 <section>
-  <h2><i class="fa-solid fa-door-open highlight-htb"></i> Idle Scan: Open Port Execution</h2>
+  <h2><i class="fa-solid fa-door-open highlight-htb"></i> Idle Scan: Open Port Çalışma Mantığı</h2>
   <p class="slide-subtitle">
-    Step-by-step packet flow and IP ID increment analysis (+2) when scanning an open target port.
+    Açık bir hedef port taranırken adım adım paket akışı ve IP ID artış analizi (+2).
   </p>
 
   <div class="grid-2" style="align-items: center; gap: 1.4rem;">
@@ -1021,27 +910,27 @@ PORT   STATE SERVICE
     <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div class="card-title">
-          <span class="cyber-badge badge-htb">STEP-BY-STEP</span> Open Port IP ID Flow
+          <span class="cyber-badge badge-htb">STEP-BY-STEP</span> Open Port IP ID Akışı
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.8rem; font-size: 0.86em;">
           
           <!-- Step 1 -->
           <div style="border-left: 3px solid var(--htb-green); padding-left: 0.8rem;">
-            <strong style="color: var(--htb-green);">Step 1: Probe Zombie's Initial IP ID</strong>
-            <div style="color: var(--text-muted);">Attacker sends <code style="color: var(--htb-green);">SYN-ACK</code> to zombie. Zombie responds with <code style="color: var(--accent-red);">RST</code>, disclosing <code style="color: var(--htb-green);">IP ID = 31337</code>.</div>
+            <strong style="color: var(--htb-green);">Adım 1: Zombie'nin Başlangıç IP ID Değerini Probe Etme</strong>
+            <div style="color: var(--text-muted);">Attacker, zombie'ye bir <code style="color: var(--htb-green);">SYN-ACK</code> gönderir. Zombie, <code style="color: var(--accent-red);">RST</code> ile yanıt verir ve <code style="color: var(--htb-green);">IP ID = 31337</code> değerini ortaya çıkarır.</div>
           </div>
 
           <!-- Step 2 -->
           <div style="border-left: 3px solid var(--accent-cyan); padding-left: 0.8rem;">
-            <strong style="color: var(--accent-cyan);">Step 2: Forge SYN to Target</strong>
-            <div style="color: var(--text-muted);">Target port is OPEN; sends <code style="color: var(--htb-green);">SYN-ACK</code> to zombie. Zombie sends <code style="color: var(--accent-red);">RST</code> to target, incrementing its IP ID to <code style="color: var(--accent-cyan);">31338</code>.</div>
+            <strong style="color: var(--accent-cyan);">Adım 2: Hedefe Forged SYN Gönderme</strong>
+            <div style="color: var(--text-muted);">Hedef port OPEN durumundadır; zombie'ye bir <code style="color: var(--htb-green);">SYN-ACK</code> gönderir. Zombie, hedefe <code style="color: var(--accent-red);">RST</code> göndererek kendi IP ID değerini <code style="color: var(--accent-cyan);">31338</code> olarak artırır.</div>
           </div>
 
           <!-- Step 3 -->
           <div style="border-left: 3px solid var(--accent-purple); padding-left: 0.8rem;">
-            <strong style="color: var(--accent-purple);">Step 3: Re-probe Zombie's IP ID</strong>
-            <div style="color: var(--text-muted);">Attacker probes zombie again. Zombie returns <code style="color: var(--accent-red);">RST</code> with <code style="color: var(--accent-purple);">IP ID = 31339</code>.</div>
+            <strong style="color: var(--accent-purple);">Adım 3: Zombie IP ID Değerini Yeniden Probe Etme</strong>
+            <div style="color: var(--text-muted);">Attacker, zombie'yi tekrar probe eder. Zombie, <code style="color: var(--accent-purple);">IP ID = 31339</code> değeriyle bir <code style="color: var(--accent-red);">RST</code> döndürür.</div>
           </div>
 
         </div>
@@ -1049,7 +938,7 @@ PORT   STATE SERVICE
 
       <!-- Verdict Badge Box -->
       <div style="margin-top: 1rem; padding: 0.65rem 0.9rem; background: rgba(159, 239, 0, 0.12); border: 1px solid var(--htb-green); border-radius: 6px; font-size: 0.86em; color: var(--text-white);">
-        <i class="fa-solid fa-check-circle highlight-htb"></i> <strong>Verdict:</strong> Total IP ID incremented by <strong>+2</strong> $\rightarrow$ Target Port is <span class="cyber-badge badge-htb" style="font-size: 0.72rem;">open</span>!
+        <i class="fa-solid fa-check-circle highlight-htb"></i> <strong>Sonuç:</strong> Toplam IP ID <strong>+2</strong> arttı $\rightarrow$ Hedef Port <span class="cyber-badge badge-htb" style="font-size: 0.72rem;">open</span>!
       </div>
     </div>
 
@@ -1057,19 +946,19 @@ PORT   STATE SERVICE
     <div style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow); text-align: center;">
       <img src="media/idle_scan_open_port.png" alt="Idle Scan Open Port Diagram" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
       <div style="font-family: var(--font-mono); font-size: 0.73rem; color: #333333; font-weight: 600; margin-top: 6px;">
-        <i class="fa-solid fa-diagram-project" style="color: #2e7d32;"></i> Figure: Open Port Sequence (Attacker &rarr; Zombie &rarr; Target)
+        <i class="fa-solid fa-diagram-project" style="color: #2e7d32;"></i> Şekil: Open Port Adım Sırası (Attacker &rarr; Zombie &rarr; Target)
       </div>
     </div>
 
   </div>
 </section>
 
-      <!-- Loaded from slides/04m_tcp_idle_scan_closed_filtered.html -->
+        <!-- Loaded from slides/04m_tcp_idle_scan_closed_filtered.html -->
 <!-- SLIDE: TCP Idle Scan Closed & Filtered Ports -->
 <section>
-  <h2><i class="fa-solid fa-ban highlight-htb"></i> Idle Scan: Closed & Filtered Ports</h2>
+  <h2><i class="fa-solid fa-ban highlight-htb"></i> Idle Scan: Closed ve Filtered Portlar</h2>
   <p class="slide-subtitle">
-    Comparing packet traces and IP ID increment behaviors (+1) for closed and filtered target ports.
+    Closed ve filtered hedef portlar için packet trace izleri ve IP ID artış davranışlarının (+1) karşılaştırılması.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -1078,17 +967,17 @@ PORT   STATE SERVICE
     <div style="display: flex; flex-direction: column; gap: 0.8rem;">
       <div class="cyber-card threat" style="padding: 0.9rem 1.1rem;">
         <div class="card-title" style="font-size: 1.05em; margin-bottom: 0.4rem;">
-          <span class="cyber-badge badge-red">INCREMENT +1</span> Closed Port Sequence
+          <span class="cyber-badge badge-red">ARTIŞ +1</span> Closed Port Akışı
         </div>
         <p style="margin: 0; font-size: 0.84em; color: var(--text-main); line-height: 1.45;">
-          Target sends an unsolicited <code style="color: var(--accent-red);">RST</code> to zombie. Zombie ignores it and sends no packet. Zombie IP ID increments by only <strong>+1</strong> during final probe.
+          Hedef, zombie'ye talep edilmemiş bir <code style="color: var(--accent-red);">RST</code> gönderir. Zombie bunu yok sayar ve paket göndermez. Son probe sırasında zombie IP ID değeri yalnızca <strong>+1</strong> kadar artar.
         </p>
       </div>
 
       <div style="background: #ffffff; padding: 8px; border-radius: 8px; border: 1px solid var(--htb-border-red); box-shadow: 0 0 15px rgba(255, 46, 99, 0.2); text-align: center;">
         <img src="media/idle_scan_closed.png" alt="Idle Scan Closed Port Diagram" style="max-height: 200px; width: 100%; display: block; object-fit: contain;">
         <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #333333; font-weight: 600; margin-top: 4px;">
-          <i class="fa-solid fa-xmark-circle" style="color: #c62828;"></i> Closed Port Trace (Target sends RST &rarr; Zombie ignores)
+          <i class="fa-solid fa-xmark-circle" style="color: #c62828;"></i> Closed Port Trace (Target RST gönderir &rarr; Zombie yok sayar)
         </div>
       </div>
     </div>
@@ -1097,30 +986,34 @@ PORT   STATE SERVICE
     <div style="display: flex; flex-direction: column; gap: 0.8rem;">
       <div class="cyber-card" style="padding: 0.9rem 1.1rem;">
         <div class="card-title" style="font-size: 1.05em; margin-bottom: 0.4rem;">
-          <span class="cyber-badge badge-purple">INCREMENT +1</span> Filtered Port Sequence
+          <span class="cyber-badge badge-purple">ARTIŞ +1</span> Filtered Port Akışı
         </div>
         <p style="margin: 0; font-size: 0.84em; color: var(--text-main); line-height: 1.45;">
-          Target firewall drops packet. Zombie receives nothing and sends no packet. Zombie IP ID increments by <strong>+1</strong> during final probe (indistinguishable from closed).
+          Hedef firewall paketi drop eder. Zombie hiçbir şey almaz ve paket göndermez. Son probe sırasında zombie IP ID değeri <strong>+1</strong> kadar artar (closed durumundan ayırt edilemez).
         </p>
       </div>
 
       <div style="background: #ffffff; padding: 8px; border-radius: 8px; border: 1px solid var(--htb-border); box-shadow: 0 0 15px rgba(157, 78, 221, 0.25); text-align: center;">
         <img src="media/idle_scan_filtered.png" alt="Idle Scan Filtered Port Diagram" style="max-height: 200px; width: 100%; display: block; object-fit: contain;">
         <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #333333; font-weight: 600; margin-top: 4px;">
-          <i class="fa-solid fa-filter" style="color: #6a1b9a;"></i> Filtered Port Trace (Firewall drops &rarr; Zombie unaware)
+          <i class="fa-solid fa-filter" style="color: #6a1b9a;"></i> Filtered Port Trace (Firewall drop eder &rarr; Zombie habersiz kalır)
         </div>
       </div>
     </div>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/05_discovery_flags.html -->
+      <!-- Vertical Topic Group #7 (3 slides) -->
+      <section>
+
+        <!-- Loaded from slides/05_discovery_flags.html -->
 <!-- SLIDE: Host Discovery Flags -->
 <section>
-  <h2><i class="fa-solid fa-binoculars highlight-htb"></i> Host Discovery & Ping Flags</h2>
+  <h2><i class="fa-solid fa-binoculars highlight-htb"></i> Host Discovery ve Ping Flag'leri</h2>
   <p class="slide-subtitle">
-    Controlling how Nmap discovers active hosts, handles ARP, and manages DNS resolution:
+    Nmap'in aktif host'ları nasıl keşfettiğini, ARP süreçlerini ve DNS çözümlemesini nasıl yönettiğini kontrol etme:
   </p>
 
   <div style="display: flex; flex-direction: column; gap: 0.85rem; text-align: left; max-width: 1050px; margin: 0 auto;">
@@ -1129,7 +1022,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
       <div><code style="color: var(--htb-green); font-size: 1rem; font-weight: 700;">-Pn</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Disables host discovery and assumes the host is alive.
+        Host discovery sürecini devre dışı bırakır ve host'un aktif olduğunu varsayar.
       </div>
     </div>
 
@@ -1137,7 +1030,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
       <div><code style="color: var(--htb-green); font-size: 1rem; font-weight: 700;">-sn</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Skips port scan; only checks if target host is alive or not (ping sweep).
+        Port taramasını atlar; yalnızca hedef host'un aktif olup olmadığını kontrol eder (ping sweep).
       </div>
     </div>
 
@@ -1145,7 +1038,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
       <div><code style="color: var(--htb-green); font-size: 1rem; font-weight: 700;">-PR</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Performs ARP ping discovery for local subnet scanning.
+        Yerel subnet taraması için ARP ping discovery gerçekleştirir.
       </div>
     </div>
 
@@ -1153,7 +1046,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
       <div><code style="color: var(--htb-green); font-size: 1rem; font-weight: 700;">-n</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Disables reverse DNS resolution to speed up scanning.
+        Taramayı hızlandırmak için reverse DNS resolution işlemini devre dışı bırakır.
       </div>
     </div>
 
@@ -1161,19 +1054,19 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; padding-bottom: 0.2rem;">
       <div><code style="color: var(--htb-green); font-size: 0.9rem; font-weight: 700;">--disable-arp-ping</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Disables default ARP ping probes on local Ethernet networks.
+        Yerel Ethernet ağlarındaki varsayılan ARP ping probe paketlerini devre dışı bırakır.
       </div>
     </div>
 
   </div>
 </section>
 
-      <!-- Loaded from slides/06_debug_flags.html -->
+        <!-- Loaded from slides/06_debug_flags.html -->
 <!-- SLIDE: Debug & Trace Flags -->
 <section>
-  <h2><i class="fa-solid fa-bug highlight-htb"></i> Debug & Trace Flags</h2>
+  <h2><i class="fa-solid fa-bug highlight-htb"></i> Debug ve Trace Flag'leri</h2>
   <p class="slide-subtitle">
-    Inspecting packet exchanges, scan decisions, and real-time progress:
+    Paket alışverişlerini, tarama kararlarını ve anlık ilerlemeyi inceleme:
   </p>
 
   <div style="display: flex; flex-direction: column; gap: 1rem; text-align: left; max-width: 1050px; margin: 0 auto;">
@@ -1182,7 +1075,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.8rem;">
       <div><code style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 700;">--packet-trace</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Shows a detailed trace of every packet sent and received by Nmap.
+        Nmap tarafından gönderilen ve alınan her paketin ayrıntılı izini (packet trace) gösterir.
       </div>
     </div>
 
@@ -1190,7 +1083,7 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.8rem;">
       <div><code style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 700;">--reason</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Displays the precise reason (e.g. <code style="color: var(--accent-red);">syn-ack</code>, <code style="color: var(--accent-red);">rst</code>, or <code style="color: var(--accent-red);">no-response</code>) why Nmap assigned a specific port state.
+        Nmap'in belirli bir port durumunu atama gerekçesini (örneğin <code style="color: var(--accent-red);">syn-ack</code>, <code style="color: var(--accent-red);">rst</code> veya <code style="color: var(--accent-red);">no-response</code>) tam olarak görüntüler.
       </div>
     </div>
 
@@ -1198,19 +1091,19 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: center; padding-bottom: 0.2rem;">
       <div><code style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 700;">--stats-every=5s</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Prints scan status and progress metrics periodically every 5 seconds.
+        Tarama durumunu ve ilerleme metriklerini periyodik olarak her 5 saniyede bir yazdırır.
       </div>
     </div>
 
   </div>
 </section>
 
-      <!-- Loaded from slides/07_evasion_flags.html -->
+        <!-- Loaded from slides/07_evasion_flags.html -->
 <!-- SLIDE: Firewall Evasion & Spoofing Flags -->
 <section>
-  <h2><i class="fa-solid fa-user-secret highlight-htb"></i> Firewall Evasion & Spoofing</h2>
+  <h2><i class="fa-solid fa-user-secret highlight-htb"></i> Firewall Evasion ve Spoofing</h2>
   <p class="slide-subtitle">
-    Bypassing firewall packet filters and masking source origins:
+    Firewall paket filtrelerini atlatma ve kaynak adres kimliğini gizleme:
   </p>
 
   <div style="display: flex; flex-direction: column; gap: 1.2rem; text-align: left; max-width: 1050px; margin: 0 auto;">
@@ -1219,9 +1112,9 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: start; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 1rem;">
       <div><code style="color: var(--accent-red); font-size: 0.95rem; font-weight: 700;">--source-port</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Changes the source port to bypass firewall rules (e.g. <code style="color: var(--htb-green);">--source-port 53</code>).
+        Firewall kurallarını atlatmak için kaynak portu değiştirir (örneğin <code style="color: var(--htb-green);">--source-port 53</code>).
         <p style="margin-top: 0.5rem; color: var(--text-muted); font-style: italic; font-size: 0.92em;">
-          "If the traffic is coming FROM port 53 (DNS), it must be legitimate DNS traffic. Let it through."
+          "Eğer trafik port 53 (DNS) üzerinden geliyorsa, meşru bir DNS trafiğidir. Geçişine izin ver."
         </p>
       </div>
     </div>
@@ -1230,42 +1123,46 @@ PORT   STATE SERVICE
     <div style="display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; align-items: start; padding-bottom: 0.2rem;">
       <div><code style="color: var(--accent-red); font-size: 0.95rem; font-weight: 700;">-S</code></div>
       <div style="font-size: 0.95em; color: var(--text-main);">
-        Spoofs the source IP address of scan packets to conceal the true scanner identity.
+        Gerçek tarayıcı kimliğini gizlemek için tarama paketlerinin kaynak IP adresini spoof eder.
       </div>
     </div>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/08_nse_overview.html -->
+      <!-- Vertical Topic Group #8 (2 slides) -->
+      <section>
+
+        <!-- Loaded from slides/08_nse_overview.html -->
 <!-- SLIDE: NSE Overview & Syntax -->
 <section>
   <h2><i class="fa-solid fa-code highlight-htb"></i> Nmap Scripting Engine (NSE)</h2>
   <p class="slide-subtitle">
-    Automating vulnerability detection, service enumeration, and exploitation with Lua scripts:
+    Lua script'leri ile zafiyet tespiti, servis enumeration ve konfigürasyon denetimlerini otomatikleştirme:
   </p>
 
   <div class="grid-2" style="align-items: start; gap: 1.5rem;">
     <!-- Key Concepts -->
     <div style="display: flex; flex-direction: column; gap: 0.8rem; text-align: left;">
       <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
-        <strong style="color: var(--htb-green); font-size: 1.05em;">What is NSE?</strong>
+        <strong style="color: var(--htb-green); font-size: 1.05em;">NSE Nedir?</strong>
         <p style="margin-top: 0.3rem; font-size: 0.92em; color: var(--text-main);">
-          NSE allows users to write and share Lua scripts to automate complex network tasks, vulnerability scanning, and advanced service discovery.
+          NSE, kullanıcıların karmaşık ağ görevlerini, zafiyet taramalarını ve gelişmiş servis keşiflerini otomatikleştirmek için Lua script'leri yazıp paylaşmalarına olanak tanır.
         </p>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.6rem;">
-        <strong style="color: var(--accent-cyan); font-size: 1.05em;">14 Total Categories</strong>
+        <strong style="color: var(--accent-cyan); font-size: 1.05em;">Toplam 14 Kategori</strong>
         <p style="margin-top: 0.3rem; font-size: 0.92em; color: var(--text-main);">
-          Over 600+ scripts organized into 14 distinct functional categories ranging from passive discovery to active exploitation.
+          Pasif keşiften aktif sızmaya (exploitation) kadar uzanan 14 farklı işlevsel kategoride düzenlenmiş 600'den fazla script.
         </p>
       </div>
 
       <div>
-        <strong style="color: var(--accent-purple); font-size: 1.05em;">Default Script Execution</strong>
+        <strong style="color: var(--accent-purple); font-size: 1.05em;">Varsayılan Script Çalıştırma</strong>
         <p style="margin-top: 0.3rem; font-size: 0.92em; color: var(--text-main);">
-          The <code style="color: var(--htb-green);">-sC</code> flag runs the standard set of safe, fast default scripts against open ports.
+          <code style="color: var(--htb-green);">-sC</code> flag'i, açık portlara karşı güvenli ve hızlı standart default script setini çalıştırır.
         </p>
       </div>
     </div>
@@ -1276,26 +1173,26 @@ PORT   STATE SERVICE
         <span class="terminal-dot dot-red"></span>
         <span class="terminal-dot dot-yellow"></span>
         <span class="terminal-dot dot-green"></span>
-        <span class="terminal-title">root@htb:~# NSE Command Syntax</span>
+        <span class="terminal-title">root@htb:~# NSE Komut Sentaksı</span>
       </div>
-      <pre><code class="language-bash"># Run default scripts (-sC)
+      <pre><code class="language-bash"># Default script'leri çalıştır (-sC)
 sudo nmap 10.10.11.20 -sC
 
-# Run all scripts in a category (e.g. vuln)
+# Bir kategorideki tüm script'leri çalıştır (ör. vuln)
 sudo nmap 10.10.11.20 --script vuln
 
-# Run specific scripts by name
+# İsime göre belirli script'leri çalıştır
 sudo nmap 10.10.11.20 --script http-enum,smb-os-discovery</code></pre>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/09_nse_categories.html -->
+        <!-- Loaded from slides/09_nse_categories.html -->
 <!-- SLIDE: NSE Script Categories -->
 <section>
-  <h2><i class="fa-solid fa-layer-group highlight-htb"></i> NSE Script Categories</h2>
+  <h2><i class="fa-solid fa-layer-group highlight-htb"></i> NSE Script Kategorileri</h2>
   <p class="slide-subtitle" style="margin-bottom: 1rem; font-size: 0.88em; line-height: 1.45;">
-    Nmap Scripting Engine (NSE) is another handy feature of Nmap. It provides us with the possibility to create scripts in Lua for interaction with certain services. There are a total of 14 categories into which these scripts can be divided:
+    Nmap Scripting Engine (NSE), Nmap'in sunduğu en güçlü özelliklerden biridir. Belirli servislerle etkileşime geçmek üzere Lua dilinde script'ler oluşturmamıza imkan tanır. Bu script'lerin ayrıldığı toplam 14 kategori bulunmaktadır:
   </p>
 
   <div class="grid-2" style="gap: 1.2rem; align-items: start; max-width: 1150px; margin: 0 auto; text-align: left;">
@@ -1303,37 +1200,37 @@ sudo nmap 10.10.11.20 --script http-enum,smb-os-discovery</code></pre>
     <div style="display: flex; flex-direction: column; gap: 0.4rem;">
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">auth</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Determination of authentication credentials.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Kimlik doğrulama (authentication) bilgilerinin tespiti.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">broadcast</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Scripts, which are used for host discovery by broadcasting and the discovered hosts, can be automatically added to the remaining scans.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Broadcast yöntemiyle host discovery gerçekleştiren script'ler; keşfedilen host'lar kalan taramalara otomatik eklenebilir.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">brute</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Executes scripts that try to log in to the respective service by brute-forcing with credentials.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Kimlik bilgileriyle brute-force uygulayarak ilgili servise giriş yapmaya çalışan script'leri çalıştırır.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">default</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Default scripts executed by using the <code style="color: var(--htb-green);">-sC</code> option.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);"><code style="color: var(--htb-green);">-sC</code> seçeneği kullanılarak çalıştırılan varsayılan default script'ler.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">discovery</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Evaluation of accessible services.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Erişilebilir servislerin ve ağ bilgilerinin değerlendirilmesi ve keşfi.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-red); font-weight: 700; font-size: 0.85rem;">dos</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">These scripts are used to check services for denial of service vulnerabilities and are used less as it harms the services.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Servisleri denial of service zafiyetlerine karşı denetlemek için kullanılır; servislere zarar verebileceğinden daha az tercih edilir.</div>
       </div>
 
       <div style="display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start; padding-bottom: 0.2rem;">
         <div><code style="color: var(--accent-red); font-weight: 700; font-size: 0.85rem;">exploit</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">This category of scripts tries to exploit known vulnerabilities for the scanned port.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Taranan port için bilinen zafiyetleri exploit etmeye çalışan script kategorisi.</div>
       </div>
     </div>
 
@@ -1341,206 +1238,127 @@ sudo nmap 10.10.11.20 --script http-enum,smb-os-discovery</code></pre>
     <div style="display: flex; flex-direction: column; gap: 0.4rem;">
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem;">external</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Scripts that use external services for further processing.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">İleri düzey işlemler ve sorgular için harici (external) servisleri kullanan script'ler.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem;">fuzzer</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">This uses scripts to identify vulnerabilities and unexpected packet handling by sending different fields, which can take much time.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Farklı paket alanları göndererek beklenmeyen paket işleme davranışlarını ve zafiyetleri tespit eden fuzzer script'leri (uzun sürebilir).</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-yellow); font-weight: 700; font-size: 0.85rem;">intrusive</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Intrusive scripts that could negatively affect the target system.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Hedef sistemi olumsuz etkileyebilecek agresif ve müdahaleci (intrusive) script'ler.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-purple); font-weight: 700; font-size: 0.85rem;">malware</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Checks if some malware infects the target system.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Hedef sisteme herhangi bir malware bulaşıp bulaşmadığını denetler.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--htb-green); font-weight: 700; font-size: 0.85rem;">safe</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Defensive scripts that do not perform intrusive and destructive access.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Müdahaleci veya yıkıcı erişimler gerçekleştirmeyen güvenli (safe) script'ler.</div>
       </div>
 
       <div style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.35rem; display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start;">
         <div><code style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem;">version</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Extension for service detection.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Servis tespiti (service detection) mekanizması için gelişmiş eklentiler.</div>
       </div>
 
       <div style="display: grid; grid-template-columns: 110px 1fr; gap: 0.8rem; align-items: start; padding-bottom: 0.2rem;">
         <div><code style="color: var(--accent-red); font-weight: 700; font-size: 0.85rem;">vuln</code></div>
-        <div style="font-size: 0.78em; color: var(--text-main);">Identification of specific vulnerabilities.</div>
+        <div style="font-size: 0.78em; color: var(--text-main);">Belirli zafiyetlerin (vulnerabilities) tespiti ve doğrulanması.</div>
       </div>
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/10_masscan_overview.html -->
+      <!-- Vertical Topic Group #9 (3 slides) -->
+      <section>
+
+        <!-- Loaded from slides/10_masscan_overview.html -->
 <!-- SLIDE 10: Introduction to Masscan -->
 <section>
   <h2><i class="fa-solid fa-gauge-simple-high highlight-htb"></i> Introduction to Masscan</h2>
-  <p class="slide-subtitle">
-    The fastest Internet-scale port scanner: scanning the entire IPv4 Internet in under 6 minutes.
-  </p>
 
-  <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
-    
-    <!-- Left Column: The Scale Problem & Need -->
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <div class="cyber-card threat">
-        <div class="card-title">
-          <span class="cyber-badge badge-red">THE SCALE PROBLEM</span> Why Nmap Struggles at Scale
-        </div>
-        <ul class="threat-list" style="margin-bottom: 0.5rem;">
-          <li><strong>Nmap Bottlenecks:</strong> Nmap relies on synchronous tracking and OS kernel socket stacks. Scanning large subnets (<code style="color: var(--accent-red);">/16</code> or <code style="color: var(--accent-red);">/8</code>) takes days or weeks.</li>
-          <li><strong>Resource Limits:</strong> OS network stacks overhead caps packet rates and causes memory limits when scanning millions of targets simultaneously.</li>
-        </ul>
-      </div>
-
-      <div class="cyber-card secure">
-        <div class="card-title">
-          <span class="cyber-badge badge-htb">MASSCAN SOLUTION</span> Custom Asynchronous Engine
-        </div>
-        <ul class="secure-list" style="margin-bottom: 0;">
-          <li><strong>10 Million pps:</strong> Capable of transmitting 10,000,000 packets per second (`10 Mpps`).</li>
-          <li><strong>Internet-Wide Scanning:</strong> Scans the entire IPv4 address space (<code style="color: var(--htb-green);">0.0.0.0/0</code>) for open ports in under 6 minutes.</li>
-        </ul>
-      </div>
+  <div style="max-width: 900px; margin: 3rem auto 0 auto; text-align: center;">
+    <div style="margin-bottom: 1.5rem;">
+      <span class="cyber-badge badge-htb" style="font-size: 1rem; padding: 0.4rem 0.8rem;">INTERNET-SCALE SCANNER</span>
     </div>
-
-    <!-- Right Column: Architecture & Features -->
-    <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div class="card-title">
-          <span class="cyber-badge badge-cyan">ARCHITECTURE</span> How Masscan Achieves Speed
-        </div>
-        
-        <ul style="margin-bottom: 0.8rem; font-size: 0.9em;">
-          <li><strong>Custom TCP/IP Stack:</strong> Bypasses the OS kernel networking stack completely using raw socket drivers (<code style="color: var(--accent-cyan);">PF_RING</code> / <code style="color: var(--accent-cyan);">libpcap</code>).</li>
-          <li><strong>Asynchronous Transmit/Receive:</strong> Transmits raw SYN probes continuously on a dedicated thread without waiting for replies. Responses are handled independently by a receiver thread.</li>
-          <li><strong>Lockless Ring Buffers:</strong> Eliminates thread lock contention and memory allocation bottlenecks.</li>
-        </ul>
-      </div>
-
-      <!-- Key Highlight Banner -->
-      <div style="padding: 0.65rem 0.9rem; background: rgba(45, 226, 230, 0.1); border-left: 3px solid var(--accent-cyan); border-radius: 4px; font-size: 0.84em; color: var(--text-main);">
-        <i class="fa-solid fa-bolt highlight-cyan"></i> <strong>Masscan Syntax:</strong> Designed intentionally with Nmap-like CLI options for instant familiarity.
-      </div>
-    </div>
-
+    <p style="font-size: 1.4rem; line-height: 1.8; color: var(--text-main); margin: 0;">
+      Masscan, <strong>Internet-scale</strong> bir <strong>port scanner</strong>'dır. Tek bir makineden saniyede 10 milyon paket ileterek tüm Internet'i 5 dakikadan kısa bir sürede tarayabilir.
+    </p>
   </div>
 </section>
 
-      <!-- Loaded from slides/11_nmap_vs_masscan.html -->
+        <!-- Loaded from slides/11_nmap_vs_masscan.html -->
 <!-- SLIDE 11: Nmap vs Masscan Comparison -->
 <section>
   <h2><i class="fa-solid fa-scale-balanced highlight-htb"></i> Nmap vs. Masscan Comparison</h2>
-  <p class="slide-subtitle">
-    Architectural differences, feature tradeoffs, and the optimal combined reconnaissance workflow.
+
+  <!-- Description Text -->
+  <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.8rem; text-align: center;">
+    Masscan, kendi <strong>custom TCP stack</strong>'ini kullandığı için bağlantıları işlemek üzere <strong>operating system</strong>'i beklemez. Paketleri <strong>asynchronously</strong> göndererek tüm <strong>internet</strong>'i altı dakikadan kısa bir sürede tarayabilir; ancak bu hıza ulaşmak için analitik derinliğin (<strong>analytical depth</strong>) neredeyse tamamını feda eder.
   </p>
 
-  <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
+  <!-- Comparison Table -->
+  <div class="cyber-card" style="padding: 1.2rem 1.5rem;">
+    <div class="card-title" style="margin-bottom: 1rem;">
+      <span class="cyber-badge badge-htb">FEATURE MATRIX</span> Nmap vs. Masscan
+    </div>
     
-    <!-- Left Column: Feature Comparison Table -->
-    <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div class="card-title">
-          <span class="cyber-badge badge-htb">ARCHITECTURAL DIFFERENCES</span> Feature Matrix
-        </div>
-        
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.8em; margin-top: 0.5rem; color: var(--text-main);">
-          <thead>
-            <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
-              <th style="padding: 6px 8px; color: var(--text-white); font-family: var(--font-heading);">Feature</th>
-              <th style="padding: 6px 8px; color: var(--accent-cyan); font-family: var(--font-heading);">Nmap</th>
-              <th style="padding: 6px 8px; color: var(--htb-green); font-family: var(--font-heading);">Masscan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 7px 8px;"><strong>Architecture</strong></td>
-              <td style="padding: 7px 8px;">Synchronous / OS Sockets</td>
-              <td style="padding: 7px 8px;">Asynchronous Raw Stack</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 7px 8px;"><strong>Max Scan Rate</strong></td>
-              <td style="padding: 7px 8px;">~1k – 10k pps</td>
-              <td style="padding: 7px 8px; color: var(--htb-green); font-weight: 700;">Up to 10M pps</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 7px 8px;"><strong>Primary Purpose</strong></td>
-              <td style="padding: 7px 8px;">Deep auditing & fingerprinting</td>
-              <td style="padding: 7px 8px;">Rapid internet-scale discovery</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-              <td style="padding: 7px 8px;"><strong>Service Detection</strong></td>
-              <td style="padding: 7px 8px; color: var(--htb-green); font-weight: 700;">Full Engine (<code style="color: var(--htb-green);">-sV</code>)</td>
-              <td style="padding: 7px 8px;">Basic Banners (<code style="color: var(--accent-cyan);">--banners</code>)</td>
-            </tr>
-            <tr>
-              <td style="padding: 7px 8px;"><strong>Scripting & OS</strong></td>
-              <td style="padding: 7px 8px;">NSE Scripts & OS Detection</td>
-              <td style="padding: 7px 8px;">None (Port discovery only)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div style="margin-top: 0.8rem; font-size: 0.8em; color: var(--text-muted); padding: 0.45rem 0.75rem; background: rgba(7, 14, 27, 0.6); border-radius: 4px;">
-        <i class="fa-solid fa-circle-info highlight-cyan"></i> Masscan trades script depth for raw speed; Nmap trades speed for exhaustive analytical depth.
-      </div>
-    </div>
-
-    <!-- Right Column: Optimal Recce Workflow -->
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <div class="cyber-card secure">
-        <div class="card-title">
-          <span class="cyber-badge badge-htb">BEST PRACTICE</span> Hybrid Reconnaissance Workflow
-        </div>
-        <p style="font-size: 0.88em; color: var(--text-muted); margin-bottom: 0.6rem;">
-          Combine both tools for maximum efficiency when auditing large enterprise networks:
-        </p>
-
-        <div style="display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.86em;">
-          <div style="border-left: 3px solid var(--htb-green); padding-left: 0.8rem;">
-            <strong style="color: var(--htb-green);">Phase 1: Rapid Masscan Enumeration</strong>
-            <div style="color: var(--text-main);">Run Masscan at high rate across large CIDR blocks (<code style="color: var(--htb-green);">/16</code>) to instantly identify live hosts & open ports.</div>
-          </div>
-          <div style="border-left: 3px solid var(--accent-cyan); padding-left: 0.8rem;">
-            <strong style="color: var(--accent-cyan);">Phase 2: Targeted Nmap Auditing</strong>
-            <div style="color: var(--text-main);">Feed Masscan open IP/port output directly into Nmap (<code style="color: var(--accent-cyan);">nmap -iL targets.txt -sV -sC</code>) for deep vulnerability analysis.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Command Pipe Example -->
-      <div>
-        <div class="terminal-header" style="padding: 0.35rem 0.8rem;">
-          <span class="terminal-dot dot-red"></span>
-          <span class="terminal-dot dot-yellow"></span>
-          <span class="terminal-dot dot-green"></span>
-          <span class="terminal-title">Phase 1 & Phase 2 Recon Workflow</span>
-        </div>
-        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.78em;"># Step 1: Rapid discovery with Masscan
-masscan -p80,443,8080 10.0.0.0/16 --rate 50000 -oG masscan.gnmap
-
-# Step 2: Feed discovered hosts into Nmap
-nmap -iL live_targets.txt -sV -sC -oA target_audit</code></pre>
-      </div>
-
-    </div>
-
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.88em; color: var(--text-main);">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
+          <th style="padding: 10px 12px; color: var(--text-white); font-family: var(--font-heading);">Feature</th>
+          <th style="padding: 10px 12px; color: var(--htb-green); font-family: var(--font-heading);">Masscan</th>
+          <th style="padding: 10px 12px; color: var(--accent-cyan); font-family: var(--font-heading);">Nmap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px 12px;"><strong>Architecture</strong></td>
+          <td style="padding: 10px 12px;">Custom TCP stack (Stateless)</td>
+          <td style="padding: 10px 12px;">OS Network Stack (Stateful)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px 12px;"><strong>Speed / Scale</strong></td>
+          <td style="padding: 10px 12px;">Extreme (Internet-scale, millions of IPs)</td>
+          <td style="padding: 10px 12px;">Moderate (Subnets, targeted hosts)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px 12px;"><strong>OS Fingerprinting</strong></td>
+          <td style="padding: 10px 12px;">No</td>
+          <td style="padding: 10px 12px;">Yes (-O)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px 12px;"><strong>Service Detection</strong></td>
+          <td style="padding: 10px 12px;">Basic banner grabbing only</td>
+          <td style="padding: 10px 12px;">Deep protocol probing (-sV)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px 12px;"><strong>Scripting Engine</strong></td>
+          <td style="padding: 10px 12px;">None</td>
+          <td style="padding: 10px 12px;">Yes (NSE scripts for vulns/auth)</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 12px;"><strong>Network Impact</strong></td>
+          <td style="padding: 10px 12px; color: var(--accent-red);">Very High (Can crash network hardware)</td>
+          <td style="padding: 10px 12px; color: var(--htb-green);">Controlled (Dynamically adjusts timing)</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-      <!-- Loaded from slides/12_masscan_usage.html -->
+        <!-- Loaded from slides/12_masscan_usage.html -->
 <!-- SLIDE 12: Masscan Commands & Rate Control -->
 <section>
-  <h2><i class="fa-solid fa-terminal highlight-htb"></i> Masscan Commands & Rate Control</h2>
+  <h2><i class="fa-solid fa-terminal highlight-htb"></i> Masscan Komutları ve Hız Kontrolü</h2>
   <p class="slide-subtitle">
-    Essential CLI syntax, key configuration flags, and packet rate tuning best practices.
+    Temel CLI sentaksı, ana konfigürasyon flag'leri ve paket hızı optimizasyon pratikleri.
   </p>
 
   <div class="grid-2" style="align-items: stretch; gap: 1.4rem;">
@@ -1549,23 +1367,13 @@ nmap -iL live_targets.txt -sV -sC -oA target_audit</code></pre>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <div class="cyber-card">
         <div class="card-title">
-          <span class="cyber-badge badge-htb">CLI OPTIONS</span> Essential Configuration Flags
+          <span class="cyber-badge badge-htb">CLI SEÇENEKLERİ</span> Temel Konfigürasyon Flag'leri
         </div>
         <ul style="margin-bottom: 0.6rem; font-size: 0.88em;">
-          <li><code style="color: var(--htb-green);">--rate &lt;pps&gt;</code> Specifies transmit rate in packets per second (e.g. <code style="color: var(--htb-green);">--rate 100000</code>).</li>
-          <li><code style="color: var(--accent-cyan);">--banners</code> Enables TCP banner grabbing (grabs HTTP Server headers, SSH version strings, etc.).</li>
-          <li><code style="color: var(--accent-purple);">--exclude &lt;ip&gt;</code> Excludes sensitive IP addresses or subnets from the scan range.</li>
-          <li><code style="color: var(--accent-yellow);">-oJ &lt;filename&gt;</code> Saves scan results in structured JSON format for automated parsing.</li>
-        </ul>
-      </div>
-
-      <div class="cyber-card threat">
-        <div class="card-title">
-          <span class="cyber-badge badge-red">RATE TUNING PITFALL</span> Bandwidth Oversaturation Risk
-        </div>
-        <ul class="threat-list" style="margin-bottom: 0; font-size: 0.86em;">
-          <li><strong>Local Router Saturation:</strong> Setting <code style="color: var(--accent-red);">--rate</code> higher than your local connection or ISP uplink can handle causes dropped packets.</li>
-          <li><strong>False Negatives:</strong> Dropped incoming <code style="color: var(--htb-green);">SYN-ACK</code> packets lead to missed open ports. Always benchmark bandwidth before setting rates over <code style="color: var(--accent-red);">100,000 pps</code>.</li>
+          <li><code style="color: var(--htb-green);">--rate &lt;pps&gt;</code> Saniyedeki paket iletim hızını (packets per second) belirler (ör. <code style="color: var(--htb-green);">--rate 100000</code>).</li>
+          <li><code style="color: var(--accent-cyan);">--banners</code> TCP banner grabbing özelliğini etkinleştirir (HTTP Server header'larını, SSH sürüm bilgilerini vb. yakalar).</li>
+          <li><code style="color: var(--accent-purple);">--exclude &lt;ip&gt;</code> Hassas IP adreslerini veya subnet'leri tarama aralığından hariç tutar.</li>
+          <li><code style="color: var(--accent-yellow);">-oJ &lt;filename&gt;</code> Tarama sonuçlarını otomasyon süreçleri için yapılandırılmış JSON formatında kaydeder.</li>
         </ul>
       </div>
     </div>
@@ -1579,12 +1387,12 @@ nmap -iL live_targets.txt -sV -sC -oA target_audit</code></pre>
           <span class="terminal-dot dot-red"></span>
           <span class="terminal-dot dot-yellow"></span>
           <span class="terminal-dot dot-green"></span>
-          <span class="terminal-title">Full Port Range Subnet Scan</span>
+          <span class="terminal-title">Tüm Port Aralığında Subnet Taraması</span>
         </div>
-        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.76em;"># Scan top web ports across a /16 subnet at 100,000 pps
+        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.76em;"># Bir /16 subnet üzerindeki popüler web portlarını 100.000 pps hızında tara
 sudo masscan -p80,443 10.10.0.0/16 --rate 100000 -oJ web_scan.json
 
-# Full 65,535 port scan with banner grabbing
+# Banner grabbing etkinleştirilmiş 65.535 portluk tam tarama
 sudo masscan -p1-65535 10.10.20.0/24 --banners --rate 25000</code></pre>
       </div>
 
@@ -1594,9 +1402,9 @@ sudo masscan -p1-65535 10.10.20.0/24 --banners --rate 25000</code></pre>
           <span class="terminal-dot dot-red"></span>
           <span class="terminal-dot dot-yellow"></span>
           <span class="terminal-dot dot-green"></span>
-          <span class="terminal-title">Scanning with Exclusion File</span>
+          <span class="terminal-title">Hariç Tutma (Exclusion) Dosyası ile Tarama</span>
         </div>
-        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.76em;"># Exclude sensitive domain controllers & gateways
+        <pre style="margin: 0;"><code class="language-bash" style="padding: 0.75rem 1rem; font-size: 0.76em;"># Hassas domain controller ve gateway cihazlarını hariç tut
 sudo masscan 10.0.0.0/8 -p80 --excludefile exclude.txt --rate 50000</code></pre>
       </div>
 
@@ -1604,26 +1412,30 @@ sudo masscan 10.0.0.0/8 -p80 --excludefile exclude.txt --rate 50000</code></pre>
 
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/14_telnet_overview.html -->
+      <!-- Vertical Topic Group #10 (5 slides) -->
+      <section>
+
+        <!-- Loaded from slides/14_telnet_overview.html -->
 <!-- SLIDE 14: Telnet Protocol Overview -->
 <section>
-  <h2><i class="fa-solid fa-terminal highlight-htb"></i> Legacy Remote Access: Telnet</h2>
+  <h2><i class="fa-solid fa-terminal highlight-htb"></i> Legacy Uzaktan Erişim: Telnet</h2>
   <p class="slide-subtitle">
-    ARPANET virtual terminal protocol providing unencrypted remote CLI shell access.
+    Şifresiz uzaktan CLI shell erişimi sağlayan ARPANET virtual terminal protokolü.
   </p>
 
   <div class="grid-2">
     <!-- Card 1: Core Specs -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-htb">ARCHITECTURE</span> Protocol Basics
+        <span class="cyber-badge badge-htb">MİMARİ</span> Protokol Temelleri
       </div>
       <ul>
-        <li><strong>Origin:</strong> Created in 1969 for text-based remote shell access.</li>
-        <li><strong>Architecture:</strong> Client connects to remote daemon (<code style="color: var(--htb-green);">telnetd</code>).</li>
-        <li><strong>Ports:</strong> <span class="highlight-htb">TCP 23</span> (default) & <span class="highlight-cyan">TCP 2323</span> (embedded IoT).</li>
-        <li><strong>Transport:</strong> Raw 8-bit ASCII stream over unencrypted TCP.</li>
+        <li><strong>Köken:</strong> 1969 yılında metin tabanlı uzaktan shell erişimi için geliştirilmiştir.</li>
+        <li><strong>Mimari:</strong> Client, uzaktaki bir daemon (<code style="color: var(--htb-green);">telnetd</code>) yapısına bağlanır.</li>
+        <li><strong>Portlar:</strong> <span class="highlight-htb">TCP 23</span> (varsayılan) ve <span class="highlight-cyan">TCP 2323</span> (gömülü IoT).</li>
+        <li><strong>İletim:</strong> Şifrelenmemiş TCP üzerinde raw 8-bit ASCII veri akışı.</li>
       </ul>
     </div>
 
@@ -1643,86 +1455,42 @@ Password: Password123!
 admin@target:~$ id
 uid=1000(admin) gid=1000(admin)</code></pre>
       <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-top: -0.4rem;">
-        <i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> <strong>Cleartext Stream:</strong> Credentials & commands transmitted in plaintext.
+        <i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> <strong>Cleartext Akışı:</strong> Kimlik bilgileri ve komutlar plaintext olarak iletilir.
       </p>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/14a_telnet_authentication.html -->
+        <!-- Loaded from slides/14a_telnet_authentication.html -->
 <!-- SLIDE 14a: Telnet Authentication Architecture -->
 <section>
-  <h2><i class="fa-solid fa-key highlight-htb"></i> Telnet Authentication Architecture</h2>
+  <h2><i class="fa-solid fa-key highlight-htb"></i> Telnet Authentication Mimarisi</h2>
   <p class="slide-subtitle">
-    How Telnet delegates user authentication to the host operating system.
+    Telnet'in kullanıcı authentication süreçlerini ana işletim sistemine nasıl devrettiği.
   </p>
 
-  <div class="grid-2">
+  <div style="max-width: 800px; margin: 0 auto;">
     <!-- Card 1: Protocol Limitation -->
     <div class="cyber-card threat">
       <div class="card-title">
-        <span class="cyber-badge badge-red">PROTOCOL LIMITATION</span> Zero Native Auth
+        <span class="cyber-badge badge-red">PROTOKOL KISITLAMASI</span> Dahili Auth Yokluğu
       </div>
       <ul class="threat-list">
-        <li><strong>No Built-in Auth:</strong> RFC 854 has <span class="highlight-red">no cryptographic handshake</span> or authentication layer.</li>
-        <li><strong>Post-Handshake Trigger:</strong> Authentication begins <em>after</em> completing TCP 3-way handshake on Port 23.</li>
-        <li><strong>PTY Allocation:</strong> Receiving daemon (<code style="color: var(--htb-green);">telnetd</code>) initializes a Pseudo-Terminal interface.</li>
-        <li><strong>OS Delegation:</strong> <code style="color: var(--htb-green);">telnetd</code> hands off login prompt directly to host <code style="color: var(--accent-cyan);">'/bin/login'</code>.</li>
+        <li><strong>Dahili Auth Yoktur:</strong> RFC 854 standartlarında herhangi bir <span class="highlight-red">kriptografik handshake</span> veya authentication katmanı bulunmaz.</li>
+        <li><strong>Handshake Sonrası Tetikleme:</strong> Authentication süreci, Port 23 üzerindeki TCP 3-way handshake tamamlandıktan <em>sonra</em> başlar.</li>
+        <li><strong>PTY Tahsisi:</strong> Bağlantıyı karşılayan daemon (<code style="color: var(--htb-green);">telnetd</code>) bir Pseudo-Terminal (PTY) arayüzü başlatır.</li>
+        <li><strong>İşletim Sistemine Devir:</strong> <code style="color: var(--htb-green);">telnetd</code>, login prompt ekranını doğrudan host üzerindeki <code style="color: var(--accent-cyan);">'/bin/login'</code> sürecine devreder.</li>
       </ul>
-    </div>
-
-    <!-- Card 2: Execution Flow -->
-    <div class="cyber-card">
-      <div class="card-title">
-        <span class="cyber-badge badge-cyan">EXECUTION FLOW</span> Telnet Session Lifecycle
-      </div>
-
-      <div class="diagram-box-cyan" style="padding: 1rem; text-align: left; margin-top: 0.4rem; background: var(--htb-bg-terminal); border: 1px solid var(--accent-cyan); border-radius: 8px;">
-        <!-- Step 1 -->
-        <div style="display: flex; align-items: center; margin-bottom: 0.65rem; gap: 0.8rem; background: rgba(255, 255, 255, 0.04); padding: 0.5rem 0.8rem; border-radius: 6px; border-left: 3px solid var(--htb-green);">
-          <span style="background: var(--htb-green); color: var(--htb-bg-dark); font-weight: 700; font-family: var(--font-mono); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0;">1</span>
-          <div style="font-size: 0.85em; line-height: 1.3; color: var(--text-main);">
-            <strong style="color: var(--text-white);">TCP Connect:</strong> 3-way handshake to <span class="highlight-htb">TCP/23</span>.
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div style="display: flex; align-items: center; margin-bottom: 0.65rem; gap: 0.8rem; background: rgba(255, 255, 255, 0.04); padding: 0.5rem 0.8rem; border-radius: 6px; border-left: 3px solid var(--accent-cyan);">
-          <span style="background: var(--accent-cyan); color: var(--htb-bg-dark); font-weight: 700; font-family: var(--font-mono); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0;">2</span>
-          <div style="font-size: 0.85em; line-height: 1.3; color: var(--text-main);">
-            <strong style="color: var(--text-white);">PTY Allocation:</strong> Server <code style="color: var(--htb-green);">telnetd</code> spawns virtual terminal.
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div style="display: flex; align-items: center; margin-bottom: 0.65rem; gap: 0.8rem; background: rgba(255, 255, 255, 0.04); padding: 0.5rem 0.8rem; border-radius: 6px; border-left: 3px solid var(--accent-purple);">
-          <span style="background: var(--accent-purple); color: var(--text-white); font-weight: 700; font-family: var(--font-mono); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0;">3</span>
-          <div style="font-size: 0.85em; line-height: 1.3; color: var(--text-main);">
-            <strong style="color: var(--text-white);">OS Handoff:</strong> Invokes host <code style="color: var(--accent-cyan);">'/bin/login'</code> process.
-          </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div style="display: flex; align-items: center; gap: 0.8rem; background: rgba(255, 255, 255, 0.04); padding: 0.5rem 0.8rem; border-radius: 6px; border-left: 3px solid var(--accent-red);">
-          <span style="background: var(--accent-red); color: var(--text-white); font-weight: 700; font-family: var(--font-mono); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0;">4</span>
-          <div style="font-size: 0.85em; line-height: 1.3; color: var(--text-main);">
-            <strong style="color: var(--text-white);">Cleartext Auth:</strong> User creds passed unencrypted to OS PAM.
-          </div>
-        </div>
-      </div>
-      <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-top: 0.5rem; margin-bottom: 0;">
-        <i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> Authentication occurs outside the protocol payload scope.
-      </p>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/14b_telnet_commands_iac.html -->
+        <!-- Loaded from slides/14b_telnet_commands_iac.html -->
 <!-- SLIDE 14b: TELNET In-Band Control Commands & IAC Protocol -->
 <section>
   <h2><i class="fa-solid fa-code highlight-htb"></i> Protocol Signaling: TELNET Commands & IAC</h2>
   <p class="slide-subtitle">
-    In-band session negotiation using the Interpret As Command (IAC) byte prefix.
+    TELNET komutları, bağlantıyı yapılandırmak için kullanılır ve kullanıcıya hissettirilmeden çalışır.
   </p>
 
   <div class="grid-2">
@@ -1732,10 +1500,10 @@ uid=1000(admin) gid=1000(admin)</code></pre>
         <span class="cyber-badge badge-htb">IN-BAND SIGNALING</span> The IAC Prefix
       </div>
       <ul>
-        <li><strong>Shared Data Channel:</strong> Commands share the active terminal byte stream.</li>
-        <li><strong>IAC Prefix:</strong> Escaped by <span class="highlight-htb">IAC</span> byte (decimal <code style="color: var(--htb-green);">255</code> / hex <code style="color: var(--htb-green);">0xFF</code>).</li>
-        <li><strong>User Transparency:</strong> Intercepted silently without rendering control characters.</li>
-        <li><strong>Option Negotiation:</strong> Dynamic handshake for echo, terminal type, & window size.</li>
+        <li><strong>Shared Data Channel:</strong> Komutlar, aktif terminal byte stream'ini paylaşır.</li>
+        <li><strong>IAC Prefix:</strong> <span class="highlight-htb">IAC</span> byte'ı (decimal <code style="color: var(--htb-green);">255</code> / hex <code style="color: var(--htb-green);">0xFF</code>) ile başlatılır.</li>
+        <li><strong>User Transparency:</strong> Control character'ları ekrana yansıtılmadan sessizce yakalanır ve işlenir.</li>
+        <li><strong>Option Negotiation:</strong> Echo, terminal type ve window size için dinamik handshake sağlar.</li>
       </ul>
     </div>
 
@@ -1766,96 +1534,111 @@ IAC (255) + WILL (251) + ECHO (1) --> \xff\xfb\x01</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/15_telnet_threats_botnets.html -->
-<!-- SLIDE 15: Telnet Threats & IoT Botnets -->
+        <!-- Loaded from slides/15_telnet_threats_botnets.html -->
+<!-- SLIDE 15: Mirai Botnet -->
 <section>
-  <h2><i class="fa-solid fa-bug highlight-red"></i> Insecure Design & IoT Botnets</h2>
+  <h2><i class="fa-solid fa-bug highlight-red"></i> Mirai Botnet</h2>
   <p class="slide-subtitle">
-    Unencrypted traffic makes Telnet a prime target for credential sniffing and botnet hijacking.
+    Linux tabanlı IoT cihazlarını hedef alan ve tarihin en yıkıcı DDoS saldırılarını gerçekleştiren zararlı yazılım.
   </p>
 
-  <div class="grid-2">
-    <!-- Card 1: Security Weaknesses -->
-    <div class="cyber-card threat">
-      <div class="card-title">
-        <span class="cyber-badge badge-red">PROTOCOL RISKS</span> Severe Flaws
+  <div class="grid-3" style="align-items: stretch; gap: 1.2rem;">
+    <!-- Card 1: Overview & Discovery -->
+    <div class="cyber-card threat" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-title">
+          <span class="cyber-badge badge-red">OVERVIEW</span> Genel Tanım & Keşif
+        </div>
+        <ul class="threat-list" style="font-size: 0.85em;">
+          <li><strong>Tanım:</strong> Linux çalıştıran IP kameralar ve ev router'larını uzaktan kontrol edilen botlara dönüştürür.</li>
+          <li><strong>Köken & İsim:</strong> İsmini Japonca "gelecek" (未来) kelimesinden ve <em>Mirai Nikki</em> animesinden alır.</li>
+          <li><strong>Keşif (Ağustos 2016):</strong> <em>MalwareMustDie</em> grubu tarafından tespit edildi.</li>
+          <li><strong>Açık Kaynak Kod:</strong> Hack Forums sızıntısı sonrası diğer malware projelerine uyarlandı.</li>
+        </ul>
       </div>
-      <ul class="threat-list">
-        <li><strong>Plaintext Traffic:</strong> Unencrypted passwords, keystrokes, & CLI outputs.</li>
-        <li><strong>Easy Sniffing:</strong> Intercepted via Wireshark or <code style="color: var(--accent-red);">tcpdump</code>.</li>
-        <li><strong>No Server Identity:</strong> Lacks digital certificates or host verification.</li>
-        <li><strong>MitM Risk:</strong> Susceptible to ARP spoofing & credential harvesting.</li>
-      </ul>
     </div>
 
-    <!-- Card 2: Mirai Botnet -->
-    <div class="cyber-card threat">
-      <div class="card-title">
-        <span class="cyber-badge badge-red">BOTNET VECTOR</span> Mirai Exploitation
+    <!-- Card 2: Historic Attacks -->
+    <div class="cyber-card threat" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-title">
+          <span class="cyber-badge badge-red">ATTACKS</span> Tarihi Saldırılar
+        </div>
+        <ul class="threat-list" style="font-size: 0.85em;">
+          <li><strong>İlk Kullanım:</strong> Minecraft sunucuları ve koruma firmalarına saldırıldı.</li>
+          <li><strong>KrebsOnSecurity & OVH (Eylül 2016):</strong> Rekor ölçekte DDoS saldırıları düzenlendi.</li>
+          <li><strong>Dyn Saldırısı (Ekim 2016):</strong> DNS sağlayıcısı Dyn felç edilerek Twitter, Netflix ve Reddit erişilemez kılındı.</li>
+        </ul>
       </div>
-      <ul class="threat-list">
-        <li><strong>IoT Exposure:</strong> Active by default on IP cameras, routers, & DVRs.</li>
-        <li><strong>Default Creds:</strong> Weak factory logins (<code style="color: var(--accent-red);">admin/admin</code>, <code style="color: var(--accent-red);">root/123456</code>).</li>
-        <li><strong>Mirai Botnet:</strong> Scans <span class="highlight-red">TCP/23 & 2323</span> to brute-force & infect devices.</li>
-        <li><strong>DDoS Impact:</strong> Recruited millions of IoT nodes for record terabit attacks.</li>
-      </ul>
+    </div>
+
+    <!-- Direct Image Display -->
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%;">
+      <img src="media/mirai_nikki.jpg" alt="Mirai Nikki" style="width: 100%; height: auto; max-height: 320px; object-fit: contain; border-radius: 8px; display: block;" />
+      <p style="font-size: 0.78em; color: var(--text-muted); margin-top: 0.6rem;">
+        <i class="fa-solid fa-film highlight-cyan"></i> <em>Mirai Nikki</em> (2011)
+      </p>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/16_telnet_vs_ssh.html -->
+        <!-- Loaded from slides/16_telnet_vs_ssh.html -->
 <!-- SLIDE 16: Telnet vs SSH & Protocol Hardening -->
 <section>
-  <h2><i class="fa-solid fa-shield-halved highlight-htb"></i> Secure Alternative: Telnet vs. SSH</h2>
+  <h2><i class="fa-solid fa-shield-halved highlight-htb"></i> Güvenli Alternatif: Telnet vs SSH</h2>
   <p class="slide-subtitle">
-    Hardening steps to eliminate cleartext remote access.
+    Cleartext uzaktan erişim kullanımını sonlandırmak için hardening adımları.
   </p>
 
   <div class="slide-center" style="max-width: 840px; text-align: left; margin-top: 1.8rem;">
     <ul class="secure-list" style="font-size: 1.1em; line-height: 1.7;">
       <li style="margin-bottom: 1.1rem;">
-        <strong>Decommission Daemons:</strong> Stop and purge <code style="color: var(--htb-green);">telnetd</code> across servers, switches, & IoT nodes.
+        <strong>Daemon'ları Devre Dışı Bırakma:</strong> Sunucular, switch'ler ve IoT node'larında <code style="color: var(--htb-green);">telnetd</code> servisini durdurun ve tamamen kaldırın.
       </li>
       <li style="margin-bottom: 1.1rem;">
-        <strong>Firewall Filtering:</strong> Block inbound traffic on <span class="highlight-htb">TCP 23</span> & <span class="highlight-cyan">TCP 2323</span>.
+        <strong>Firewall Filtreleme:</strong> <span class="highlight-htb">TCP 23</span> ve <span class="highlight-cyan">TCP 2323</span> portlarındaki inbound trafiği engelleyin.
       </li>
       <li style="margin-bottom: 1.1rem;">
-        <strong>Deploy SSH Keys:</strong> Mandate SSH key pairs (<code style="color: var(--htb-green);">ed25519</code>) and disable password auth.
+        <strong>SSH Key Dağıtımı:</strong> SSH key pair kullanımını (<code style="color: var(--htb-green);">ed25519</code>) zorunlu kılın ve password auth özelliğini devre dışı bırakın.
       </li>
       <li style="margin-bottom: 1.1rem;">
-        <strong>VLAN Isolation:</strong> Isolate legacy management interfaces on dedicated, restricted VLANs.
+        <strong>VLAN İzolasyonu:</strong> Eski management interface'lerini dedicated, kısıtlı VLAN'lar üzerinde izole edin.
       </li>
     </ul>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/17_snmp_overview.html -->
+      <!-- Vertical Topic Group #11 (4 slides) -->
+      <section>
+
+        <!-- Loaded from slides/17_snmp_overview.html -->
 <!-- SLIDE 17: SNMP Protocol Fundamentals & Architecture -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> SNMP Protocol Fundamentals</h2>
   <p class="slide-subtitle">
-    Remote telemetry, device health monitoring, and administrative configuration.
+    Remote telemetry, cihaz sağlığı monitoring'i ve idari configuration işlemleri.
   </p>
 
   <div class="grid-2">
     <!-- Card 1: Core Fundamentals -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-htb">ARCHITECTURE</span> Core Concepts
+        <span class="cyber-badge badge-htb">MİMARİ</span> Core Concepts
       </div>
       <ul>
-        <li><strong>Purpose:</strong> Monitors hardware health & configures network nodes.</li>
-        <li><strong>Architecture:</strong> <span class="highlight-htb">SNMP Manager</span> (NMS) polls <span class="highlight-cyan">SNMP Agents</span>.</li>
-        <li><strong>UDP 161:</strong> Active queries (<code style="color: var(--htb-green);">GET</code> / <code style="color: var(--htb-green);">SET</code>) & responses.</li>
-        <li><strong>UDP 162:</strong> Unprompted event alerts (<span class="highlight-purple">SNMP Traps</span>).</li>
-        <li><strong>Ecosystem:</strong> Routers, switches, firewalls, servers, & modems.</li>
+        <li><strong>Amaç:</strong> Hardware sağlığını monitor eder ve network node'larını configure eder.</li>
+        <li><strong>Mimari:</strong> <span class="highlight-htb">SNMP Manager</span> (NMS), <span class="highlight-cyan">SNMP Agent</span>'ları poll eder.</li>
+        <li><strong>UDP 161:</strong> Aktif query'ler (<code style="color: var(--htb-green);">GET</code> / <code style="color: var(--htb-green);">SET</code>) ve yanıtlar.</li>
+        <li><strong>UDP 162:</strong> Sorgusuz event uyarısı bildirimleri (<span class="highlight-purple">SNMP Traps</span>).</li>
+        <li><strong>Ekosistem:</strong> Router'lar, switch'ler, firewall'lar, server'lar ve modem'ler.</li>
       </ul>
     </div>
 
     <!-- Card 2: Workflow Diagram -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-cyan">TELEMETRY FLOW</span> Manager &leftrightarrow; Agent Model
+        <span class="cyber-badge badge-cyan">TELEMETRİ AKIŞI</span> Manager &leftrightarrow; Agent Model
       </div>
 
       <div class="diagram-box-cyan" style="padding: 1rem; text-align: center; margin-top: 0.4rem;">
@@ -1889,32 +1672,32 @@ IAC (255) + WILL (251) + ECHO (1) --> \xff\xfb\x01</code></pre>
         </div>
 
         <div class="diagram-caption" style="font-size: 0.8em; line-height: 1.3;">
-          <i class="fa-solid fa-circle-info highlight-cyan"></i> <strong>Traps vs. Polling:</strong> Requests are active/synchronous; Traps are unprompted agent event notifications.
+          <i class="fa-solid fa-circle-info highlight-cyan"></i> <strong>Traps vs. Polling:</strong> Request'ler aktif ve senkrondur; Trap'ler ise sorgusuz agent event notification'larıdır.
         </div>
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/18_snmp_mib_oid.html -->
+        <!-- Loaded from slides/18_snmp_mib_oid.html -->
 <!-- SLIDE 18: Core Concepts - MIB & OID Tree Architecture -->
 <section>
   <h2><i class="fa-solid fa-sitemap highlight-htb"></i> Data Structuring: MIB & OID</h2>
   <p class="slide-subtitle">
-    Management Information Base (MIB) translation and Object Identifier (OID) hierarchy.
+    Management Information Base (MIB) çevirisi ve Object Identifier (OID) hiyerarşisi.
   </p>
 
   <div class="grid-2">
     <!-- Card 1: MIB & OID -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-htb">DATA SCHEMA</span> MIB & OID Concepts
+        <span class="cyber-badge badge-htb">VERİ ŞEMASI</span> MIB & OID Kavramları
       </div>
       <ul>
-        <li><strong>MIB (Data Dictionary):</strong> Maps numeric OIDs to human-readable names.</li>
-        <li><strong>OID (Tree Path):</strong> Dot-separated integers marking position in global namespace tree.</li>
-        <li><strong>Path Depth:</strong> Longer chain = more specific hardware attribute.</li>
-        <li><strong>Standardization:</strong> Universal schema across Cisco, Linux, & Windows devices.</li>
+        <li><strong>MIB (Data Dictionary):</strong> Sayısal OID'leri okunabilir isimlere eşler (map eder).</li>
+        <li><strong>OID (Tree Path):</strong> Noktayla ayrılmış, global namespace ağacındaki konumu belirten tamsayılar.</li>
+        <li><strong>Path Depth:</strong> Daha uzun zincir = daha spesifik hardware niteliği.</li>
+        <li><strong>Standartlaşma:</strong> Cisco, Linux ve Windows cihazlarında evrensel şema standartlaşması.</li>
       </ul>
     </div>
 
@@ -1926,15 +1709,15 @@ IAC (255) + WILL (251) + ECHO (1) --> \xff\xfb\x01</code></pre>
         <span class="terminal-dot dot-green"></span>
         <span class="terminal-title">MIB Translation Output</span>
       </div>
-      <pre><code class="language-bash"># WITHOUT MIB (Raw Numeric Chain):
+      <pre><code class="language-bash"># MIB OLMADAN (Ham Sayısal Zincir):
 1.3.6.1.2.1.1.1.0 = STRING: Linux target 5.15.0
 
-# WITH MIB (Human-Readable Symbol):
+# MIB İLE (Okunabilir Sembol):
 SNMPv2-MIB::sysDescr.0 = STRING: Linux target 5.15.0</code></pre>
 
       <div class="diagram-box-purple" style="margin-top: 0.6rem; padding: 0.75rem; text-align: left;">
         <div style="font-size: 0.82em; line-height: 1.4; color: var(--text-main);">
-          <strong style="color: var(--accent-purple); font-size: 0.9em;"><i class="fa-solid fa-folder-tree"></i> OID Tree Resolution:</strong><br>
+          <strong style="color: var(--accent-purple); font-size: 0.9em;"><i class="fa-solid fa-folder-tree"></i> OID Ağaç Çözümlemesi:</strong><br>
           <code style="color: var(--htb-green); font-size: 0.95em;">.1.3.6.1.2.1.1.1.0</code><br>
           <span style="color: var(--text-muted); font-size: 0.85em;">
             iso(1) &rarr; org(3) &rarr; dod(6) &rarr; internet(1) &rarr; mgmt(2) &rarr; mib-2(1) &rarr; system(1) &rarr; sysDescr(1) &rarr; 0
@@ -1945,12 +1728,12 @@ SNMPv2-MIB::sysDescr.0 = STRING: Linux target 5.15.0</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/19_snmp_versions.html -->
+        <!-- Loaded from slides/19_snmp_versions.html -->
 <!-- SLIDE 19: Protocol Versions - SNMPv1 vs SNMPv2c vs SNMPv3 -->
 <section>
   <h2><i class="fa-solid fa-layer-group highlight-htb"></i> SNMP Protocol Evolution</h2>
   <p class="slide-subtitle">
-    Security & capability differences across protocol generations.
+    Protokol jenerasyonları arasındaki güvenlik ve yetenek farkları.
   </p>
 
   <div class="grid-3">
@@ -1960,10 +1743,10 @@ SNMPv2-MIB::sysDescr.0 = STRING: Linux target 5.15.0</code></pre>
         <span class="cyber-badge badge-red">LEGACY</span> SNMPv1
       </div>
       <ul class="threat-list">
-        <li><strong>Auth:</strong> Plaintext <span class="highlight-red">Community Strings</span>.</li>
-        <li><strong>Encryption:</strong> <span class="highlight-red">None</span> (cleartext payload).</li>
-        <li><strong>Features:</strong> Basic <code style="color: var(--htb-green);">GET</code>/<code style="color: var(--htb-green);">SET</code> (32-bit counters).</li>
-        <li><strong>Risk:</strong> Vulnerable to network sniffing.</li>
+        <li><strong>Auth:</strong> Plaintext <span class="highlight-red">Community String</span>'ler.</li>
+        <li><strong>Encryption:</strong> <span class="highlight-red">Yok</span> (cleartext payload).</li>
+        <li><strong>Features:</strong> Temel <code style="color: var(--htb-green);">GET</code>/<code style="color: var(--htb-green);">SET</code> (32-bit counter'lar).</li>
+        <li><strong>Risk:</strong> Network sniffing saldırılarına karşı savunmasız.</li>
       </ul>
     </div>
 
@@ -1974,9 +1757,9 @@ SNMPv2-MIB::sysDescr.0 = STRING: Linux target 5.15.0</code></pre>
       </div>
       <ul>
         <li><strong>Auth:</strong> Community-based (<code style="color: var(--accent-yellow);">v2c</code>).</li>
-        <li><strong>Encryption:</strong> <span class="highlight-red">None</span> (plain text strings).</li>
-        <li><strong>Features:</strong> Added <code style="color: var(--htb-green);">GETBULK</code> & 64-bit counters.</li>
-        <li><strong>Status:</strong> Prevalent in internal LANs.</li>
+        <li><strong>Encryption:</strong> <span class="highlight-red">Yok</span> (plain text string'ler).</li>
+        <li><strong>Features:</strong> <code style="color: var(--htb-green);">GETBULK</code> desteği ve 64-bit counter'lar eklendi.</li>
+        <li><strong>Status:</strong> İç LAN ağlarında oldukça yaygın.</li>
       </ul>
     </div>
 
@@ -1986,21 +1769,21 @@ SNMPv2-MIB::sysDescr.0 = STRING: Linux target 5.15.0</code></pre>
         <span class="cyber-badge badge-htb">HARDENED</span> SNMPv3
       </div>
       <ul class="secure-list">
-        <li><strong>Auth:</strong> Cryptographic USM (MD5/SHA).</li>
-        <li><strong>Encryption:</strong> Full payload <span class="highlight-htb">AES</span> / DES.</li>
-        <li><strong>Control:</strong> Granular VACM OID scoping.</li>
-        <li><strong>Status:</strong> Modern enterprise standard.</li>
+        <li><strong>Auth:</strong> Kriptografik USM (MD5/SHA).</li>
+        <li><strong>Encryption:</strong> Tam payload şifrelemesi (<span class="highlight-htb">AES</span> / DES).</li>
+        <li><strong>Control:</strong> Detaylı VACM OID kapsamlama.</li>
+        <li><strong>Status:</strong> Modern kurumsal standart.</li>
       </ul>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/21_snmp_enumeration.html -->
+        <!-- Loaded from slides/21_snmp_enumeration.html -->
 <!-- SLIDE 21: Reconnaissance & Active SNMP Enumeration -->
 <section>
   <h2><i class="fa-solid fa-magnifying-glass-location highlight-htb"></i> Active Reconnaissance: SNMP Enumeration</h2>
   <p class="slide-subtitle">
-    Querying target SNMP agents using <code style="color: var(--htb-green);">snmpwalk</code> to extract system telemetry.
+    Sistem telemetrisini elde etmek için <code style="color: var(--htb-green);">snmpwalk</code> kullanarak hedef SNMP agent'larını query etme.
   </p>
 
   <div class="grid-2">
@@ -2020,7 +1803,7 @@ IF-MIB::ifDescr.1 = STRING: eth0
 IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
       <div style="background: var(--htb-bg-card); border: 1px solid var(--htb-border); border-radius: 6px; padding: 0.5rem 0.7rem; margin-top: 0.4rem; text-align: left;">
         <span style="font-size: 0.78em; color: var(--text-muted);">
-          <i class="fa-solid fa-server highlight-htb"></i> <strong>Recon Role:</strong> When running <code style="color: var(--htb-green);">snmpwalk</code>, your host acts as the <strong>SNMP Manager</strong> querying the target <strong>Agent</strong>.
+          <i class="fa-solid fa-server highlight-htb"></i> <strong>Recon Rolü:</strong> <code style="color: var(--htb-green);">snmpwalk</code> çalıştırırken host'unuz, hedef <strong>Agent</strong>'ı query eden <strong>SNMP Manager</strong> olarak hareket eder.
         </span>
       </div>
     </div>
@@ -2028,38 +1811,42 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
     <!-- Card: High-Value Discovery OIDs -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-htb">RECON CHECKLIST</span> High-Value Discovery OIDs
+        <span class="cyber-badge badge-htb">RECON KONTROL LİSTESİ</span> Yüksek Değerli Discovery OID'leri
       </div>
       <ul>
-        <li><strong>System Info:</strong> <code style="color: var(--htb-green);">sysDescr</code> &rarr; OS distribution & kernel version.</li>
-        <li><strong>Admin Contacts:</strong> <code style="color: var(--htb-green);">sysContact</code> / <code style="color: var(--htb-green);">sysName</code> &rarr; Admin emails & hostnames.</li>
-        <li><strong>Interfaces:</strong> <code style="color: var(--htb-green);">ifDescr</code> / <code style="color: var(--htb-green);">ifPhysAddress</code> &rarr; Maps internal NICs & subnets.</li>
-        <li><strong>Processes & Software:</strong> <code style="color: var(--htb-green);">hrSWRunName</code> &rarr; Active daemons & packages.</li>
-        <li><strong>Routing Tables:</strong> <code style="color: var(--htb-green);">ipRouteDest</code> &rarr; Internal network topology.</li>
+        <li><strong>Sistem Bilgisi:</strong> <code style="color: var(--htb-green);">sysDescr</code> &rarr; OS dağıtımı ve kernel versiyonu.</li>
+        <li><strong>Admin Kontakları:</strong> <code style="color: var(--htb-green);">sysContact</code> / <code style="color: var(--htb-green);">sysName</code> &rarr; Admin e-postaları ve hostname'ler.</li>
+        <li><strong>Interface'ler:</strong> <code style="color: var(--htb-green);">ifDescr</code> / <code style="color: var(--htb-green);">ifPhysAddress</code> &rarr; Dahili NIC'leri ve subnet'leri haritalandırır.</li>
+        <li><strong>Süreçler & Yazılım:</strong> <code style="color: var(--htb-green);">hrSWRunName</code> &rarr; Aktif daemon'lar ve paketler.</li>
+        <li><strong>Routing Tabloları:</strong> <code style="color: var(--htb-green);">ipRouteDest</code> &rarr; Dahili network topolojisi.</li>
       </ul>
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/22_ftp_overview.html -->
+      <!-- Vertical Topic Group #12 (9 slides) -->
+      <section>
+
+        <!-- Loaded from slides/22_ftp_overview.html -->
 <!-- SLIDE 22: FTP Protocol Overview & Global Footprint -->
 <section>
   <h2><i class="fa-solid fa-folder-open highlight-htb"></i> FTP Protocol Overview</h2>
   <p class="slide-subtitle">
-    1970s legacy protocol for remote file management and directory operations.
+    1970'lerden günümüze remote file management ve dizin işlemleri için kullanılan miras protokol.
   </p>
 
   <div class="grid-2" style="align-items: center;">
     <!-- Key Points Card -->
     <div class="cyber-card">
       <div class="card-title">
-        <span class="cyber-badge badge-htb">SPECS</span> Core Architecture
+        <span class="cyber-badge badge-htb">ÖZELLİKLER</span> Core Architecture
       </div>
       <ul>
-        <li><strong>Origin:</strong> RFC 114 (1971); foundational TCP/IP file protocol.</li>
-        <li><strong>Client-Server Model:</strong> Client initiates; server hosts files.</li>
-        <li><strong>Operations:</strong> File transfer, directory listings, & file management.</li>
-        <li><strong>Persistence:</strong> <span class="highlight-htb">1.6M+ devices</span> exposed globally on Port 21.</li>
+        <li><strong>Origin:</strong> RFC 114 (1971); temel TCP/IP file transfer protokolü.</li>
+        <li><strong>Client-Server Model:</strong> Client başlatır; server dosyaları barındırır.</li>
+        <li><strong>Operations:</strong> File transfer, directory listing ve dosya yönetimi işlemleri.</li>
+        <li><strong>Persistence:</strong> <span class="highlight-htb">1.6M+ cihaz</span> dünya genelinde Port 21 üzerinde açık durumda.</li>
       </ul>
     </div>
 
@@ -2069,18 +1856,73 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <img src="media/shodan_ftp.png" alt="Shodan FTP Search" style="max-height: 350px; width: 100%; display: block; border-radius: 4px; object-fit: contain;">
       </div>
       <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <i class="fa-solid fa-globe highlight-htb"></i> <strong>Shodan Telemetry:</strong> Over 1.6 Million FTP daemons reachable worldwide.
+        <i class="fa-solid fa-globe highlight-htb"></i> <strong>Shodan Telemetry:</strong> Dünya çapında 1.6 milyondan fazla erişilebilir FTP daemon'ı.
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/22a_ftp_architecture.html -->
+        <!-- Loaded from slides/22a0_ftp_use_cases.html -->
+<!-- SLIDE 22a0: FTP Use Cases & Adoption -->
+<section>
+  <h2><i class="fa-solid fa-server highlight-htb"></i> FTP Kullanım Alanları ve Sektörel İhtiyaçlar</h2>
+  <p class="slide-subtitle">
+    Web hosting, kurumsal veri hatları, ağ cihazları ve toplu dosya aktarımı.
+  </p>
+
+  <div class="grid-2">
+    <!-- Card 1: Web Hosting & Content Management -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">HOSTING</span> Web Deployment
+      </div>
+      <ul style="font-size: 0.88em; margin-top: 0.4rem;">
+        <li>FileZilla ve WinSCP gibi FTP client araçlarıyla HTML, CSS ve PHP aktarımı.</li>
+        <li>WordPress, cPanel ve IIS platformlarında dosya ve medya yönetimi.</li>
+      </ul>
+    </div>
+
+    <!-- Card 2: Enterprise Data Pipelines & Batch Processing -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-cyan">ENTERPRISE</span> Batch Processing & Backup
+      </div>
+      <ul style="font-size: 0.88em; margin-top: 0.4rem;">
+        <li>Bankacılık ve perakendede günlük transaction logları, DB verileri ve EDI fatura aktarımı.</li>
+        <li>Otomatik backup daemon sistemleriyle offsite snapshot transferi.</li>
+      </ul>
+    </div>
+
+    <!-- Card 3: Network Equipment & Embedded Systems -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-yellow">INFRASTRUCTURE</span> TFTP & Provisioning
+      </div>
+      <ul style="font-size: 0.88em; margin-top: 0.4rem;">
+        <li>Cisco ve Juniper router/switch cihazlarında <code style="color: var(--htb-green);">startup-config</code> ve firmware güncellemeleri.</li>
+        <li>Diskless sistemlerde PXE boot ve IP telefonlarda VoIP provisioning.</li>
+      </ul>
+    </div>
+
+    <!-- Card 4: Internal Mass Data Sharing -->
+    <div class="cyber-card">
+      <div class="card-title">
+        <span class="cyber-badge badge-purple">STORAGE</span> Internal File Servers
+      </div>
+      <ul style="font-size: 0.88em; margin-top: 0.4rem;">
+        <li>Büyük ISO imajları, yazılım paketleri ve public veri kümelerinin FTP mirror dağıtımı.</li>
+        <li>Kurum içi yüksek boyutlu dosya transferleri.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/22a_ftp_architecture.html -->
 <!-- SLIDE 22a: FTP Dual-Channel Architecture -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> FTP Control Connection</h2>
   <p class="slide-subtitle">
-    Persistent TCP control channel for command exchange and session management.
+    Komut değişimi ve oturum yönetimi sağlayan kalıcı TCP control channel.
   </p>
 
   <div class="grid-2" style="align-items: center;">
@@ -2090,10 +1932,10 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <span class="cyber-badge badge-cyan">CONTROL STREAM</span> TCP Port 21
       </div>
       <ul>
-        <li><strong>Connection:</strong> Client opens TCP handshake to <span class="highlight-htb">Port 21</span>.</li>
-        <li><strong>Command Exchange:</strong> Carries ASCII commands (<code style="color: var(--htb-green);">USER</code>, <code style="color: var(--htb-green);">PASS</code>, <code style="color: var(--htb-green);">LIST</code>).</li>
-        <li><strong>Persistent Channel:</strong> Remains open throughout the entire FTP session.</li>
-        <li><strong>Separation:</strong> Control and actual file data streams are completely decoupled.</li>
+        <li><strong>Bağlantı:</strong> Client, <span class="highlight-htb">Port 21</span> üzerine TCP handshake başlatır.</li>
+        <li><strong>Komut Alışverişi:</strong> ASCII komutlarını taşır (<code style="color: var(--htb-green);">USER</code>, <code style="color: var(--htb-green);">PASS</code>, <code style="color: var(--htb-green);">LIST</code>).</li>
+        <li><strong>Kalıcı Kanal:</strong> Tüm FTP session boyunca açık kalır.</li>
+        <li><strong>Kanal Ayrımı:</strong> Control ve gerçek dosya data stream yapıları birbirinden tamamen bağımsızdır.</li>
       </ul>
     </div>
 
@@ -2103,18 +1945,18 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <img src="media/ftp_connection.png" alt="FTP Control Connection" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
       </div>
       <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <i class="fa-solid fa-diagram-project highlight-cyan"></i> <strong>TCP Control Connection:</strong> Handshake & Command Pipe.
+        <i class="fa-solid fa-diagram-project highlight-cyan"></i> <strong>TCP Control Connection:</strong> Handshake ve Command Pipe.
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/23_ftp_active_mode.html -->
+        <!-- Loaded from slides/23_ftp_active_mode.html -->
 <!-- SLIDE 23: Active FTP Mode -->
 <section>
   <h2><i class="fa-solid fa-arrow-left-long highlight-htb"></i> Active FTP Mode</h2>
   <p class="slide-subtitle">
-    Server-initiated data stream and perimeter firewall obstacles.
+    Server tarafından başlatılan data stream ve çevre firewall engelleri.
   </p>
 
   <div class="grid-2" style="align-items: center;">
@@ -2124,9 +1966,9 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <span class="cyber-badge badge-red">ACTIVE MODE</span> Server &rarr; Client Connection
       </div>
       <ul>
-        <li><strong>Mechanism:</strong> Server connects from <span class="highlight-htb">TCP 20</span> back to client's ephemeral port.</li>
-        <li><strong>Firewall Block:</strong> Internet firewalls block unprompted inbound client connections (<span class="highlight-red">bind shell risk</span>).</li>
-        <li><strong>Network Constraint:</strong> Only viable when client & server share the <span class="highlight-yellow">same flat local network</span>.</li>
+        <li><strong>Çalışma Mekanizması:</strong> Client <code style="color: var(--htb-green);">PORT</code> komutu gönderir; server <span class="highlight-htb">TCP 20</span> portundan client ephemeral portuna TCP SYN bağlantısı başlatır.</li>
+        <li><strong>Firewall Engeli:</strong> Firewall ve NAT yapıları, dışarıdan gelen talep edilmemiş inbound TCP SYN paketlerini engeller — <span class="highlight-red">reverse connection riski</span>.</li>
+        <li><strong>Ağ Kısıtlaması:</strong> Yalnızca client ve server <span class="highlight-yellow">aynı yerel ağda</span> bulunduğunda veya özel ALG / firewall kurallarıyla çalışır.</li>
       </ul>
     </div>
 
@@ -2136,18 +1978,18 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <img src="media/ftp_active.png" alt="Active FTP Mode" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
       </div>
       <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <i class="fa-solid fa-shield-cat highlight-red"></i> <strong>Firewall Block:</strong> Incoming TCP 20 data stream rejected at client perimeter.
+        <i class="fa-solid fa-shield-cat highlight-red"></i> <strong>Firewall Engeli:</strong> Gelen TCP 20 data stream, client tarafında reddedilir.
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/23a_ftp_passive_mode.html -->
+        <!-- Loaded from slides/23a_ftp_passive_mode.html -->
 <!-- SLIDE 23a: Passive FTP Mode -->
 <section>
   <h2><i class="fa-solid fa-arrow-right-long highlight-htb"></i> Passive FTP Mode</h2>
   <p class="slide-subtitle">
-    Client-initiated data stream designed for firewall evasion.
+    Firewall evasion için tasarlanmış, client tarafından başlatılan data stream.
   </p>
 
   <div class="grid-2" style="align-items: center;">
@@ -2157,9 +1999,9 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <span class="cyber-badge badge-cyan">PASSIVE MODE</span> Client &rarr; Server Connection
       </div>
       <ul>
-        <li><strong>Mechanism:</strong> Client issues <code style="color: var(--htb-green);">PASV</code>; server assigns high-port for client-initiated data stream.</li>
-        <li><strong>Firewall Evasion:</strong> Outbound client connection bypasses perimeter filters (<span class="highlight-cyan">reverse shell concept</span>).</li>
-        <li><strong>Modern Challenge:</strong> <span class="highlight-purple">Zero-Trust</span> internal segmentation increasingly filters high-port traffic.</li>
+        <li><strong>Çalışma Mekanizması:</strong> Client <code style="color: var(--htb-green);">PASV</code> komutunu gönderir; server, client tarafından başlatılacak data stream için yüksek bir port atar.</li>
+        <li><strong>Firewall Evasion:</strong> Outbound client bağlantısı çevre filtrelerini aşar — <span class="highlight-cyan">reverse shell mantığı</span>.</li>
+        <li><strong>Modern Zorluk:</strong> <span class="highlight-purple">Zero-Trust</span> iç ağ segmentasyonu, yüksek port trafiğini giderek daha fazla filtrelemektedir.</li>
       </ul>
     </div>
 
@@ -2169,18 +2011,18 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <img src="media/ftp_passive.png" alt="Passive FTP Mode" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
       </div>
       <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <i class="fa-solid fa-unlock highlight-cyan"></i> <strong>Firewall Solution:</strong> Client initiates both Control & Data channels outbound.
+        <i class="fa-solid fa-unlock highlight-cyan"></i> <strong>Firewall Çözümü:</strong> Client hem Control hem de Data kanallarını outbound olarak başlatır.
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/23a1_ftp_fundamental_attacks.html -->
+        <!-- Loaded from slides/23a1_ftp_fundamental_attacks.html -->
 <!-- SLIDE 23a1: FTP Fundamental Attacks -->
 <section>
   <h2><i class="fa-solid fa-triangle-exclamation highlight-htb"></i> Temel FTP Saldırı Türleri</h2>
   <p class="slide-subtitle">
-    Anonim giriş, parola kaba kuvvet (brute force) ve şifresiz ağ dinleme (sniffing) tehditleri.
+    Anonymous access, brute force ve cleartext sniffing tehditleri.
   </p>
 
   <div class="grid-3">
@@ -2194,7 +2036,7 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
       </p>
       <ul class="threat-list">
         <li>Kullanıcı adı olarak <code style="color: var(--htb-green);">anonymous</code> veya <code style="color: var(--htb-green);">ftp</code> kullanılır.</li>
-        <li>Hassas sistem dosyalarının sızmasına veya yetkisiz dosya yüklenmesine (RCE) yol açabilir.</li>
+        <li>Hassas sistem dosyalarının sızmasına veya RCE için yetkisiz dosya yüklenmesine yol açabilir.</li>
       </ul>
     </div>
 
@@ -2207,8 +2049,8 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         Kimlik doğrulama mekanizmasına yönelik otomatik parola denemeleri.
       </p>
       <ul class="threat-list">
-        <li>Hydra veya Medusa gibi araçlarla hızlı sözlük (dictionary) saldırıları düzenlenir.</li>
-        <li>Account lockout veya rate-limiting bulunmayan FTP sunucularında yüksek başarı oranına sahiptir.</li>
+        <li>Hydra veya Medusa gibi araçlarla hızlı dictionary attacks düzenlenir.</li>
+        <li>Account lockout veya rate-limiting bulunmayan FTP server yapılarında yüksek başarı oranına sahiptir.</li>
       </ul>
     </div>
 
@@ -2222,18 +2064,18 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
       </p>
       <ul class="threat-list">
         <li>FTP, kullanıcı adı ve parolaları (<code style="color: var(--htb-green);">USER</code> / <code style="color: var(--htb-green);">PASS</code>) açık metin olarak iletir.</li>
-        <li>Wireshark veya tcpdump ile yerel ağ (LAN) üzerindeki tüm oturum bilgileri ve aktarılan dosyalar yakalanabilir.</li>
+        <li>Wireshark veya tcpdump ile LAN üzerindeki tüm session bilgileri ve aktarılan dosyalar yakalanabilir.</li>
       </ul>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/23b_ftp_bounce_attack.html -->
+        <!-- Loaded from slides/23b_ftp_bounce_attack.html -->
 <!-- SLIDE 23b: FTP Bounce Attack Threat -->
 <section>
   <h2><i class="fa-solid fa-user-ninja highlight-htb"></i> FTP Bounce Attack</h2>
   <p class="slide-subtitle">
-    Abusing FTP PORT commands to proxy malicious traffic through vulnerable FTP servers.
+    Zararlı trafiği proxy etmek için FTP PORT komutunun zafiyetli FTP server yapıları üzerinde kötüye kullanılması.
   </p>
 
   <div class="grid-2" style="align-items: center;">
@@ -2243,9 +2085,9 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <span class="cyber-badge badge-red">PROTOCOL ABUSE</span> Indirect Proxying
       </div>
       <ul>
-        <li><strong>Vector:</strong> Attacker issues <code style="color: var(--htb-green);">PORT</code> command instructing FTP server to connect to a third-party target.</li>
-        <li><strong>Impact:</strong> Bypasses internal firewalls, masks attacker IP, and enables internal port scanning.</li>
-        <li><strong>Mitigation:</strong> Disable proxying in daemon config & enforce passive mode only.</li>
+        <li><strong>Saldırı Vektörü:</strong> Saldırgan, FTP server sistemini üçüncü taraf bir hedefe bağlanmaya yönlendiren <code style="color: var(--htb-green);">PORT</code> komutunu gönderir.</li>
+        <li><strong>Etki:</strong> İç firewall sistemlerini aşar, saldırgan IP adresini gizler ve dahili port scanning yapılmasını sağlar.</li>
+        <li><strong>Önlem:</strong> Daemon konfigürasyonunda proxying engellenmeli ve yalnızca passive mode zorunlu kılınmalıdır.</li>
       </ul>
     </div>
 
@@ -2255,18 +2097,18 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <img src="media/ftp_bounce_attack.png" alt="FTP Bounce Attack" style="max-height: 350px; width: 100%; display: block; object-fit: contain;">
       </div>
       <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
-        <i class="fa-solid fa-bug highlight-red"></i> <strong>Bounce Relay:</strong> Intermediate FTP server relays commands to victim host.
+        <i class="fa-solid fa-bug highlight-red"></i> <strong>Bounce Relay:</strong> Aracı FTP server, komutları kurban host sistemine aktarır.
       </div>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/24_tftp_overview.html -->
+        <!-- Loaded from slides/24_tftp_overview.html -->
 <!-- SLIDE 24: Trivial File Transfer Protocol (TFTP) -->
 <section>
   <h2><i class="fa-solid fa-bolt highlight-htb"></i> Lightweight Transfer: TFTP Protocol</h2>
   <p class="slide-subtitle">
-    Connectionless, stripped-down file transfer for network device configuration and bootstrapping.
+    Ağ cihazı konfigürasyonu ve bootstrapping için bağlantısız, minimalist dosya aktarımı.
   </p>
 
   <div class="grid-2">
@@ -2276,10 +2118,10 @@ IF-MIB::ifDescr.2 = STRING: eth1 (Internal 10.10.10.0/24)</code></pre>
         <span class="cyber-badge badge-htb">ARCHITECTURE</span> TFTP vs. FTP
       </div>
       <ul>
-        <li><strong>Purpose:</strong> Lightweight transfer for firmware, router configs, & PXE boot images.</li>
-        <li><strong>Transport Protocol:</strong> Operates over <span class="highlight-htb">UDP 69</span> (initial handshake) + dynamic UDP data ports.</li>
-        <li><strong>Connectionless:</strong> No delivery guarantees or error control &rarr; <span class="highlight-yellow">faster but less reliable</span>.</li>
-        <li><strong>Security Risk:</strong> <span class="highlight-red">Inherently insecure</span> — zero authentication or encryption capabilities.</li>
+        <li><strong>Kullanım Amacı:</strong> Firmware, router konfigürasyonları ve PXE boot imajları için hafif dosya aktarımı.</li>
+        <li><strong>Taşıma Protokolü:</strong> <span class="highlight-htb">UDP 69</span> (ilk handshake) ve dinamik UDP data portları üzerinden çalışır.</li>
+        <li><strong>Connectionless Yapı:</strong> İletim garantisi veya hata kontrolü barındırmaz &rarr; <span class="highlight-yellow">daha hızlı fakat daha az güvenilir</span>.</li>
+        <li><strong>Güvenlik Riski:</strong> <span class="highlight-red">Doğal olarak güvensizdir</span> — kimlik doğrulama veya şifreleme mekanizması yoktur.</li>
       </ul>
     </div>
 
@@ -2298,18 +2140,18 @@ tftp> get router-running.cfg
 Received 4096 bytes in 0.1 seconds
 tftp> quit</code></pre>
       <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-top: -0.4rem;">
-        <i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> <strong>Unauthenticated:</strong> Direct file retrieval without login prompt.
+        <i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> <strong>Kimlik Doğrulamasız:</strong> Login istemi olmadan doğrudan dosya çekme.
       </p>
     </div>
   </div>
 </section>
 
-      <!-- Loaded from slides/25_ftp_enumeration.html -->
+        <!-- Loaded from slides/25_ftp_enumeration.html -->
 <!-- SLIDE 25: Reconnaissance & Active Enumeration -->
 <section>
   <h2><i class="fa-solid fa-magnifying-glass-location highlight-htb"></i> Reconnaissance: FTP & TFTP Enumeration</h2>
   <p class="slide-subtitle">
-    Discovering service configurations, anonymous access, and unauthenticated file shares.
+    Servis konfigürasyonlarını, anonymous access durumunu ve kimlik doğrulamasız dosya paylaşımlarını keşfetme.
   </p>
 
   <div class="grid-2">
@@ -2329,7 +2171,7 @@ tftp> quit</code></pre>
 69/udp open  tftp    tftp-hpa 5.2</code></pre>
       <div style="background: var(--htb-bg-card); border: 1px solid var(--htb-border); border-radius: 6px; padding: 0.5rem 0.7rem; margin-top: 0.4rem; text-align: left;">
         <span style="font-size: 0.78em; color: var(--text-muted);">
-          <i class="fa-solid fa-shield-halved highlight-htb"></i> <strong>Recon Strategy:</strong> Probe port 21 (TCP) for FTP daemons and port 69 (UDP) for TFTP servers.
+          <i class="fa-solid fa-shield-halved highlight-htb"></i> <strong>Recon Stratejisi:</strong> FTP daemon servisleri için port 21 (TCP) ve TFTP server sistemleri için port 69 (UDP) taraması yapılır.
         </span>
       </div>
     </div>
@@ -2340,16 +2182,20 @@ tftp> quit</code></pre>
         <span class="cyber-badge badge-htb">RECON CHECKLIST</span> Enumeration Vectors
       </div>
       <ul>
-        <li><strong>Service Banners:</strong> Extract daemon type & version info (<code style="color: var(--htb-green);">vsftpd</code>, <code style="color: var(--htb-green);">ProFTPD</code>).</li>
-        <li><strong>Anonymous Login:</strong> Test default <code style="color: var(--htb-green);">anonymous:anonymous</code> credentials.</li>
-        <li><strong>Directory Audit:</strong> Check read/write access with <code style="color: var(--htb-green);">LIST</code>, <code style="color: var(--htb-green);">PWD</code>, and <code style="color: var(--htb-green);">CWD</code> commands.</li>
-        <li><strong>TFTP File Harvesting:</strong> Probe UDP 69 for sensitive backup configs (<code style="color: var(--htb-green);">startup-config</code>, <code style="color: var(--htb-green);">id_rsa</code>).</li>
+        <li><strong>Service Banners:</strong> Daemon tipi ve versiyon bilgilerini elde etme (<code style="color: var(--htb-green);">vsftpd</code>, <code style="color: var(--htb-green);">ProFTPD</code>).</li>
+        <li><strong>Anonymous Login:</strong> Varsayılan <code style="color: var(--htb-green);">anonymous:anonymous</code> kimlik bilgilerini test etme.</li>
+        <li><strong>Dizin Denetimi:</strong> <code style="color: var(--htb-green);">LIST</code>, <code style="color: var(--htb-green);">PWD</code> ve <code style="color: var(--htb-green);">CWD</code> komutlarıyla okuma/yazma yetkilerini kontrol etme.</li>
+        <li><strong>TFTP Dosya Toplama:</strong> Hassas yedek konfigürasyonları için UDP 69 portunu sorgulama (<code style="color: var(--htb-green);">startup-config</code>, <code style="color: var(--htb-green);">id_rsa</code>).</li>
       </ul>
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/25a_mitm_overview.html -->
+      <!-- Vertical Topic Group #13 (6 slides) -->
+      <section>
+
+        <!-- Loaded from slides/25a_mitm_overview.html -->
 <!-- SLIDE 25a: Man-in-the-Middle (MITM) Overview -->
 <section>
   <h2><i class="fa-solid fa-user-secret highlight-htb"></i> Man-in-the-Middle (MITM) Saldırısı</h2>
@@ -2363,7 +2209,7 @@ tftp> quit</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/26_arp_overview.html -->
+        <!-- Loaded from slides/26_arp_overview.html -->
 <!-- SLIDE 26: What is ARP & The Trust Assumption -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> ARP Protokolü & Temel Güven Zaafiyeti</h2>
@@ -2394,7 +2240,20 @@ tftp> quit</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/28_arp_flooding.html -->
+        <!-- Loaded from slides/27_arp_cache_poisoning.html -->
+<!-- SLIDE 27: Attack B - ARP Cache Poisoning -->
+<section>
+  <h2><i class="fa-solid fa-user-ninja highlight-htb"></i> Saldırı Yöntemi B: ARP Cache Poisoning (Spoofing)</h2>
+  <p class="slide-subtitle" style="font-size: 1.05em; color: var(--text-main); margin-bottom: 1.2rem;">
+    Sahte ARP yanıtlarıyla hedef ve ağ geçidinin önbelleklerini zehirleyerek <span class="highlight-htb">MITM saldırısı</span> gerçekleştirir.
+  </p>
+
+  <div style="text-align: center; margin-top: 0.5rem;">
+    <img src="media/arp_cache_poisoning_mitm.png" alt="ARP Cache Poisoning MITM" style="max-height: 500px; width: auto; max-width: 100%; display: block; margin: 0 auto; object-fit: contain;">
+  </div>
+</section>
+
+        <!-- Loaded from slides/28_arp_flooding.html -->
 <!-- SLIDE 28: Attack A - ARP / MAC Flooding -->
 <section>
   <h2><i class="fa-solid fa-water-ladder highlight-htb"></i> Saldırı Yöntemi A: ARP / MAC Flooding</h2>
@@ -2425,20 +2284,7 @@ tftp> quit</code></pre>
   </p>
 </section>
 
-      <!-- Loaded from slides/27_arp_cache_poisoning.html -->
-<!-- SLIDE 27: Attack B - ARP Cache Poisoning -->
-<section>
-  <h2><i class="fa-solid fa-user-ninja highlight-htb"></i> Saldırı Yöntemi B: ARP Cache Poisoning (Spoofing)</h2>
-  <p class="slide-subtitle" style="font-size: 1.05em; color: var(--text-main); margin-bottom: 1.2rem;">
-    Sahte ARP yanıtlarıyla hedef ve ağ geçidinin önbelleklerini zehirleyerek <span class="highlight-htb">MITM saldırısı</span> gerçekleştirir.
-  </p>
-
-  <div style="text-align: center; margin-top: 0.5rem;">
-    <img src="media/arp_cache_poisoning_mitm.png" alt="ARP Cache Poisoning MITM" style="max-height: 500px; width: auto; max-width: 100%; display: block; margin: 0 auto; object-fit: contain;">
-  </div>
-</section>
-
-      <!-- Loaded from slides/29_arp_brainstorm_impacts.html -->
+        <!-- Loaded from slides/29_arp_brainstorm_impacts.html -->
 <!-- SLIDE 29: Brainstorming & Weaponization -->
 <section>
   <h2><i class="fa-solid fa-comments highlight-htb"></i> Beyin Fırtınası: Ortadaki Adam (MITM) Olduk, Ya Sonra?</h2>
@@ -2481,7 +2327,7 @@ tftp> quit</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/30_arp_limitations.html -->
+        <!-- Loaded from slides/30_arp_limitations.html -->
 <!-- SLIDE 30: Operational Limitations of ARP Attacks -->
 <section>
   <h2><i class="fa-solid fa-triangle-exclamation highlight-yellow"></i> Operasyonel Sınırlar & Kısıtlamalar</h2>
@@ -2532,54 +2378,12 @@ tftp> quit</code></pre>
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/31_arp_tryhackme_lab.html -->
-<!-- SLIDE 31: Unified Interactive TryHackMe Lab -->
-<section>
-  <h2><i class="fa-solid fa-laptop-code highlight-htb"></i> İnteraktif Lab: TryHackMe ile Canlı Uygulama</h2>
-  <p class="slide-subtitle">
-    Laboratuvar ortamını başlatıp hedef ve ağ geçidi arasındaki trafiği hep birlikte ele geçiriyoruz.
-  </p>
+      <!-- Vertical Topic Group #14 (9 slides) -->
+      <section>
 
-  <div class="grid-2">
-    <!-- Card 1: Adım Adım Akış -->
-    <div class="cyber-card secure">
-      <div class="card-title">
-        <span class="cyber-badge badge-htb">TALİMATLAR</span> 4 Adımda Lab Akışı
-      </div>
-      <ul class="secure-list" style="margin-bottom: 0;">
-        <li><strong>1. Odaya Bağlanın:</strong> THM VPN veya AttackBox ile laboratuvar hedefini başlatın.</li>
-        <li><strong>2. İlk Durumu Gözlemleyin:</strong> Kurban terminalinde mevcut tabloyu listeleyin: <code style="color: var(--htb-green);">arp -a</code></li>
-        <li><strong>3. Zehirlemeyi Başlatın:</strong> Saldırgan makinede yönlendirmeyi açıp arpspoof aracını çalıştırın.</li>
-        <li><strong>4. Wireshark ile Analiz Edin:</strong> Kurbanda tablonun değişimini ve geçen HTTP trafiğini izleyin.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Terminal Komutları -->
-    <div>
-      <div class="terminal-header">
-        <span class="terminal-dot dot-red"></span>
-        <span class="terminal-dot dot-yellow"></span>
-        <span class="terminal-dot dot-green"></span>
-        <span class="terminal-title">user@attackbox:~# lab-commands</span>
-      </div>
-      <pre><code class="language-bash"># 1. IP Yönlendirmeyi Etkinleştir
-sudo sysctl -w net.ipv4.ip_forward=1
-
-# 2. Kurban ve Gateway Arasına Gir
-sudo arpspoof -i eth0 -t &lt;TARGET_IP&gt; &lt;GATEWAY_IP&gt;
-sudo arpspoof -i eth0 -t &lt;GATEWAY_IP&gt; &lt;TARGET_IP&gt;
-
-# 3. Paketleri Dinle & Filtrele
-wireshark &  # Filtre: arp || http</code></pre>
-      <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; text-align: center;">
-        <i class="fa-solid fa-lightbulb highlight-yellow"></i> <strong>İpucu:</strong> Wireshark'ta <code style="color: var(--accent-cyan);">arp.duplicate-address-detected</code> uyarısını arayın.
-      </div>
-    </div>
-  </div>
-</section>
-
-      <!-- Loaded from slides/32_dhcp_overview.html -->
+        <!-- Loaded from slides/32_dhcp_overview.html -->
 <!-- SLIDE 32: What is DHCP & DORA Process -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> DHCP Nedir & DORA Süreci</h2>
@@ -2592,7 +2396,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/32a_dhcp_wireshark.html -->
+        <!-- Loaded from slides/32a_dhcp_wireshark.html -->
 <!-- SLIDE 32a: DHCP DORA Wireshark Analysis -->
 <section>
   <h2><i class="fa-solid fa-microscope highlight-htb"></i> DHCP DORA Paket Analizi (Wireshark)</h2>
@@ -2605,7 +2409,20 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/33_dhcp_attacks_overview.html -->
+        <!-- Loaded from slides/32b_win10_dhcp_config.html -->
+<!-- SLIDE 32b: Windows 10 IPv4 DHCP Configuration -->
+<section>
+  <h2><i class="fa-solid fa-desktop highlight-htb"></i> Windows İstemci Yapılandırması</h2>
+  <p class="slide-subtitle" style="text-align: center;">
+    Win10 IPv4 Config
+  </p>
+
+  <div style="text-align: center; margin-top: 1rem;">
+    <img src="media/Win10_DHCP_config.png" alt="Win10 IPv4 Config" style="max-height: 480px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 8px;">
+  </div>
+</section>
+
+        <!-- Loaded from slides/33_dhcp_attacks_overview.html -->
 <!-- SLIDE 33: DHCP Attacks & Impact Overview -->
 <section>
   <h2><i class="fa-solid fa-triangle-exclamation highlight-red"></i> DHCP Saldırıları & Ağ Etkisi</h2>
@@ -2642,20 +2459,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/32b_win10_dhcp_config.html -->
-<!-- SLIDE 32b: Windows 10 IPv4 DHCP Configuration -->
-<section>
-  <h2><i class="fa-solid fa-desktop highlight-htb"></i> Windows İstemci Yapılandırması</h2>
-  <p class="slide-subtitle" style="text-align: center;">
-    Win10 IPv4 Config
-  </p>
-
-  <div style="text-align: center; margin-top: 1rem;">
-    <img src="media/Win10_DHCP_config.png" alt="Win10 IPv4 Config" style="max-height: 480px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 8px;">
-  </div>
-</section>
-
-      <!-- Loaded from slides/34_dhcp_starvation.html -->
+        <!-- Loaded from slides/34_dhcp_starvation.html -->
 <!-- SLIDE 34: DHCP Starvation Attack Mechanism -->
 <section>
   <h2><i class="fa-solid fa-skull-crossbones highlight-red"></i> DHCP Starvation (Havuz Tüketme) Saldırısı</h2>
@@ -2696,7 +2500,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/34a_dhcp_starvation_img.html -->
+        <!-- Loaded from slides/34a_dhcp_starvation_img.html -->
 <!-- SLIDE 34a: DHCP Starvation Pool Image -->
 <section>
   <h2><i class="fa-solid fa-server highlight-red"></i> DHCP Pool Exhaustion (Modem Arayüzü)</h2>
@@ -2709,7 +2513,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/35_dhcp_rogue_server.html -->
+        <!-- Loaded from slides/35_dhcp_rogue_server.html -->
 <!-- SLIDE 35: DHCP Rogue Server Attack Mechanism -->
 <section>
   <h2><i class="fa-solid fa-server highlight-red"></i> DHCP Rogue Server (Sahte Sunucu) Saldırısı</h2>
@@ -2750,7 +2554,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/35a_dhcp_rogue_server_img.html -->
+        <!-- Loaded from slides/35a_dhcp_rogue_server_img.html -->
 <!-- SLIDE 35a: DHCP Rogue Server Diagram -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-red"></i> DHCP Rogue Server Saldırı Şeması</h2>
@@ -2763,7 +2567,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/36_dhcp_snooping.html -->
+        <!-- Loaded from slides/36_dhcp_snooping.html -->
 <!-- SLIDE 36: DHCP Snooping Defense -->
 <section>
   <h2><i class="fa-solid fa-shield-halved highlight-htb"></i> DHCP Snooping</h2>
@@ -2796,8 +2600,30 @@ wireshark &  # Filtre: arp || http</code></pre>
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/36a_dns_intro.html -->
+      <!-- Vertical Topic Group #15 (17 slides) -->
+      <section>
+
+        <!-- Loaded from slides/36_dns_cache_poisoning_title.html -->
+<!-- SLIDE 36_title: DNS Cache Poisoning Title -->
+<section>
+  <h2><i class="fa-solid fa-skull-crossbones highlight-htb"></i> DNS Cache Poisoning</h2>
+  <p class="slide-subtitle" style="text-align: center; margin-bottom: 1.5rem;">
+    Saldırganın DNS resolver önbelleğine sahte IP kayıtları enjekte ederek kullanıcıları sahte sunuculara yönlendirmesi.
+  </p>
+
+  <div class="cyber-card threat" style="max-width: 750px; margin: 1.5rem auto 0 auto; text-align: center; padding: 1.5rem;">
+    <div class="card-title" style="justify-content: center; font-size: 1.2em; margin-bottom: 1rem;">
+      <span class="cyber-badge badge-red">ATTACK OVERVIEW</span> Sahte Adres Yönlendirmesi
+    </div>
+    <p style="font-size: 1em; color: var(--text-muted); line-height: 1.6; margin-bottom: 0;">
+      DNS Cache Poisoning, DNS resolver sunucusuna yetkisiz sahte yanıtlar enjekte ederek meşru alan adlarının (ör. <code>bank.com</code>) saldırganın kontrolündeki sahte IP adresine yönlendirilmesidir.
+    </p>
+  </div>
+</section>
+
+        <!-- Loaded from slides/36a_dns_intro.html -->
 <!-- SLIDE 36a: Intro to DNS -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> DNS Protokolüne Giriş</h2>
@@ -2810,7 +2636,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/37_dns_overview.html -->
+        <!-- Loaded from slides/37_dns_overview.html -->
 <!-- SLIDE 37: DNS Protocol Dynamics & Recursion -->
 <section>
   <h2><i class="fa-solid fa-server highlight-htb"></i> DNS Protokolü & Önbellek (Cache) Mantığı</h2>
@@ -2847,7 +2673,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38_dns_cache_poisoning_theory.html -->
+        <!-- Loaded from slides/38_dns_cache_poisoning_theory.html -->
 <!-- SLIDE 38: DNS Cache Poisoning Theory & UDP Race -->
 <section>
   <h2><i class="fa-solid fa-skull-crossbones highlight-red"></i> DNS Cache Poisoning Teorisi & UDP Yarışı</h2>
@@ -2863,7 +2689,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/39_dns_cache_poisoning_vs_arp_dhcp.html -->
+        <!-- Loaded from slides/39_dns_cache_poisoning_vs_arp_dhcp.html -->
 <!-- SLIDE 39: DNS Cache Poisoning vs ARP/DHCP Attacks -->
 <section>
   <h2><i class="fa-solid fa-code-compare highlight-cyan"></i> DNS Cache Poisoning vs. L2 Saldırıları (ARP / DHCP)</h2>
@@ -2894,7 +2720,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38a_dns_txid_prevention.html -->
+        <!-- Loaded from slides/38a_dns_txid_prevention.html -->
 <!-- SLIDE 38a: Transaction ID (TXID) Prevention Mechanism -->
 <section>
   <h2><i class="fa-solid fa-key highlight-htb"></i> Saldırıyı Engellemesi Beklenen Mekanizma: Transaction ID (TXID)</h2>
@@ -2934,7 +2760,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38b_dns_guessing_game_ttl.html -->
+        <!-- Loaded from slides/38b_dns_guessing_game_ttl.html -->
 <!-- SLIDE 38b: Tahmin Oyunu & TTL Odds -->
 <section>
   <h2><i class="fa-solid fa-dice highlight-htb"></i> Tahmin Oyunu</h2>
@@ -2960,7 +2786,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38c_dns_starter_pistol_quote.html -->
+        <!-- Loaded from slides/38c_dns_starter_pistol_quote.html -->
 <!-- SLIDE 38c: Starter Pistol Concept Quote -->
 <section>
   <div style="max-width: 920px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem 0;">
@@ -2972,7 +2798,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38d_dns_flooding_txid_flooding.html -->
+        <!-- Loaded from slides/38d_dns_flooding_txid_flooding.html -->
 <!-- SLIDE 38d: TXID Packet Flooding Quote -->
 <section>
   <div style="max-width: 920px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem 0;">
@@ -2987,7 +2813,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38d1_kaminsky_subdomain_breakthrough.html -->
+        <!-- Loaded from slides/38d1_kaminsky_subdomain_breakthrough.html -->
 <!-- SLIDE 38d1: Kaminsky Subdomain Breakthrough -->
 <section>
   <h2><i class="fa-solid fa-lightbulb highlight-htb"></i> Kaminsky Farkındalığı: Rastgele Subdomain Hilesi</h2>
@@ -3018,7 +2844,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38e_dns_kaminsky_ttl_bypass.html -->
+        <!-- Loaded from slides/38e_dns_kaminsky_ttl_bypass.html -->
 <!-- SLIDE 38e: Bypassing the TTL Lock (Delegation Attack) -->
 <section>
   <h2><i class="fa-solid fa-sitemap highlight-htb"></i> TTL Kilitlenmesini Aşmak</h2>
@@ -3051,7 +2877,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38g_bailiwick_rule.html -->
+        <!-- Loaded from slides/38g_bailiwick_rule.html -->
 <!-- SLIDE 38g: Bailiwick Rule -->
 <section>
   <h2><i class="fa-solid fa-shield-cat highlight-yellow"></i> Bailiwick Kuralı (DNS Yetki Sınırı)</h2>
@@ -3107,7 +2933,7 @@ wireshark &  # Filtre: arp || http</code></pre>
   </div>
 </section>
 
-      <!-- Loaded from slides/38f_dns_authority_injection_secretary.html -->
+        <!-- Loaded from slides/38f_dns_authority_injection_secretary.html -->
 <!-- SLIDE 38f: Authority Section Injection & Secretary Analogy -->
 <section>
   <h2><i class="fa-solid fa-user-tie highlight-htb"></i> NS Overwrite</h2>
@@ -3154,7 +2980,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/40_dns_poisoning_impacts_myetherwallet.html -->
+        <!-- Loaded from slides/40_dns_poisoning_impacts_myetherwallet.html -->
 <!-- SLIDE 40: Attack Impacts & Case Study -->
 <section>
   <h2><i class="fa-solid fa-triangle-exclamation highlight-red"></i> DNS Hijacking Etkileri & Gerçek Vaka Analizi</h2>
@@ -3193,7 +3019,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/42_dns_firewall_evasion_starter_pistols.html -->
+        <!-- Loaded from slides/42_dns_firewall_evasion_starter_pistols.html -->
 <!-- SLIDE 42: Firewall Evasion & Starter Pistols -->
 <section>
   <h2><i class="fa-solid fa-shield-virus highlight-red"></i> Güvenlik Duvarı Bypass & "Starter Pistols"</h2>
@@ -3234,7 +3060,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/43_source_port_randomization_defeats.html -->
+        <!-- Loaded from slides/43_source_port_randomization_defeats.html -->
 <!-- SLIDE 43: Source Port Randomization (SPR) & Vulnerabilities -->
 <section>
   <h2><i class="fa-solid fa-lock-open highlight-yellow"></i> Savunma: Source Port Randomization (SPR) & Zafiyetler</h2>
@@ -3267,7 +3093,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/44_trap_reset_poison_cgnat.html -->
+        <!-- Loaded from slides/44_trap_reset_poison_cgnat.html -->
 <!-- SLIDE 44: TRAP; RESET; POISON (NAT Port Exhaustion Attack) -->
 <section>
   <h2><i class="fa-solid fa-bomb highlight-red"></i> TRAP; RESET; POISON — CGNAT Port Tüketimi (Timo, 2023)</h2>
@@ -3311,8 +3137,12 @@ ADDITIONAL SECTION: (Glue Record)
     <i class="fa-solid fa-circle-info highlight-cyan"></i> <strong>Önemli Ölümcül Kusur:</strong> İçerideki DNS sunucusu port 41000'i korusa bile, saldırgan NAT cihazının dışarıya açtığı 55000 portunu hedefler. NAT cihazı gelen paketi otomatik olarak iç sunucunun 41000 portuna yönlendirir!
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/45_vlan_intro.html -->
+      <!-- Vertical Topic Group #16 (5 slides) -->
+      <section>
+
+        <!-- Loaded from slides/45_vlan_intro.html -->
 <!-- SLIDE 45: VLAN Giriş -->
 <section>
   <div class="slide-center" style="text-align: center; max-width: 960px; margin: 0 auto;">
@@ -3338,7 +3168,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/46_broadcast_domain.html -->
+        <!-- Loaded from slides/46_broadcast_domain.html -->
 <!-- SLIDE 46: Broadcast Domain -->
 <section>
   <h2><i class="fa-solid fa-tower-broadcast highlight-htb"></i> Broadcast Domain</h2>
@@ -3356,7 +3186,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/47_router_breaks_broadcast_domain.html -->
+        <!-- Loaded from slides/47_router_breaks_broadcast_domain.html -->
 <!-- SLIDE 47: Router Breaks Broadcast Domain -->
 <section>
   <h2><i class="fa-solid fa-route highlight-cyan"></i> Router Breaks Broadcast Domain</h2>
@@ -3374,7 +3204,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/48_why_we_need_vlan.html -->
+        <!-- Loaded from slides/48_why_we_need_vlan.html -->
 <!-- SLIDE 48: Why We Need VLAN -->
 <section>
   <h2><i class="fa-solid fa-circle-question highlight-yellow"></i> Neden VLAN'e İhtiyaç Duyarız?</h2>
@@ -3433,7 +3263,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/49_how_vlan_solves.html -->
+        <!-- Loaded from slides/49_how_vlan_solves.html -->
 <!-- SLIDE 49: How VLAN Solves -->
 <section>
   <h2><i class="fa-solid fa-circle-check highlight-htb"></i> VLAN Nasıl Çözer? Mantıksal Segmentasyon</h2>
@@ -3474,8 +3304,12 @@ ADDITIONAL SECTION: (Glue Record)
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/50_8021q_trunking.html -->
+      <!-- Vertical Topic Group #17 (3 slides) -->
+      <section>
+
+        <!-- Loaded from slides/50_8021q_trunking.html -->
 <!-- SLIDE 50: 802.1Q Trunking Protocol -->
 <section>
   <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> 802.1Q Trunking Protokolü</h2>
@@ -3518,7 +3352,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/51_native_vlan.html -->
+        <!-- Loaded from slides/51_native_vlan.html -->
 <!-- SLIDE 51: Native VLAN & Ingress Filtering -->
 <section>
   <h2><i class="fa-solid fa-tags highlight-htb"></i> 802.1Q Native VLAN & Port Davranışları</h2>
@@ -3592,7 +3426,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/51a_ingress_filtering.html -->
+        <!-- Loaded from slides/51a_ingress_filtering.html -->
 <!-- SLIDE 51a: Ingress Filtering -->
 <section>
   <h2><i class="fa-solid fa-filter-circle-xmark highlight-red"></i> Ingress Filtering</h2>
@@ -3614,8 +3448,12 @@ ADDITIONAL SECTION: (Glue Record)
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/52_vlan_hopping_intro.html -->
+      <!-- Vertical Topic Group #18 (4 slides) -->
+      <section>
+
+        <!-- Loaded from slides/52_vlan_hopping_intro.html -->
 <!-- SLIDE 52: VLAN Hopping Giriş -->
 <section>
   <div class="slide-center" style="text-align: center; max-width: 960px; margin: 0 auto;">
@@ -3641,7 +3479,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/53_vlan_double_tagging.html -->
+        <!-- Loaded from slides/53_vlan_double_tagging.html -->
 <!-- SLIDE 53: Double Tagging Mekanizması -->
 <section>
   <h2><i class="fa-solid fa-tags highlight-red"></i> Double Tagging (Çift Etiketleme) Mekanizması</h2>
@@ -3691,7 +3529,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/53a_native_vlan_role.html -->
+        <!-- Loaded from slides/53a_native_vlan_role.html -->
 <!-- SLIDE 53a: Native VLAN'in Rolü -->
 <section>
   <h2><i class="fa-solid fa-tags highlight-yellow"></i> Native VLAN'in Rolü</h2>
@@ -3714,7 +3552,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/54_vlan_double_tagging_scapy.html -->
+        <!-- Loaded from slides/54_vlan_double_tagging_scapy.html -->
 <!-- SLIDE 54: Double Tagging Scapy & Wireshark -->
 <section>
   <h2><i class="fa-solid fa-terminal highlight-htb"></i> Double Tagging: Scapy & Paket Analizi</h2>
@@ -3771,8 +3609,12 @@ ADDITIONAL SECTION: (Glue Record)
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/55_dtp_overview.html -->
+      <!-- Vertical Topic Group #19 (5 slides) -->
+      <section>
+
+        <!-- Loaded from slides/55_dtp_overview.html -->
 <!-- SLIDE 55: Dynamic Trunking Protocol (DTP) Overview -->
 <section>
   <h2><i class="fa-solid fa-arrows-split-up-and-left highlight-htb"></i> Dynamic Trunking Protocol (DTP)</h2>
@@ -3819,7 +3661,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/56_why_need_dtp.html -->
+        <!-- Loaded from slides/56_why_need_dtp.html -->
 <!-- SLIDE 56: Why We Need DTP -->
 <section>
   <h2><i class="fa-solid fa-lightbulb highlight-cyan"></i> Neden DTP'ye İhtiyaç Duyulur?</h2>
@@ -3866,7 +3708,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/57_switch_modes_dtp.html -->
+        <!-- Loaded from slides/57_switch_modes_dtp.html -->
 <!-- SLIDE 57: The Core DTP Switch Modes -->
 <section>
   <h2><i class="fa-solid fa-sliders highlight-htb"></i> Switch Port Modları (The Core DTP Modes)</h2>
@@ -3935,7 +3777,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/58_dtp_network_setup.html -->
+        <!-- Loaded from slides/58_dtp_network_setup.html -->
 <!-- SLIDE 58: DTP Attack Network Setup -->
 <section>
   <h2><i class="fa-solid fa-network-wired highlight-htb"></i> DTP Saldırı Topolojisi (Network Setup)</h2>
@@ -3948,7 +3790,7 @@ ADDITIONAL SECTION: (Glue Record)
   </div>
 </section>
 
-      <!-- Loaded from slides/59_dtp_attack_switch_spoofing.html -->
+        <!-- Loaded from slides/59_dtp_attack_switch_spoofing.html -->
 <!-- SLIDE 59: DTP Attack (Switch Spoofing) -->
 <section>
   <h2><i class="fa-solid fa-user-ninja highlight-red"></i> DTP Saldırısı: Switch Spoofing</h2>
@@ -4023,8 +3865,12 @@ ADDITIONAL SECTION: (Glue Record)
     </div>
   </div>
 </section>
+      </section>
 
-      <!-- Loaded from slides/60_vlan_enumeration_techniques.html -->
+      <!-- Vertical Topic Group #20 (1 slides) -->
+      <section>
+
+        <!-- Loaded from slides/60_vlan_enumeration_techniques.html -->
 <!-- SLIDE 60: VLAN Enumeration Techniques -->
 <section>
   <h2><i class="fa-solid fa-magnifying-glass-nodes highlight-htb"></i> VLAN Keşif Yöntemleri (Enumeration)</h2>
@@ -4051,6 +3897,275 @@ ADDITIONAL SECTION: (Glue Record)
     </ul>
   </div>
 </section>
+      </section>
+
+      <!-- Vertical Topic Group #21 (9 slides) -->
+      <section>
+
+        <!-- Loaded from slides/44a_block3_network_hardening.html -->
+<!-- SLIDE 44a: Section Title - Block 3 Network Hardening -->
+<section data-background-gradient="radial-gradient(circle, rgba(159,239,0,0.12) 0%, rgba(11,18,31,1) 100%)">
+  <div style="text-align: center;">
+    <span class="cyber-badge badge-htb" style="margin-bottom: 1.5rem; font-size: 0.9rem;">
+      <i class="fa-solid fa-shield-halved"></i> BLOCK 3 // NETWORK HARDENING
+    </span>
+    <h1 style="font-size: 3.4em; margin-bottom: 0.4em;">Network <span class="htb-highlight">Hardening</span></h1>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44b_micro_segmentation.html -->
+<!-- SLIDE 44b: Micro Segmentation -->
+<section>
+  <h2><i class="fa-solid fa-cubes highlight-htb"></i> Micro Segmentation</h2>
+
+  <div style="max-width: 900px; margin: 2.5rem auto 0 auto; text-align: center; font-size: 1.25em; line-height: 1.8;">
+    <blockquote style="background: transparent; border: none; font-style: italic; color: var(--text-main); margin: 0; padding: 0;">
+      "Microsegmentation refers to an approach to security that involves dividing a network into segments and applying security controls to each segment based on the segment’s requirements."
+    </blockquote>
+    <div style="margin-top: 1.5rem; font-size: 0.85em; font-family: var(--font-mono); color: var(--htb-green);">
+      <i class="fa-solid fa-quote-left"></i> Source: <strong>Palo Alto Networks</strong>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44c_key_concepts_microsegmentation.html -->
+<!-- SLIDE 44c: Microsegmentation (continuation) -->
+<section>
+  <h2><i class="fa-solid fa-diagram-project highlight-htb"></i> Microsegmentation (continuation)</h2>
+
+  <div style="text-align: center; margin-top: 1.5rem;">
+    <img src="media/microsegmentation.webp" alt="Microsegmentation Diagram" style="max-height: 480px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 8px; object-fit: contain;">
+  </div>
+</section>
+
+        <!-- Loaded from slides/44d_what_is_a_workload.html -->
+<!-- SLIDE 44d: What is a Workload? -->
+<section>
+  <h2><i class="fa-solid fa-server highlight-htb"></i> Workload Nedir?</h2>
+
+  <div style="max-width: 900px; margin: 2rem auto 0 auto; text-align: center; font-size: 1.2em; line-height: 1.8;">
+    <p style="color: var(--text-main); margin-bottom: 2rem;">
+      Workload, bir uygulamayı çalıştırmak için gereken tüm kaynak ve süreçlerin genel tanımıdır.
+    </p>
+
+    <div class="grid-3" style="margin-top: 1.5rem;">
+      <div class="cyber-card" style="text-align: center; padding: 1.2rem;">
+        <div style="font-size: 2em; color: var(--htb-green); margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-desktop"></i>
+        </div>
+        <div style="font-family: var(--font-mono); font-weight: bold; color: var(--text-main);">Hosts</div>
+        <p style="font-size: 0.82em; color: var(--text-muted); margin-top: 0.3rem; margin-bottom: 0;">Fiziksel bare-metal server sistemleri</p>
+      </div>
+
+      <div class="cyber-card" style="text-align: center; padding: 1.2rem;">
+        <div style="font-size: 2em; color: var(--accent-cyan); margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-server"></i>
+        </div>
+        <div style="font-family: var(--font-mono); font-weight: bold; color: var(--text-main);">Virtual Machines</div>
+        <p style="font-size: 0.82em; color: var(--text-muted); margin-top: 0.3rem; margin-bottom: 0;">Hypervisor üzerinde çalışan VM örnekleri</p>
+      </div>
+
+      <div class="cyber-card" style="text-align: center; padding: 1.2rem;">
+        <div style="font-size: 2em; color: var(--accent-purple); margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-box-archive"></i>
+        </div>
+        <div style="font-family: var(--font-mono); font-weight: bold; color: var(--text-main);">Containers</div>
+        <p style="font-size: 0.82em; color: var(--text-muted); margin-top: 0.3rem; margin-bottom: 0;">Docker ve K8s pod katmanları</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44e_perimeter_security.html -->
+<!-- SLIDE 44e: Perimeter Security -->
+<section>
+  <h2><i class="fa-solid fa-shield-halved highlight-htb"></i> Perimeter Security</h2>
+  <p class="slide-subtitle" style="text-align: center;">
+    Geleneksel çevre güvenliği modeli ile mikro segmentasyon mimarisinin karşılaştırılması.
+  </p>
+
+  <div style="text-align: center; margin-top: 1rem;">
+    <img src="media/micro_segmentation_perimeter_security.webp" alt="Perimeter Security Architecture" style="max-height: 480px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 8px;">
+  </div>
+</section>
+
+        <!-- Loaded from slides/44f_how_it_works_microsegmentation.html -->
+<!-- SLIDE 44f: How It Works - Microsegmentation Deployment -->
+<section>
+  <h2><i class="fa-solid fa-gears highlight-htb"></i> How It Works: Deployment Yöntemleri</h2>
+  <p class="slide-subtitle">
+    Karmaşık altyapılarda Microsegmentation sınırlarını uygulamak için kullanılan 3 temel yöntem:
+  </p>
+
+  <div class="grid-3" style="align-items: stretch; gap: 1.2rem; margin-top: 1.2rem;">
+    <!-- Agent-based -->
+    <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: flex-start; text-align: left;">
+      <div class="card-title">
+        <span class="cyber-badge badge-htb">HOST LEVEL</span> Agent-Based
+      </div>
+      <p style="font-size: 0.85em; color: var(--text-main); line-height: 1.5; margin-top: 0.5rem; margin-bottom: 0;">
+        Host makinesine veya container yapısına doğrudan bir agent yüklenir. Bu agent, workload kimliğini temel alarak trafiği kısıtlamak için işletim sisteminin yerleşik firewall mekanizmalarını (Linux iptables veya Windows Firewall gibi) yönetir.
+      </p>
+    </div>
+
+    <!-- Network-based -->
+    <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: flex-start; text-align: left;">
+      <div class="card-title">
+        <span class="cyber-badge badge-cyan">INFRASTRUCTURE</span> Network-Based
+      </div>
+      <p style="font-size: 0.85em; color: var(--text-main); line-height: 1.5; margin-top: 0.5rem; margin-bottom: 0;">
+        Mevcut ağ altyapısını kullanır. İzolasyon kurallarını uygulamak için fiziksel veya sanal switch'lere, load balancer cihazlarına ve Software-Defined Networking (SDN) teknolojilerine dayanır.
+      </p>
+    </div>
+
+    <!-- Native cloud controls -->
+    <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: flex-start; text-align: left;">
+      <div class="card-title">
+        <span class="cyber-badge badge-purple">CLOUD NATIVE</span> Native Cloud Controls
+      </div>
+      <p style="font-size: 0.85em; color: var(--text-main); line-height: 1.5; margin-top: 0.5rem; margin-bottom: 0;">
+        Bulut platformlarının sunduğu yerleşik firewall çözümlerinden yararlanır. Cloud instance'ları etrafında sınırlar oluşturmak için AWS Security Groups, Azure Firewalls veya Google Cloud Firewall kurallarını kullanır.
+      </p>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44g_macrosegmentation_vs_microsegmentation.html -->
+<!-- SLIDE 44g: Macrosegmentation vs Microsegmentation -->
+<section>
+  <h2><i class="fa-solid fa-code-compare highlight-htb"></i> Macrosegmentation vs. Microsegmentation</h2>
+  <p class="slide-subtitle">
+    Geleneksel ağ segmentasyonu ile modern mikro segmentasyon yaklaşımlarının karşılaştırılması.
+  </p>
+
+  <div class="grid-2" style="align-items: center; gap: 1.4rem; margin-top: 1rem;">
+    <!-- Left Column: Comparison Cards -->
+    <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+      <!-- Macrosegmentation -->
+      <div class="cyber-card threat" style="padding: 0.9rem 1.1rem;">
+        <div class="card-title" style="font-size: 1.05em; margin-bottom: 0.4rem;">
+          <span class="cyber-badge badge-red">TRADITIONAL</span> Macrosegmentation
+        </div>
+        <ul class="threat-list" style="font-size: 0.82em; margin-bottom: 0;">
+          <li><strong>Odak Noktası:</strong> North-South trafiğini (ağ sınırları ve VLAN geçişlerini) kontrol eder.</li>
+          <li><strong>Granularity:</strong> Coarse-grained (IP adresi, subnet ve VLAN seviyesinde geniş segmentler).</li>
+          <li><strong>Kısıtlama:</strong> Aynı subnet içindeki East-West trafiğini denetleyemez; tek bir host ihlal edildiğinde tüm subnet riske girer.</li>
+        </ul>
+      </div>
+
+      <!-- Microsegmentation -->
+      <div class="cyber-card secure" style="padding: 0.9rem 1.1rem;">
+        <div class="card-title" style="font-size: 1.05em; margin-bottom: 0.4rem;">
+          <span class="cyber-badge badge-htb">ZERO TRUST</span> Microsegmentation
+        </div>
+        <ul class="secure-list" style="font-size: 0.82em; margin-bottom: 0;">
+          <li><strong>Odak Noktası:</strong> East-West trafiğini (sunucular ve workload'lar arası iç trafiği) kontrol eder.</li>
+          <li><strong>Granularity:</strong> Fine-grained (kimlik, etiket, süreç ve uygulama bazlı hassas sınırlar).</li>
+          <li><strong>Avantaj:</strong> Aynı IP subnet'i üzerindeki workload'ları bile izole eder; lateral movement hamlelerini durdurur.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Column: Diagram Image -->
+    <div style="background: #ffffff; padding: 10px; border-radius: 8px; border: 1px solid var(--htb-border); box-shadow: 0 0 20px var(--htb-green-glow); text-align: center;">
+      <img src="media/microsegmentation-vs-network-segmentation-DP2.jpg.webp" alt="Macrosegmentation vs Microsegmentation Diagram" style="max-height: 380px; width: 100%; display: block; object-fit: contain;">
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #333333; font-weight: 600; margin-top: 6px;">
+        <i class="fa-solid fa-diagram-project" style="color: #2e7d32;"></i> Network-Level (Macro) vs. Workload-Level (Micro) Isolation
+      </div>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44h_static_ip_vs_identity_policies.html -->
+<!-- SLIDE 44h: Static IP Rules vs Identity-Based Policies -->
+<section>
+  <h2><i class="fa-solid fa-tags highlight-htb"></i> Identity-Based Policy Engine</h2>
+  <p class="slide-subtitle">
+    Geleneksel static IP kuralları ile dinamik kimlik tabanlı kural motorunun karşılaştırılması.
+  </p>
+
+  <div class="grid-2" style="align-items: stretch; gap: 1.4rem; margin-top: 1rem;">
+    <!-- Left Column: The Old Way (Static IP) -->
+    <div class="cyber-card threat" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-title">
+          <span class="cyber-badge badge-red">THE OLD WAY</span> Static IP Rules
+        </div>
+        <p style="font-size: 0.85em; color: var(--text-main); margin-top: 0.5rem; margin-bottom: 0.8rem;">
+          Geleneksel firewall yapılarında kurallar sabit IP adresleri veya subnet aralıkları kullanılarak yazılırdı:
+        </p>
+        <div style="background: rgba(0, 0, 0, 0.4); padding: 0.6rem 0.8rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.8em; text-align: center; border: 1px solid var(--htb-border-red); color: var(--accent-red);">
+          ALLOW 192.168.1.50 &rarr; TCP 5432 &rarr; 10.0.2.15
+        </div>
+      </div>
+      <ul class="threat-list" style="font-size: 0.8em; margin-top: 0.8rem; margin-bottom: 0;">
+        <li><strong>Kısıtlama:</strong> Cloud ve K8s ortamlarında container ve VM'ler sürekli yeniden başladığı için IP adresleri değişir (IP drift). Sabit IP kuralları geçersiz hale gelir veya güvenlik açıkları oluşturur.</li>
+      </ul>
+    </div>
+
+    <!-- Right Column: The New Way (Identity-Based) -->
+    <div class="cyber-card secure" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-title">
+          <span class="cyber-badge badge-htb">THE NEW WAY</span> Identity-Based Policies
+        </div>
+        <p style="font-size: 0.85em; color: var(--text-main); margin-top: 0.5rem; margin-bottom: 0.8rem;">
+          IP adresleri yerine her workload oluşturulduğunda dinamik etiketler (metadata tags) atanır:
+        </p>
+        <div style="background: rgba(0, 0, 0, 0.4); padding: 0.6rem 0.8rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.8em; text-align: center; border: 1px solid var(--htb-border); color: var(--htb-green);">
+          Role = Web &amp; Env = Prod &rarr; TCP 8443 &rarr; Role = App &amp; Env = Prod
+        </div>
+      </div>
+      <ul class="secure-list" style="font-size: 0.8em; margin-top: 0.8rem; margin-bottom: 0;">
+        <li><strong>Avantaj:</strong> Yeni container'lar otomatik olarak etiketleri devralır; elle IP kuralı yazmaya gerek kalmadan firewall politikaları anında uygulanır.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+        <!-- Loaded from slides/44i_identity_policy_comparison_table.html -->
+<!-- SLIDE 44i: Identity Policy Comparison Table -->
+<section>
+  <h2><i class="fa-solid fa-table-list highlight-htb"></i> Static IP vs. Identity Policies</h2>
+  <p class="slide-subtitle">
+    Geleneksel IP tabanlı kurallar ile Mikro Segmentasyon kimlik politikalarının karşılaştırması:
+  </p>
+
+  <div class="cyber-card" style="max-width: 1050px; margin: 1.2rem auto 0 auto; padding: 1rem 1.4rem;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.85em; color: var(--text-main);">
+      <thead>
+        <tr style="border-bottom: 2px solid var(--htb-border); text-align: left;">
+          <th style="padding: 10px; color: var(--text-white); font-family: var(--font-heading); width: 22%;">Feature</th>
+          <th style="padding: 10px; color: var(--accent-red); font-family: var(--font-heading); width: 39%;">Static IP Rules (Traditional)</th>
+          <th style="padding: 10px; color: var(--htb-green); font-family: var(--font-heading); width: 39%;">Identity-Based Policies (Microsegmentation)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px; font-weight: bold; color: var(--text-white);">Identifier</td>
+          <td style="padding: 10px;">Hardcoded IP Addresses (<code style="color: var(--accent-red);">10.10.1.5</code>)</td>
+          <td style="padding: 10px;">Dynamic Labels &amp; Tags (<code style="color: var(--htb-green);">role=web, env=prod</code>)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px; font-weight: bold; color: var(--text-white);">Cloud / K8s Desteği</td>
+          <td style="padding: 10px;">Zayıf (IP adresleri değiştiğinde kurallar bozulur)</td>
+          <td style="padding: 10px;">Native (auto-scaling süreçlerine otomatik uyum sağlar)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="padding: 10px; font-weight: bold; color: var(--text-white);">Okunabilirlik</td>
+          <td style="padding: 10px;">Düşük (<code style="color: var(--accent-red);">172.16.4.12</code> adresinin ne yaptığını anlamak zordur)</td>
+          <td style="padding: 10px;">Yüksek (<code style="color: var(--htb-green);">app=finance</code> gibi net iş mantığı tanımları sunar)</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; font-weight: bold; color: var(--text-white);">Güvenlik Riski</td>
+          <td style="padding: 10px;">Yüksek (eski kalmış kurallar ve IP geri dönüşüm riskleri)</td>
+          <td style="padding: 10px;">Zero Trust (en katı kimlik doğrulama kontrolleri)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+      </section>
 
       <!-- Loaded from slides/summary.html -->
 <!-- SLIDE: Module Summary -->
@@ -4091,7 +4206,10 @@ ADDITIONAL SECTION: (Glue Record)
       height: 700,
       margin: 0.04,
       hash: true,
-      controls: false,
+      navigationMode: 'linear',
+      controls: true,
+      controlsTutorial: true,
+      controlsLayout: 'bottom-right',
       progress: true,
       center: true,
       transition: 'slide',
